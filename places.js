@@ -97,7 +97,7 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DWfUhtKCvry/",
       "https://www.instagram.com/reel/DK6Pgb-MvjF/",
-      "https://www.instagram.com/reel/DYhPvXsyjPl/"
+      "https://www.instagram.com/reel/DX6p1tKTGxP/"
     ],
     "town": "Tokyo",
     "types": [
@@ -261,7 +261,7 @@ window.PLACES = [
     "pin": "exact",
     "brief": "An Izu island with a long white beach, surf, and an open-air onsen that mixes with seawater.",
     "time": "Overnight. Jet from Takeshiba about 2 h 50 min; the morning jet does not run every day. The large ship leaves at night and arrives the next morning.",
-    "cost": "Dec 2026 adult one way: jet ¥13,560, large ship 2nd class ¥8,850. Chofu flight ¥16,600. Lodging extra. The village page does not list Yunohama as free.",
+    "cost": "Dec 2026 adult one way: jet ¥13,560, large ship 2nd class ¥8,850. Chofu flight ¥16,600. Lodging extra. Yunohama open-air bath is free. It is swimsuit-only and closed for cleaning from 6:00 to 9:00.",
     "tips": "Confirm that day's port before you leave. The bath is 24 hours and swimsuits are required; the hot shower is paid.",
     "reels": [
       "https://www.instagram.com/reel/DMhIaG2Tg2a/",
@@ -308,7 +308,8 @@ window.PLACES = [
     "tips": "The day's island port can change with weather. Check volcanic notices before Mount Mihara. The pin is the mountain.",
     "reels": [
       "https://www.instagram.com/reel/DMWl_fPSoEO/",
-      "https://www.instagram.com/reel/DDba6kMydB-/"
+      "https://www.instagram.com/reel/DDba6kMydB-/",
+      "https://www.instagram.com/reel/DWlXOSPShnN/"
     ],
     "town": "Oshima",
     "types": [
@@ -970,7 +971,9 @@ window.PLACES = [
     "cost": "Free to walk.",
     "tips": "Weekends are extremely crowded. Side streets are slightly calmer. Only one recent Reel clearly showed the street.",
     "reels": [
-      "https://www.instagram.com/reel/DUnbJnKEmNo/"
+      "https://www.instagram.com/reel/DUnbJnKEmNo/",
+      "https://www.instagram.com/reel/DZpK_3uNqgO/",
+      "https://www.instagram.com/reel/DUThdspFIHy/"
     ],
     "town": "Tokyo",
     "types": [
@@ -1331,7 +1334,8 @@ window.PLACES = [
     "tips": "A short break between central stops.",
     "reels": [
       "https://www.instagram.com/reel/Dg0C60xziUm/",
-      "https://www.instagram.com/reel/DYi5q8TBb3-/"
+      "https://www.instagram.com/reel/DYi5q8TBb3-/",
+      "https://www.instagram.com/reel/DYRcMRgRw3D/"
     ],
     "town": "Osaka",
     "types": [
@@ -1474,7 +1478,7 @@ window.PLACES = [
     "pin": "exact",
     "brief": "A longer day on the Hyogo side, with trails, views, and an onsen option at the end.",
     "time": "A full day. City bus to the cable is about 20–30 minutes from the Rokko rail stations, then the cable is about 10 minutes.",
-    "cost": "Cable adult one way ¥800, round trip ¥1,550. Transit IC is not accepted. A day-use onsen fee was not on the pages checked.",
+    "cost": "Cable adult one way ¥800, round trip ¥1,550. Transit IC is not accepted. Hotel Kobe Rokko Geihinkan’s day bath is ¥1,500 for an adult, plus a ¥75 bathing tax, from 11:00 to 14:00.",
     "tips": "Treat it as its own day. Weekday midday cable cars are every 30 minutes. Recent Reels mostly show the Garden Terrace rather than a trail.",
     "reels": [
       "https://www.instagram.com/reel/DXq9ao-DiQ7/",
@@ -1585,7 +1589,8 @@ window.PLACES = [
     "tips": "Specialty shopping rather than everyday groceries.",
     "reels": [
       "https://www.instagram.com/reel/DSHhDdvExfT/",
-      "https://www.instagram.com/reel/DOhis3bjzvF/"
+      "https://www.instagram.com/reel/DOhis3bjzvF/",
+      "https://www.instagram.com/reel/DMorDyWvy25/"
     ],
     "town": "Osaka",
     "types": [
@@ -1605,7 +1610,9 @@ window.PLACES = [
     "cost": "Free to walk.",
     "tips": "Low visitor presence. Only one recent Reel showed the lane itself.",
     "reels": [
-      "https://www.instagram.com/reel/DV5P41aOxrm/"
+      "https://www.instagram.com/reel/DV5P41aOxrm/",
+      "https://www.instagram.com/reel/DWDNYBWvMVq/",
+      "https://www.instagram.com/reel/DP57xStEbCb/"
     ],
     "town": "Osaka",
     "types": [
@@ -1901,7 +1908,8 @@ window.PLACES = [
     "tips": "A timed e-ticket is safer than the window. Last entry is one hour before closing. The central tank is the whale shark.",
     "reels": [
       "https://www.instagram.com/reel/DgorzvfJXmP/",
-      "https://www.instagram.com/reel/DTIQJkmEYKf/"
+      "https://www.instagram.com/reel/DTIQJkmEYKf/",
+      "https://www.instagram.com/reel/DXJzcmXk3VJ/"
     ],
     "town": "Osaka",
     "types": [
@@ -1920,7 +1928,8 @@ window.PLACES = [
     "cost": "The page still shows the March 2026 table, not a new list: tamari ¥20,000, chair D ¥3,500, chair A ¥6,500 on a weekday.",
     "tips": "Do not treat that table as the next tournament until a new one is posted. Different from Sumo Studio. The pin is the arena.",
     "reels": [
-      "https://www.instagram.com/reel/DVnNnOZE2s8/"
+      "https://www.instagram.com/reel/DVnNnOZE2s8/",
+      "https://www.instagram.com/reel/DUshS2zkpJp/"
     ],
     "town": "Osaka",
     "types": [
@@ -1983,7 +1992,8 @@ window.PLACES = [
     "tips": "Closed on a listed Wednesday each month. Last entry 22:00. The main bath is on the 5th floor.",
     "reels": [
       "https://www.instagram.com/reel/DQrB5KVj737/",
-      "https://www.instagram.com/reel/DLIufSmxQI-/"
+      "https://www.instagram.com/reel/DLIufSmxQI-/",
+      "https://www.instagram.com/reel/DhHzp7QRpU_/"
     ],
     "town": "Osaka",
     "types": [
@@ -2002,7 +2012,9 @@ window.PLACES = [
     "cost": "No room rate is printed on the hotel pages. The booking calendar is the price. Parking is ¥2,500 a stay, which is not the room.",
     "tips": "The bath is Hanafū no Yu on the 2nd floor. Free night soba is 21:30–23:00. The pin is Onyado Nono Namba.",
     "reels": [
-      "https://www.instagram.com/reel/DWD0z0zDiI8/"
+      "https://www.instagram.com/reel/DWD0z0zDiI8/",
+      "https://www.instagram.com/reel/DSUU4QQiTkU/",
+      "https://www.instagram.com/reel/DXgwP_3kosd/"
     ],
     "town": "Osaka",
     "types": [
@@ -2153,7 +2165,8 @@ window.PLACES = [
     "tips": "Okonomimura concentrates many shops. A single neighbourhood counter is less of a visitor stop. The pin is a central counter area.",
     "reels": [
       "https://www.instagram.com/reel/DbssegjTnuU/",
-      "https://www.instagram.com/reel/DWIx6PSkuL7/"
+      "https://www.instagram.com/reel/DWIx6PSkuL7/",
+      "https://www.instagram.com/reel/DVmWXBpk45V/"
     ],
     "town": "Hiroshima",
     "types": [
@@ -2258,7 +2271,8 @@ window.PLACES = [
     "tips": "Convenient, and more visitor-oriented than a single neighbourhood shop.",
     "reels": [
       "https://www.instagram.com/reel/DR4UOz8E8iE/",
-      "https://www.instagram.com/reel/DOi0-CcEwDn/"
+      "https://www.instagram.com/reel/DOi0-CcEwDn/",
+      "https://www.instagram.com/reel/C6yI11dPqBn/"
     ],
     "town": "Hiroshima",
     "types": [
@@ -2322,7 +2336,8 @@ window.PLACES = [
     "tips": "Winter is the classic season. The path can be snowy. Do not feed or touch the monkeys.",
     "reels": [
       "https://www.instagram.com/reel/DVGhDpyk3mo/",
-      "https://www.instagram.com/reel/DT97zUpCW1n/"
+      "https://www.instagram.com/reel/DT97zUpCW1n/",
+      "https://www.instagram.com/reel/DhMyHsOTL9s/"
     ],
     "town": "Yudanaka",
     "types": [
@@ -2407,8 +2422,9 @@ window.PLACES = [
     "cost": "At Iwatake, the 2026 green-season resort ticket is adult ¥2,900 and includes a gondola round trip. The 2026 season listed was 23 April–15 November.",
     "tips": "The pin is Hakuba Goryu, where the recent hiking Reels were filmed. Lifts can stop for weather.",
     "reels": [
-      "https://www.instagram.com/reel/DeWzo_dN5h1/",
-      "https://www.instagram.com/reel/DY4DGIwzfAX/"
+      "https://www.instagram.com/reel/DY4DGIwzfAX/",
+      "https://www.instagram.com/reel/DXl0jq9iaGA/",
+      "https://www.instagram.com/reel/DYdb212Tln5/"
     ],
     "town": "Hakuba",
     "types": [
@@ -2514,7 +2530,8 @@ window.PLACES = [
     "tips": "A stronger local rhythm than the halls alone.",
     "reels": [
       "https://www.instagram.com/reel/DR1bwb3D4b3/",
-      "https://www.instagram.com/reel/DSeCptpk7pW/"
+      "https://www.instagram.com/reel/DSeCptpk7pW/",
+      "https://www.instagram.com/reel/DbA8xofTCIH/"
     ],
     "town": "Nagano",
     "types": [
@@ -2577,7 +2594,8 @@ window.PLACES = [
     "tips": "An everyday food of the region. The pin is central Nagano. One Reel is specifically Togakushi soba-making.",
     "reels": [
       "https://www.instagram.com/reel/DYzlZ_mvnYw/",
-      "https://www.instagram.com/reel/DXeTHxwT5fy/"
+      "https://www.instagram.com/reel/DXeTHxwT5fy/",
+      "https://www.instagram.com/reel/DfN3SsuSQ8n/"
     ],
     "town": "Nagano",
     "types": [
@@ -2639,7 +2657,8 @@ window.PLACES = [
     "cost": "Free to walk.",
     "tips": "Often more atmospheric than the castle interior alone. Only one recent Reel showed the street itself.",
     "reels": [
-      "https://www.instagram.com/reel/DRdpLfjibIp/"
+      "https://www.instagram.com/reel/DRdpLfjibIp/",
+      "https://www.instagram.com/reel/DRJt8HUkRP5/"
     ],
     "town": "Matsumoto",
     "types": [
@@ -2657,9 +2676,11 @@ window.PLACES = [
     "brief": "A resort town of shops, cafes, and easy access to scenery.",
     "time": "Half a day to a full day.",
     "cost": "Free to walk.",
-    "tips": "More commercial than the onsen villages. The pin is Kumoba Pond. Only one Reel sits inside the recent window.",
+    "tips": "More commercial than the onsen villages. The pin is Kumoba Pond.",
     "reels": [
-      "https://www.instagram.com/reel/DJ0mloqToO2/"
+      "https://www.instagram.com/reel/DJ0mloqToO2/",
+      "https://www.instagram.com/reel/DN22ZgH5q5v/",
+      "https://www.instagram.com/reel/DT6ZGz8Etmy/"
     ],
     "town": "Karuizawa",
     "types": [
@@ -2722,7 +2743,8 @@ window.PLACES = [
     "tips": "Further than Matsushima. Give it its own day.",
     "reels": [
       "https://www.instagram.com/reel/DdcydobyRuP/",
-      "https://www.instagram.com/reel/DYtGaSmT08B/"
+      "https://www.instagram.com/reel/DYtGaSmT08B/",
+      "https://www.instagram.com/reel/DPQkqLOjh6K/"
     ],
     "town": "Kinkasan",
     "types": [
@@ -2764,7 +2786,8 @@ window.PLACES = [
     "tips": "Less visited than the primary Matsushima stops. The pin is Katsurashima.",
     "reels": [
       "https://www.instagram.com/reel/DXyBIGnPDEh/",
-      "https://www.instagram.com/reel/DVssjuOE0wn/"
+      "https://www.instagram.com/reel/DVssjuOE0wn/",
+      "https://www.instagram.com/reel/DLgnz05yalp/"
     ],
     "town": "Urato",
     "types": [
@@ -2827,8 +2850,8 @@ window.PLACES = [
     "cost": "Free to walk.",
     "tips": "Practical local commerce. The pin is the Ichibancho arcade.",
     "reels": [
-      "https://www.instagram.com/reel/DUnXwpUk_Id/",
-      "https://www.instagram.com/reel/DRHAQIAjySt/"
+      "https://www.instagram.com/reel/DSes2d3E1t1/",
+      "https://www.instagram.com/reel/DVPAtdSkw_6/"
     ],
     "town": "Sendai",
     "types": [
@@ -2846,10 +2869,8 @@ window.PLACES = [
     "brief": "Ordinary public baths in residential Sendai.",
     "time": "45–90 minutes.",
     "cost": "Usually ¥500–800.",
-    "tips": "Only one Reel showed a neighbourhood bath. The others were large super-sento. The pin is the Kokubuncho bath in that Reel.",
-    "reels": [
-      "https://www.instagram.com/reel/DUxv3DlEuyE/"
-    ],
+    "tips": "No public Reel of a neighbourhood bath passed. Hits were an izakaya, super-sento, or hotel baths.",
+    "reels": [],
     "town": "Sendai",
     "types": [
       "Local life"
@@ -2989,9 +3010,11 @@ window.PLACES = [
     "brief": "A central Sendai hotel with a large natural-spring bath and a more traditional room feel.",
     "time": "Overnight. About 12 minutes on foot from JR Sendai, or outside Hirose-dori subway east exit 2.",
     "cost": "No room rate is printed on the hotel pages. If the rate is ¥6,000 or more per person before tax, Sendai adds a ¥300 lodging tax.",
-    "tips": "A practical mix of a city hotel and an onsen. Only one Reel is inside the recent window.",
+    "tips": "A practical mix of a city hotel and an onsen.",
     "reels": [
-      "https://www.instagram.com/reel/DO5qgvWCVZG/"
+      "https://www.instagram.com/reel/DO5qgvWCVZG/",
+      "https://www.instagram.com/reel/DFtr8toT0v8/",
+      "https://www.instagram.com/reel/C1ULyrdP-Kv/"
     ],
     "town": "Sendai",
     "types": [
@@ -3007,9 +3030,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "The bamboo grove and the riverside paths. A first-timer walk that is on almost every Kyoto list.",
     "time": "1.5–3 hours.",
-    "cost": "The grove and paths are free. Tenryu-ji is ¥500–1,000.",
+    "cost": "The grove is not a ticketed garden. Tenryu-ji garden is ¥500 for high school and older, and ¥300 for elementary and middle school. Buildings add ¥300.",
     "tips": "Arrive before 8:00. The bamboo is free. The temple gardens are paid.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/Df6mRJnz_I1/",
+      "https://www.instagram.com/reel/De7LpK4T2e6/",
+      "https://www.instagram.com/reel/Daxg1JSpJ8C/"
+    ],
     "town": "Kyoto",
     "types": [
       "Nature",
@@ -3027,7 +3054,11 @@ window.PLACES = [
     "time": "30 minutes to more than 2 hours.",
     "cost": "Free.",
     "tips": "Open 24 hours. Go at dawn. The lower gates are crowded by mid-morning.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DgkH5R8RXZG/",
+      "https://www.instagram.com/reel/DZcgotSTHaj/",
+      "https://www.instagram.com/reel/DXPHXrhjIvP/"
+    ],
     "town": "Kyoto",
     "types": [
       "Culture"
@@ -3044,7 +3075,11 @@ window.PLACES = [
     "time": "45–60 minutes.",
     "cost": "Adult ¥500.",
     "tips": "It is crowded. Go early. The garden is the visit.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DXBTl4fRKW1/",
+      "https://www.instagram.com/reel/DNkRNJEuadB/",
+      "https://www.instagram.com/reel/DFFbM4Oz55R/"
+    ],
     "town": "Kyoto",
     "types": [
       "Culture"
@@ -3061,7 +3096,11 @@ window.PLACES = [
     "time": "60–90 minutes, plus the approach.",
     "cost": "Adult ¥500. Child ¥200.",
     "tips": "Opens at 6:00. Arrive at opening. Cash only. The two lanes are part of the visit.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/Df8pfqaDN-_/",
+      "https://www.instagram.com/reel/DetYk80y6zB/",
+      "https://www.instagram.com/reel/DdrS21vvfTh/"
+    ],
     "town": "Kyoto",
     "types": [
       "Culture"
@@ -3078,7 +3117,11 @@ window.PLACES = [
     "time": "1–2 hours in the evening.",
     "cost": "Free.",
     "tips": "Best at dusk. These are residential streets. Do not follow people or take their photograph.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/Dg3wXGuh9eu/",
+      "https://www.instagram.com/reel/DgKX8FPPShj/",
+      "https://www.instagram.com/reel/DerASuZS7vb/"
+    ],
     "town": "Kyoto",
     "types": [
       "Culture",
@@ -3096,7 +3139,11 @@ window.PLACES = [
     "time": "45–90 minutes.",
     "cost": "A shared session is about ¥4,000–6,000 for 45–60 minutes. A kimono package is about ¥7,000–10,000 or more.",
     "tips": "Book an English-guided session ahead. Wear socks. The pin is central Kyoto, not one school.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DTkiQyNk8sO/",
+      "https://www.instagram.com/reel/DVO9bOPkwC9/",
+      "https://www.instagram.com/reel/DX9CvMvTW9H/"
+    ],
     "town": "Kyoto",
     "types": [
       "Culture"
@@ -3113,7 +3160,11 @@ window.PLACES = [
     "time": "1–2 hours.",
     "cost": "Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
     "tips": "Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DVskxGjCDis/",
+      "https://www.instagram.com/reel/DWDA35_kzAw/",
+      "https://www.instagram.com/reel/DQKvEiVDR1M/"
+    ],
     "town": "Kyoto",
     "types": [
       "Food",
@@ -3131,7 +3182,11 @@ window.PLACES = [
     "time": "45–90 minutes.",
     "cost": "Free to enter. Snacks are about ¥200–800. Specialty goods vary.",
     "tips": "Cash is preferred at many stalls. Buy, then step aside. Do not walk while eating. Quieter mid-morning or after 15:00.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DYoyoaHJqFq/",
+      "https://www.instagram.com/reel/DTEYKcyk5IU/",
+      "https://www.instagram.com/reel/DFUCxSIybWJ/"
+    ],
     "town": "Kyoto",
     "types": [
       "Food",
@@ -3149,7 +3204,10 @@ window.PLACES = [
     "time": "Flexible.",
     "cost": "Free.",
     "tips": "Demachiyanagi, and the streets further west, are the quieter walk. The pin is Demachiyanagi, one example.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DYWLRQKgq4X/",
+      "https://www.instagram.com/reel/DR4VBAuD_IL/"
+    ],
     "town": "Kyoto",
     "types": [
       "Local life"
@@ -3166,7 +3224,11 @@ window.PLACES = [
     "time": "1.5–2.5 hours.",
     "cost": "About ¥10,000–30,000 or more.",
     "tips": "Book well ahead. A lunch set costs less than dinner. The pin is Pontocho, one example street.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DWi3CVdhcsK/",
+      "https://www.instagram.com/reel/DVGe19kEobU/",
+      "https://www.instagram.com/reel/DQwJ4CiEmpg/"
+    ],
     "town": "Kyoto",
     "types": [
       "Food"
@@ -3183,7 +3245,11 @@ window.PLACES = [
     "time": "Flexible.",
     "cost": "Purchases vary.",
     "tips": "Nishijin and the side streets near Nishiki are a better start than the lanes below Kiyomizu. The pin is Nishijin, one example.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DUv8mkKk0D0/",
+      "https://www.instagram.com/reel/DQqRO8CkmG8/",
+      "https://www.instagram.com/reel/DNNfLfeT-yQ/"
+    ],
     "town": "Kyoto",
     "types": [
       "Shopping"
@@ -3200,7 +3266,11 @@ window.PLACES = [
     "time": "1–2 hours in the park.",
     "cost": "The park is free. Crackers are about ¥200.",
     "tips": "Protect bags and keep some distance. Buy the official crackers only.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DgKSmZGIQxo/",
+      "https://www.instagram.com/reel/DgFAxgNEjLv/",
+      "https://www.instagram.com/reel/DWQ-16aEWX5/"
+    ],
     "town": "Nara",
     "types": [
       "Animals"
@@ -3215,9 +3285,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "The Great Buddha hall.",
     "time": "45–60 minutes.",
-    "cost": "Adult about ¥800–1,000.",
+    "cost": "Adult ¥800 for the Great Buddha Hall.",
     "tips": "Combine it with the deer park. The scale of the hall is the point.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DbLOs-Fhmsg/",
+      "https://www.instagram.com/reel/Da7dE_aRs6l/",
+      "https://www.instagram.com/reel/DS88WEjCfaj/"
+    ],
     "town": "Nara",
     "types": [
       "Culture"
@@ -3232,9 +3306,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "The overnight summit climb. This is separate from a day of looking at Fuji from the lakes.",
     "time": "A full overnight climb.",
-    "cost": "Climbing fee about ¥4,000, plus a mountain hut about ¥10,000.",
+    "cost": "Climbing fee ¥4,000 per person, paid once. In 2026 the Shizuoka trails run to 10 September: Subashiri from 1 July, Fujinomiya and Gotemba from 10 July. The official page does not state a hut price.",
     "tips": "The season is July to early September. Book the hut early. The climb is not possible in May.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DRty82LE7xg/",
+      "https://www.instagram.com/reel/DMUwqR8vnUL/",
+      "https://www.instagram.com/reel/DMTSuFlTzfn/"
+    ],
     "town": "Fuji",
     "types": [
       "Nature"
@@ -3249,9 +3327,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "Owakudani and the shores of Lake Ashi.",
     "time": "A full day.",
-    "cost": "The Hakone Free Pass is about ¥7,100.",
+    "cost": "The adult Hakone Free Pass from Shinjuku is ¥7,100, valid for 2 days.",
     "tips": "Clear days give Fuji views. The Romancecar is the comfortable ride from Shinjuku. Better with a ryokan night. The pin is Owakudani.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DbnaLfOTzHR/",
+      "https://www.instagram.com/reel/DcYYhLixrAu/",
+      "https://www.instagram.com/reel/DRRa2hXEoN5/"
+    ],
     "town": "Hakone",
     "types": [
       "Nature"
@@ -3266,9 +3348,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "The scenic circuit: ropeway, pirate ship, and train.",
     "time": "A full day.",
-    "cost": "Included in the Hakone Free Pass, about ¥7,100.",
+    "cost": "Included in the adult Hakone Free Pass from Shinjuku, ¥7,100 for 2 days.",
     "tips": "Clockwise and counterclockwise both work. The pin is Lake Ashi at Moto-Hakone.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DTWh3p9k5Uo/",
+      "https://www.instagram.com/reel/DcYYhLixrAu/",
+      "https://www.instagram.com/reel/DSv1BMdkxY8/"
+    ],
     "town": "Hakone",
     "types": [
       "Getting around",
@@ -3286,7 +3372,10 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "About ¥20,000–50,000 or more.",
     "tips": "Book early. A room with a private onsen costs more. The pin is Hakone-Yumoto, one example.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DghwfCPJcuN/",
+      "https://www.instagram.com/reel/DhHom6JRinh/"
+    ],
     "town": "Hakone",
     "types": [
       "Stays"
@@ -3301,9 +3390,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "Park trails and waterfalls, including Kegon Falls.",
     "time": "Half a day to a full day from Tokyo.",
-    "cost": "The park is free. Buses are extra. The Kegon Falls lift is about ¥570.",
+    "cost": "The park is free. Buses are extra. The Kegon Falls elevator is ¥600 round trip for adults and ¥400 for elementary students.",
     "tips": "Easy to combine with Toshogu. The pin is Kegon Falls.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DeLeuahjsZq/",
+      "https://www.instagram.com/reel/DVRsYzRk9pC/",
+      "https://www.instagram.com/reel/DQGrq3iExVk/"
+    ],
     "town": "Nikko",
     "types": [
       "Nature"
@@ -3320,7 +3413,11 @@ window.PLACES = [
     "time": "1.5–2 hours.",
     "cost": "Adult ¥1,600 for the shrine. A combination with the museum is ¥2,400.",
     "tips": "From April through October the hours are 9:00–17:00. Cash. An audio guide is ¥500.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DXjrpSSiSzB/",
+      "https://www.instagram.com/reel/DKZO7YIybIC/",
+      "https://www.instagram.com/reel/DXo-DVLkvrD/"
+    ],
     "town": "Nikko",
     "types": [
       "Culture"
@@ -3337,7 +3434,11 @@ window.PLACES = [
     "time": "Half a day to a full day from Tokyo.",
     "cost": "Free to visit. Purchases vary.",
     "tips": "Many kilns welcome visitors. Go for the workshops, not a single shop.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DejJzBIJmCl/",
+      "https://www.instagram.com/reel/DeJv3a_yPVm/",
+      "https://www.instagram.com/reel/Da7Wpfvhwpo/"
+    ],
     "town": "Mashiko",
     "types": [
       "Shopping",
@@ -3353,9 +3454,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "Coastal and hillside paths, with the Great Buddha and Hasedera nearby.",
     "time": "Half a day to a full day from Tokyo.",
-    "cost": "Most paths are free.",
+    "cost": "Most paths are free. Kotoku-in is ¥300 for a general ticket, ¥150 for elementary students, and ¥50 to go inside the Buddha. Preschool children are free.",
     "tips": "The Enoden line is the scenic ride along the coast. The pin is the Great Buddha.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DUWZfalk222/",
+      "https://www.instagram.com/reel/DSZpIr8Eg_D/",
+      "https://www.instagram.com/reel/DSjBad6E797/"
+    ],
     "town": "Kamakura",
     "types": [
       "Nature",
@@ -3373,7 +3478,10 @@ window.PLACES = [
     "time": "Half a day.",
     "cost": "Free.",
     "tips": "Pair the streets with the temples instead of rushing both. The pin is Komachi-dori.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DRD3nCcksDf/",
+      "https://www.instagram.com/reel/DLrrfnNTXj0/"
+    ],
     "town": "Kamakura",
     "types": [
       "Local life",
@@ -3389,9 +3497,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "The thatched-village landscape of Shirakawa-go, with Gokayama in the same valley.",
     "time": "2–3 hours.",
-    "cost": "Free to walk. Houses are ¥300–600 each.",
+    "cost": "Free to walk. The viewpoint shuttle is ¥300 one way for adults. Gassho houses are ¥300–400 a person, and the folk park is ¥800.",
     "tips": "Best as a day trip from Takayama or Kanazawa. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DYozlnStOG7/",
+      "https://www.instagram.com/reel/DUSDQUaEuvS/",
+      "https://www.instagram.com/reel/DTbsf5BEix_/"
+    ],
     "town": "Shirakawa-go",
     "types": [
       "Culture",
@@ -3409,7 +3521,11 @@ window.PLACES = [
     "time": "Half a day to several days.",
     "cost": "The trail is free. Buses and lodgings vary.",
     "tips": "Book buses and lodgings ahead. Shorter sections start from Kii-Tanabe or Hongu. The pin is Hongu Taisha.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DZW_0n1zcg5/",
+      "https://www.instagram.com/reel/DXtbRQkTcBv/",
+      "https://www.instagram.com/reel/DTPkzgwkqw6/"
+    ],
     "town": "Kumano",
     "types": [
       "Nature",
@@ -3427,7 +3543,11 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "About ¥10,000–20,000.",
     "tips": "Meals are usually vegetarian. Book on the temple's own site. The pin is Danjogaran.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DYPP5SOBaIM/",
+      "https://www.instagram.com/reel/DPTZIXHD5ZV/",
+      "https://www.instagram.com/reel/DQ5FZTMEs_1/"
+    ],
     "town": "Koyasan",
     "types": [
       "Stays",
@@ -3443,9 +3563,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "An original castle, and one of the best preserved in Japan.",
     "time": "2–3 hours.",
-    "cost": "Adult ¥1,000. A garden combination is available.",
+    "cost": "General admission, 18 and older, is ¥2,500. Himeji residents pay ¥1,000. Under 18 is free. The castle and Kokoen combination is ¥2,600.",
     "tips": "An easy stop on the train between Osaka and Hiroshima.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DhZrTglSE7J/",
+      "https://www.instagram.com/reel/Df6AP9LvLdn/",
+      "https://www.instagram.com/reel/DVay9X0E0GK/"
+    ],
     "town": "Himeji",
     "types": [
       "Culture"
@@ -3462,7 +3586,11 @@ window.PLACES = [
     "time": "1–1.5 hours.",
     "cost": "About ¥5,000–15,000 or more.",
     "tips": "Easy from Osaka. Many of the restaurants are near Sannomiya. The pin is Sannomiya, not one restaurant.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DeHS-6JhsbI/",
+      "https://www.instagram.com/reel/DV3AXuCE5G0/",
+      "https://www.instagram.com/reel/DLg-kqKTbX6/"
+    ],
     "town": "Kobe",
     "types": [
       "Food"
@@ -3479,7 +3607,11 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "About ¥15,000–40,000 or more per person.",
     "tips": "An easy onsen break from Osaka. The pin is the town, not one inn.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/De1FEiSD_dG/",
+      "https://www.instagram.com/reel/DeyF38kPlN6/",
+      "https://www.instagram.com/reel/DT4BTAHEnof/"
+    ],
     "town": "Arima",
     "types": [
       "Stays"
@@ -3494,9 +3626,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "Contemporary art and architecture on Naoshima, with Teshima and Inujima nearby.",
     "time": "A full day, or overnight.",
-    "cost": "Museums are ¥1,000–2,500 each, plus the ferry.",
+    "cost": "Chichu is ¥2,800 at the door on a weekday and ¥3,000 on weekends and holidays. Online is ¥2,500 and ¥2,700 when that sale is open. Children 15 and under are free. The Uno–Miyanoura adult ferry is ¥370 one way.",
     "tips": "Plan the ferries before the day. Chichu Museum is the highlight. The pin is Chichu.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DWYaGynjGZg/",
+      "https://www.instagram.com/reel/DL2FiNHyY7o/",
+      "https://www.instagram.com/reel/DSJxeOHEZxd/"
+    ],
     "town": "Naoshima",
     "types": [
       "Culture"
@@ -3513,7 +3649,9 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "From about ¥50,000.",
     "tips": "Book far ahead. The stay includes museum access.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DMkcCyITRFh/"
+    ],
     "town": "Naoshima",
     "types": [
       "Stays",
@@ -3531,7 +3669,11 @@ window.PLACES = [
     "time": "A full day from Naha.",
     "cost": "Tours are about ¥8,000–15,000.",
     "tips": "Book the boat from Naha. The water is the reason to go. The pin is Zamami.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DdJACf3Tf16/",
+      "https://www.instagram.com/reel/DXxyOEeQLSe/",
+      "https://www.instagram.com/reel/DWNWyFnD7yx/"
+    ],
     "town": "Kerama",
     "types": [
       "Animals",
@@ -3547,9 +3689,13 @@ window.PLACES = [
     "pin": "exact",
     "brief": "Bears, deer, and birding in Shiretoko National Park, not in a zoo.",
     "time": "Several days.",
-    "cost": "Depends on the tour.",
+    "cost": "The elevated boardwalk is free. Outside bear season the ground-path lecture is ¥450 for ages 12 and older. From 10 May to 31 July a guided walk is required: ¥7,000 for the large loop or ¥4,000 for the small loop, same day, ages 12 and older.",
     "tips": "Go with a guide. Bears are the safety reason. The pin is Shiretoko Five Lakes.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DSwhcjEkiRk/",
+      "https://www.instagram.com/reel/DhU-JPIBGx1/",
+      "https://www.instagram.com/reel/DUgxpTrEXjo/"
+    ],
     "town": "Shiretoko",
     "types": [
       "Animals",
@@ -3567,7 +3713,11 @@ window.PLACES = [
     "time": "30–60 minutes.",
     "cost": "About ¥900–1,500 a bowl.",
     "tips": "Tonkotsu is the Fukuoka style. Miso is the Sapporo style. The pin is Hakata, one example, not the only city.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DS2RKDejFKC/",
+      "https://www.instagram.com/reel/DSuIrHJkaZa/",
+      "https://www.instagram.com/reel/DSHZ4gUAb2E/"
+    ],
     "town": "",
     "types": [
       "Food"
@@ -3582,9 +3732,13 @@ window.PLACES = [
     "pin": "example",
     "brief": "A day on a bike on a route other than the Shimanami Kaido.",
     "time": "Half a day to a full day.",
-    "cost": "Rental is about ¥1,000–2,000 a day.",
+    "cost": "Moriyama City’s Biwaichi rental at Misaki Park is ¥3,000 a day for residents and ¥4,000 for visitors. Other shops differ. The pin is Otsu, one example.",
     "tips": "Confirm the shop still rents before you plan the day. The pin is Otsu, on the Lake Biwa route, one example.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DYGk0D6Sx4n/",
+      "https://www.instagram.com/reel/DYJKVF-CLwK/",
+      "https://www.instagram.com/reel/DWG5B5JARCn/"
+    ],
     "town": "",
     "types": [
       "Getting around"
@@ -3599,9 +3753,13 @@ window.PLACES = [
     "pin": "example",
     "brief": "Dinner on a covered boat on a Tokyo river.",
     "time": "About 2 hours.",
-    "cost": "About ¥8,000–15,000 or more.",
+    "cost": "Funayado Tsurishin in Asakusa prints ¥13,000 per adult, tax included, for its basic 2.5-hour shared cruise. Other boats differ.",
     "tips": "It is seasonal. Book the evening. The pin is Asakusa, one boarding area.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DWbq7J2E1m0/",
+      "https://www.instagram.com/reel/DTukWFSE3TZ/",
+      "https://www.instagram.com/reel/DOr_-Pukjrn/"
+    ],
     "town": "Tokyo",
     "types": [
       "Food"
@@ -3618,7 +3776,11 @@ window.PLACES = [
     "time": "30–60 minutes.",
     "cost": "A meal is often about ¥1,000–3,000.",
     "tips": "Late afternoon is when some counters discount. The pin is Tokyo Station, one example.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DhShlHYu3VP/",
+      "https://www.instagram.com/reel/De25zxUu4N8/",
+      "https://www.instagram.com/reel/DSwteexERvy/"
+    ],
     "town": "",
     "types": [
       "Food"
@@ -3635,7 +3797,11 @@ window.PLACES = [
     "time": "One night.",
     "cost": "About ¥3,000–6,000.",
     "tips": "Clean and simple, and a reasonable option if you are traveling alone. The pin is Shinjuku, one example.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/Deguf4gBAah/",
+      "https://www.instagram.com/reel/DWL5nYgBo_P/",
+      "https://www.instagram.com/reel/DVGvYigCUNP/"
+    ],
     "town": "",
     "types": [
       "Stays"
@@ -3652,7 +3818,11 @@ window.PLACES = [
     "time": "Tokyo to Kyoto is about 2–2.5 hours.",
     "cost": "A reserved seat is about ¥13,500–14,200.",
     "tips": "Reserve on SmartEX. Hikari is covered by a JR Pass. Nozomi needs a surcharge. The pin is Tokyo Station, the usual start.",
-    "reels": [],
+    "reels": [
+      "https://www.instagram.com/reel/DcFFeC5BTiB/",
+      "https://www.instagram.com/reel/DYN7k5ESCMw/",
+      "https://www.instagram.com/reel/DU4dlVGkioE/"
+    ],
     "town": "",
     "types": [
       "Getting around"

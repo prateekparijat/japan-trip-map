@@ -38,7 +38,10 @@ add("edo-tokyo-museum","Tokyo","Edo-Tokyo Open-Air Architectural Museum",35.7158
 "Historic buildings moved into Koganei Park, from Edo houses to early Showa shops and a public bath. Some rooms informed Ghibli drawings.",
 "Half a day with travel. 1.5–2.5 hours on site. About 40–60 minutes from central Tokyo plus a short bus.","About ¥400.",
 "Closed Mondays. Pair it with a walk in the park.",
-["https://www.instagram.com/reel/DWfUhtKCvry/","https://www.instagram.com/reel/DK6Pgb-MvjF/","https://www.instagram.com/reel/DYhPvXsyjPl/"])
+[
+"https://www.instagram.com/reel/DWfUhtKCvry/",
+"https://www.instagram.com/reel/DK6Pgb-MvjF/",
+"https://www.instagram.com/reel/DX6p1tKTGxP/"])
 add("hands-on","Tokyo","Hands-on workshops",35.6442,139.6988,"example",
 "Small kintsugi or sushi sessions. A short class in a real shop is closer to a living practice than a large tourist show.",
 "Usually 1.5–3 hours.","About ¥5,000–15,000.",
@@ -76,7 +79,7 @@ add("sayama","Tokyo","Sayama Hills and Totoro Forest",35.7894,139.4142,"exact",
 ["https://www.instagram.com/reel/DVYHKqRAAou/","https://www.instagram.com/reel/DZtvPvsxvNA/","https://www.instagram.com/reel/DaCcz1nydBf/"])
 add("niijima","Tokyo","Niijima",34.3772,139.2572,"exact",
 "An Izu island with a long white beach, surf, and an open-air onsen that mixes with seawater.",
-"Overnight. Jet from Takeshiba about 2 h 50 min; the morning jet does not run every day. The large ship leaves at night and arrives the next morning.","Dec 2026 adult one way: jet ¥13,560, large ship 2nd class ¥8,850. Chofu flight ¥16,600. Lodging extra. The village page does not list Yunohama as free.",
+"Overnight. Jet from Takeshiba about 2 h 50 min; the morning jet does not run every day. The large ship leaves at night and arrives the next morning.","Dec 2026 adult one way: jet ¥13,560, large ship 2nd class ¥8,850. Chofu flight ¥16,600. Lodging extra. Yunohama open-air bath is free. It is swimsuit-only and closed for cleaning from 6:00 to 9:00.",
 "Confirm that day's port before you leave. The bath is 24 hours and swimsuits are required; the hot shower is paid.",
 ["https://www.instagram.com/reel/DMhIaG2Tg2a/","https://www.instagram.com/reel/DNKJFIJvvV8/","https://www.instagram.com/reel/C8ZDxWTKkRJ/"])
 add("shikinejima","Tokyo","Shikinejima",34.3205,139.2162,"exact",
@@ -88,7 +91,10 @@ add("oshima","Tokyo","Izu Oshima",34.736,139.399,"exact",
 "A volcanic Izu island with a coastal cycling loop and hiking on Mount Mihara.",
 "Overnight, or a long day. Jets from Takeshiba take about 1 h 45 min, at 8:35 and 13:25 in the current timetable.","Dec 2026 adult one way: jet ¥10,650, large ship 2nd class ¥6,570. Lodging extra.",
 "The day's island port can change with weather. Check volcanic notices before Mount Mihara. The pin is the mountain.",
-["https://www.instagram.com/reel/DMWl_fPSoEO/","https://www.instagram.com/reel/DDba6kMydB-/"])
+[
+"https://www.instagram.com/reel/DMWl_fPSoEO/",
+"https://www.instagram.com/reel/DDba6kMydB-/",
+"https://www.instagram.com/reel/DWlXOSPShnN/"])
 add("enoshima","Tokyo","Enoshima and the Shonan coast",35.2998,139.4803,"exact",
 "A small island linked by a bridge, with sea caves, a lighthouse, and the Shonan beach towns around it. Fuji is visible on a clear day.",
 "Half a day to a full day by train.","Walking is free. Caves, the Sea Candle, and the escalator are ticketed.",
@@ -243,7 +249,10 @@ add("takeshita","Tokyo","Harajuku and Takeshita Street",35.6715,139.7030,"exact"
 "Youth fashion and a dense commercial strip in front of Harajuku Station.",
 "45–90 minutes.","Free to walk.",
 "Weekends are extremely crowded. Side streets are slightly calmer. Only one recent Reel clearly showed the street.",
-["https://www.instagram.com/reel/DUnbJnKEmNo/"])
+[
+"https://www.instagram.com/reel/DUnbJnKEmNo/",
+"https://www.instagram.com/reel/DZpK_3uNqgO/",
+"https://www.instagram.com/reel/DUThdspFIHy/"])
 add("ginza","Tokyo","Ginza",35.6717,139.7649,"exact",
 "Department stores, luxury shopping, and the Kabukiza area.",
 "1–3 hours.","Free to walk.",
@@ -330,7 +339,10 @@ add("nakanoshima","Osaka","Nakanoshima Park",34.6932,135.5085,"exact",
 "A narrow park on the river island between the Dojima and Tosabori rivers.",
 "30–60 minutes.","Free.",
 "A short break between central stops.",
-["https://www.instagram.com/reel/Dg0C60xziUm/","https://www.instagram.com/reel/DYi5q8TBb3-/"])
+[
+"https://www.instagram.com/reel/Dg0C60xziUm/",
+"https://www.instagram.com/reel/DYi5q8TBb3-/",
+"https://www.instagram.com/reel/DYRcMRgRw3D/"])
 add("keitakuen","Osaka","Tennoji Park and Keitakuen",34.6512,135.5118,"exact",
 "Park space near Tennoji with a traditional garden, Keitakuen, around a pond.",
 "45–90 minutes. About 5 minutes from Dobutsuen-mae exit 1. Open 9:30–17:00.","Keitakuen adult ¥300, cash only. The surrounding park is not on that ticket.",
@@ -363,7 +375,7 @@ add("ikoma","Osaka","Mount Hiraoka and Ikoma",34.679,135.650,"exact",
 ["https://www.instagram.com/reel/DapwMs8PLpn/","https://www.instagram.com/reel/DXl4kECEYyU/","https://www.instagram.com/reel/DO0Tkb6k3PP/"])
 add("rokko","Osaka","Mount Rokko",34.778,135.263,"exact",
 "A longer day on the Hyogo side, with trails, views, and an onsen option at the end.",
-"A full day. City bus to the cable is about 20–30 minutes from the Rokko rail stations, then the cable is about 10 minutes.","Cable adult one way ¥800, round trip ¥1,550. Transit IC is not accepted. A day-use onsen fee was not on the pages checked.",
+"A full day. City bus to the cable is about 20–30 minutes from the Rokko rail stations, then the cable is about 10 minutes.","Cable adult one way ¥800, round trip ¥1,550. Transit IC is not accepted. Hotel Kobe Rokko Geihinkan’s day bath is ¥1,500 for an adult, plus a ¥75 bathing tax, from 11:00 to 14:00.",
 "Treat it as its own day. Weekday midday cable cars are every 30 minutes. Recent Reels mostly show the Garden Terrace rather than a trail.",
 ["https://www.instagram.com/reel/DXq9ao-DiQ7/","https://www.instagram.com/reel/DS8gQwhEyeL/","https://www.instagram.com/reel/DSv43S6Eu9O/"])
 add("nakazaki","Osaka","Nakazakicho",34.7082,135.5052,"exact",
@@ -390,12 +402,18 @@ add("karahori","Osaka","Karahori Shotengai",34.676,135.515,"exact",
 "A covered arcade of antiques, second-hand goods, and independent shops.",
 "45–90 minutes.","Free to walk.",
 "Specialty shopping rather than everyday groceries.",
-["https://www.instagram.com/reel/DSHhDdvExfT/","https://www.instagram.com/reel/DOhis3bjzvF/"])
+[
+"https://www.instagram.com/reel/DSHhDdvExfT/",
+"https://www.instagram.com/reel/DOhis3bjzvF/",
+"https://www.instagram.com/reel/DMorDyWvy25/"])
 add("tanimachi","Osaka","Tanimachi 6-chome lanes",34.6755,135.5165,"exact",
 "Older machiya and small workshops just off the Karahori arcade.",
 "About an hour.","Free to walk.",
 "Low visitor presence. Only one recent Reel showed the lane itself.",
-["https://www.instagram.com/reel/DV5P41aOxrm/"])
+[
+"https://www.instagram.com/reel/DV5P41aOxrm/",
+"https://www.instagram.com/reel/DWDNYBWvMVq/",
+"https://www.instagram.com/reel/DP57xStEbCb/"])
 add("nishinari","Osaka","Nishinari",34.650,135.498,"exact",
 "Residential and shopping-street fabric south of Shinsekai, with a higher local-life density.",
 "Flexible.","Free to walk.",
@@ -465,12 +483,17 @@ add("kaiyukan","Osaka","Osaka Aquarium Kaiyukan",34.6545,135.4289,"exact",
 "The large aquarium on Osaka Bay.",
 "2–3 hours. Osakako Station exit 1 is about 5 minutes on foot.","Adult prices on the December 2026 calendar ran ¥2,700–¥3,500 by day. The day checked was ¥3,200.",
 "A timed e-ticket is safer than the window. Last entry is one hour before closing. The central tank is the whale shark.",
-["https://www.instagram.com/reel/DgorzvfJXmP/","https://www.instagram.com/reel/DTIQJkmEYKf/"])
+[
+"https://www.instagram.com/reel/DgorzvfJXmP/",
+"https://www.instagram.com/reel/DTIQJkmEYKf/",
+"https://www.instagram.com/reel/DXJzcmXk3VJ/"])
 add("osaka-basho","Osaka","Sumo tournament in Osaka",34.666,135.501,"exact",
 "The official Osaka basho when it is scheduled.",
 "Half a day or more. The venue on the ticket page is Edion Arena Osaka.","The page still shows the March 2026 table, not a new list: tamari ¥20,000, chair D ¥3,500, chair A ¥6,500 on a weekday.",
 "Do not treat that table as the next tournament until a new one is posted. Different from Sumo Studio. The pin is the arena.",
-["https://www.instagram.com/reel/DVnNnOZE2s8/"])
+[
+"https://www.instagram.com/reel/DVnNnOZE2s8/",
+"https://www.instagram.com/reel/DUshS2zkpJp/"])
 add("shitennoji-market","Osaka","Shitennoji flea market",34.6542,135.5163,"exact",
 "A monthly antiques market at the temple, usually on the 21st and 22nd.",
 "A morning on market days.","Free entry.",
@@ -485,12 +508,18 @@ add("solaniwa","Osaka","Solaniwa Onsen",34.667,135.461,"exact",
 "A deep-source spring complex in the Osaka Bay Tower.",
 "2–3 hours. Connected to Bentencho Station, about 10 minutes by train from Umeda.","Adult day entry ¥2,310–¥3,630 by ticket type. From 17:00 some types drop to ¥1,980 or ¥2,420. A ¥150 bath tax is extra when the bath charge is over ¥1,500.",
 "Closed on a listed Wednesday each month. Last entry 22:00. The main bath is on the 5th floor.",
-["https://www.instagram.com/reel/DQrB5KVj737/","https://www.instagram.com/reel/DLIufSmxQI-/"])
+[
+"https://www.instagram.com/reel/DQrB5KVj737/",
+"https://www.instagram.com/reel/DLIufSmxQI-/",
+"https://www.instagram.com/reel/DhHzp7QRpU_/"])
 add("osaka-ryokan","Osaka","Urban ryokan-style hotels",34.6665,135.5065,"example",
 "City stays with tatami, yukata, and a large or natural bath. Onyado Nono is the one with a verified Reel.",
 "Overnight. Osaka Metro from Namba to Nippombashi is about 2 minutes, then 1 minute from exit 6.","No room rate is printed on the hotel pages. The booking calendar is the price. Parking is ¥2,500 a stay, which is not the room.",
 "The bath is Hanafū no Yu on the 2nd floor. Free night soba is 21:30–23:00. The pin is Onyado Nono Namba.",
-["https://www.instagram.com/reel/DWD0z0zDiI8/"])
+[
+"https://www.instagram.com/reel/DWD0z0zDiI8/",
+"https://www.instagram.com/reel/DSUU4QQiTkU/",
+"https://www.instagram.com/reel/DXgwP_3kosd/"])
 
 # Hiroshima
 add("miyajima","Hiroshima","Miyajima",34.2959,132.3198,"exact",
@@ -527,7 +556,10 @@ add("hiroshima-okonomi","Hiroshima","Hiroshima-style okonomiyaki",34.393,132.459
 "The local layered version, with cabbage, noodles, egg, and batter on a teppan.",
 "45–90 minutes.","Usually ¥1,000–2,000.",
 "Okonomimura concentrates many shops. A single neighbourhood counter is less of a visitor stop. The pin is a central counter area.",
-["https://www.instagram.com/reel/DbssegjTnuU/","https://www.instagram.com/reel/DWIx6PSkuL7/"])
+[
+"https://www.instagram.com/reel/DbssegjTnuU/",
+"https://www.instagram.com/reel/DWIx6PSkuL7/",
+"https://www.instagram.com/reel/DVmWXBpk45V/"])
 add("hiroshima-oysters","Hiroshima","Hiroshima oysters",34.299,132.322,"exact",
 "Seasonal oyster grills, especially around Miyajima and the bay.",
 "Flexible around the meal.","On the Miyajima association list, one grilled oyster is ¥250 at Setouchi Grill Zipangu. An oyster okonomiyaki at Sakuramaru is ¥1,200. Other huts do not publish a price.",
@@ -552,7 +584,10 @@ add("okonomimura","Hiroshima","Okonomimura",34.3925,132.462,"exact",
 "A multi-storey building of Hiroshima-style okonomiyaki shops.",
 "45–90 minutes.","Food usually ¥1,000–2,000.",
 "Convenient, and more visitor-oriented than a single neighbourhood shop.",
-["https://www.instagram.com/reel/DR4UOz8E8iE/","https://www.instagram.com/reel/DOi0-CcEwDn/"])
+[
+"https://www.instagram.com/reel/DR4UOz8E8iE/",
+"https://www.instagram.com/reel/DOi0-CcEwDn/",
+"https://www.instagram.com/reel/C6yI11dPqBn/"])
 add("onomichi","Hiroshima","Onomichi",34.409,133.205,"exact",
 "A port town of hillside temples, cats, and coastal views, often used to start the Shimanami Kaido.",
 "Half a day to a full day.","Free to walk.",
@@ -569,7 +604,10 @@ add("jigokudani","Nagano","Jigokudani snow monkeys",36.733,138.462,"exact",
 "Wild Japanese macaques in a hot-spring valley. The viewing area is managed. The animals are not captive.",
 "Half a day from Yudanaka: bus about 15 minutes to the park entrance, then about 35 minutes on foot. From Nagano, add the train to Yudanaka.","From December 2026, adult ¥1,000 at the gate, or ¥880 online. This is not a bath.",
 "Winter is the classic season. The path can be snowy. Do not feed or touch the monkeys.",
-["https://www.instagram.com/reel/DVGhDpyk3mo/","https://www.instagram.com/reel/DT97zUpCW1n/"])
+[
+"https://www.instagram.com/reel/DVGhDpyk3mo/",
+"https://www.instagram.com/reel/DT97zUpCW1n/",
+"https://www.instagram.com/reel/DhMyHsOTL9s/"])
 add("togakushi","Nagano","Togakushi and the cedar avenue",36.742,138.088,"exact",
 "A shrine complex approached by a long avenue of old cedars.",
 "Half a day from Nagano.","Walking the avenue is free.",
@@ -589,7 +627,10 @@ add("hakuba","Nagano","Hakuba Valley in the green season",36.698,137.861,"exact"
 "Mountain hiking when the valley is green, rather than the ski season.",
 "A full day or overnight.","At Iwatake, the 2026 green-season resort ticket is adult ¥2,900 and includes a gondola round trip. The 2026 season listed was 23 April–15 November.",
 "The pin is Hakuba Goryu, where the recent hiking Reels were filmed. Lifts can stop for weather.",
-["https://www.instagram.com/reel/DeWzo_dN5h1/","https://www.instagram.com/reel/DY4DGIwzfAX/"])
+[
+"https://www.instagram.com/reel/DY4DGIwzfAX/",
+"https://www.instagram.com/reel/DXl0jq9iaGA/",
+"https://www.instagram.com/reel/DYdb212Tln5/"])
 add("shiga","Nagano","Shiga Kogen",36.748,138.522,"exact",
 "A high plateau of trails, ponds, and open mountain scenery.",
 "A full day or overnight.","Transport, plus optional lifts.",
@@ -614,7 +655,10 @@ add("zenkoji-approach","Nagano","Zenko-ji approach",36.6595,138.1875,"exact",
 "The streets leading to the temple, with shops, restaurants, and older urban fabric.",
 "1–2 hours.","Free to walk.",
 "A stronger local rhythm than the halls alone.",
-["https://www.instagram.com/reel/DR1bwb3D4b3/","https://www.instagram.com/reel/DSeCptpk7pW/"])
+[
+"https://www.instagram.com/reel/DR1bwb3D4b3/",
+"https://www.instagram.com/reel/DSeCptpk7pW/",
+"https://www.instagram.com/reel/DbA8xofTCIH/"])
 add("zenkoji-hall","Nagano","Zenko-ji hall and the okaidan",36.6614,138.1878,"exact",
 "The main temple, including the dark passage under the altar.",
 "45–90 minutes. In December and February the inner hall closes at 16:00.","The inner hall, okaidan, and history museum are one ticket: general ¥800. Whether the approach and outer hall are free was not stated on that page.",
@@ -629,7 +673,10 @@ add("shinshu-soba","Nagano","Shinshu soba",36.648,138.194,"example",
 "The local buckwheat noodle, served all over Nagano city and the nearby towns.",
 "30–60 minutes.","Often ¥800–1,500.",
 "An everyday food of the region. The pin is central Nagano. One Reel is specifically Togakushi soba-making.",
-["https://www.instagram.com/reel/DYzlZ_mvnYw/","https://www.instagram.com/reel/DXeTHxwT5fy/"])
+[
+"https://www.instagram.com/reel/DYzlZ_mvnYw/",
+"https://www.instagram.com/reel/DXeTHxwT5fy/",
+"https://www.instagram.com/reel/DfN3SsuSQ8n/"])
 add("nozawa","Nagano","Nozawa Onsen",36.922,138.441,"exact",
 "An onsen village with public baths and a strong local bathing habit.",
 "Overnight is the right length.","The 13 outdoor baths ask for a voluntary donation, not a set fee. Furusato-no-yu is adult ¥700. Spa Rina is adult ¥900.",
@@ -644,12 +691,17 @@ add("nakamachi","Nagano","Matsumoto Nakamachi and Nawate",36.234,137.971,"exact"
 "Merchant streets and the frog street beside the castle.",
 "1–2 hours.","Free to walk.",
 "Often more atmospheric than the castle interior alone. Only one recent Reel showed the street itself.",
-["https://www.instagram.com/reel/DRdpLfjibIp/"])
+[
+"https://www.instagram.com/reel/DRdpLfjibIp/",
+"https://www.instagram.com/reel/DRJt8HUkRP5/"])
 add("karuizawa","Nagano","Karuizawa",36.348,138.597,"exact",
 "A resort town of shops, cafes, and easy access to scenery.",
 "Half a day to a full day.","Free to walk.",
-"More commercial than the onsen villages. The pin is Kumoba Pond. Only one Reel sits inside the recent window.",
-["https://www.instagram.com/reel/DJ0mloqToO2/"])
+"More commercial than the onsen villages. The pin is Kumoba Pond.",
+[
+"https://www.instagram.com/reel/DJ0mloqToO2/",
+"https://www.instagram.com/reel/DN22ZgH5q5v/",
+"https://www.instagram.com/reel/DT6ZGz8Etmy/"])
 
 # Miyagi
 add("matsushima","Miyagi","Matsushima Bay",38.368,141.064,"exact",
@@ -666,7 +718,10 @@ add("kinkasan","Miyagi","Kinkasan",38.297,141.568,"exact",
 "An island off the Oshika Peninsula with free-roaming deer in a more natural setting.",
 "A full day from Ayukawa, not a side trip from central Sendai. The scheduled boat is about 20 minutes.","Whale boat round trip, adult ¥3,000. A water taxi for up to 5 adults is ¥17,500.",
 "Further than Matsushima. Give it its own day.",
-["https://www.instagram.com/reel/DdcydobyRuP/","https://www.instagram.com/reel/DYtGaSmT08B/"])
+[
+"https://www.instagram.com/reel/DdcydobyRuP/",
+"https://www.instagram.com/reel/DYtGaSmT08B/",
+"https://www.instagram.com/reel/DPQkqLOjh6K/"])
 add("tashirojima","Miyagi","Tashirojima",38.300,141.417,"exact",
 "An island known for free-roaming cats. They are not a managed exhibit.",
 "A full day. Ishinomaki Station to the Chuo terminal is about a 17-minute walk. The winter ride time was only printed as a timetable image.","Ajishima Line adult one way ¥1,250 to Odomari or Nitoda. Cash only.",
@@ -676,7 +731,10 @@ add("urato","Miyagi","Urato Islands",38.333,141.128,"exact",
 "Islands near Matsushima with a quieter coast than the main viewpoints.",
 "Half a day to a full day. The first boat leaves Shiogama at 5:30 and reaches Katsurashima at 5:48.","Adult one way from Shiogama: Katsurashima ¥520, Nonoshima or Ishihama ¥580, Sabusawa or Hoojima ¥630.",
 "Less visited than the primary Matsushima stops. The pin is Katsurashima.",
-["https://www.instagram.com/reel/DXyBIGnPDEh/","https://www.instagram.com/reel/DVssjuOE0wn/"])
+[
+"https://www.instagram.com/reel/DXyBIGnPDEh/",
+"https://www.instagram.com/reel/DVssjuOE0wn/",
+"https://www.instagram.com/reel/DLgnz05yalp/"])
 add("sendai-walks","Miyagi","Sendai parks and the Hirose River",38.265,140.872,"exact",
 "Short city walks, especially the zelkova trees of Jozenji-dori and the Hirose riverbank.",
 "30–90 minutes.","Free.",
@@ -691,12 +749,14 @@ add("sendai-arcades","Miyagi","Ichibancho and Clis Road",38.260,140.870,"exact",
 "Covered shopping streets of everyday shops and casual food.",
 "45–90 minutes.","Free to walk.",
 "Practical local commerce. The pin is the Ichibancho arcade.",
-["https://www.instagram.com/reel/DUnXwpUk_Id/","https://www.instagram.com/reel/DRHAQIAjySt/"])
+[
+"https://www.instagram.com/reel/DSes2d3E1t1/",
+"https://www.instagram.com/reel/DVPAtdSkw_6/"])
 add("sendai-sento","Miyagi","Sendai neighbourhood sento",38.262,140.869,"example",
 "Ordinary public baths in residential Sendai.",
 "45–90 minutes.","Usually ¥500–800.",
-"Only one Reel showed a neighbourhood bath. The others were large super-sento. The pin is the Kokubuncho bath in that Reel.",
-["https://www.instagram.com/reel/DUxv3DlEuyE/"])
+"No public Reel of a neighbourhood bath passed. Hits were an izakaya, super-sento, or hotel baths.",
+[])
 add("gyutan","Miyagi","Gyutan",38.260,140.881,"example",
 "Sendai’s thick-cut grilled beef tongue, often as a set with barley rice and oxtail soup.",
 "45–90 minutes.","A set often ¥1,500–3,000.",
@@ -730,207 +790,319 @@ add("sakunami","Miyagi","Sakunami Onsen",38.318,140.648,"exact",
 add("nono-sendai","Miyagi","Onyado Nono Sendai",38.2605,140.8825,"exact",
 "A central Sendai hotel with a large natural-spring bath and a more traditional room feel.",
 "Overnight. About 12 minutes on foot from JR Sendai, or outside Hirose-dori subway east exit 2.","No room rate is printed on the hotel pages. If the rate is ¥6,000 or more per person before tax, Sendai adds a ¥300 lodging tax.",
-"A practical mix of a city hotel and an onsen. Only one Reel is inside the recent window.",
-["https://www.instagram.com/reel/DO5qgvWCVZG/"])
+"A practical mix of a city hotel and an onsen.",
+[
+"https://www.instagram.com/reel/DO5qgvWCVZG/",
+"https://www.instagram.com/reel/DFtr8toT0v8/",
+"https://www.instagram.com/reel/C1ULyrdP-Kv/"])
 
 # Added from late-2026 top-list gaps. Costs are the figures supplied with that list.
 # Kyoto
 add("arashiyama","Kyoto","Arashiyama bamboo grove",35.0170,135.6719,"exact",
 "The bamboo grove and the riverside paths. A first-timer walk that is on almost every Kyoto list.",
-"1.5–3 hours.","The grove and paths are free. Tenryu-ji is ¥500–1,000.",
+"1.5–3 hours.","The grove is not a ticketed garden. Tenryu-ji garden is ¥500 for high school and older, and ¥300 for elementary and middle school. Buildings add ¥300.",
 "Arrive before 8:00. The bamboo is free. The temple gardens are paid.",
-[])
+[
+"https://www.instagram.com/reel/Df6mRJnz_I1/",
+"https://www.instagram.com/reel/De7LpK4T2e6/",
+"https://www.instagram.com/reel/Daxg1JSpJ8C/"])
 add("fushimi-inari","Kyoto","Fushimi Inari",34.9671,135.7727,"exact",
 "The shrine of the vermilion torii, and the paths that climb the hill behind it.",
 "30 minutes to more than 2 hours.","Free.",
 "Open 24 hours. Go at dawn. The lower gates are crowded by mid-morning.",
-[])
+[
+"https://www.instagram.com/reel/DgkH5R8RXZG/",
+"https://www.instagram.com/reel/DZcgotSTHaj/",
+"https://www.instagram.com/reel/DXPHXrhjIvP/"])
 add("kinkakuji","Kyoto","Kinkaku-ji",35.0394,135.7292,"exact",
 "The Golden Pavilion and its garden.",
 "45–60 minutes.","Adult ¥500.",
 "It is crowded. Go early. The garden is the visit.",
-[])
+[
+"https://www.instagram.com/reel/DXBTl4fRKW1/",
+"https://www.instagram.com/reel/DNkRNJEuadB/",
+"https://www.instagram.com/reel/DFFbM4Oz55R/"])
 add("kiyomizu","Kyoto","Kiyomizu-dera",34.9948,135.7850,"exact",
 "The hillside temple, reached through Sannenzaka and Ninenzaka.",
 "60–90 minutes, plus the approach.","Adult ¥500. Child ¥200.",
 "Opens at 6:00. Arrive at opening. Cash only. The two lanes are part of the visit.",
-[])
+[
+"https://www.instagram.com/reel/Df8pfqaDN-_/",
+"https://www.instagram.com/reel/DetYk80y6zB/",
+"https://www.instagram.com/reel/DdrS21vvfTh/"])
 add("gion","Kyoto","Gion and Miyagawacho",35.0037,135.7758,"exact",
 "An evening walk through the geisha district.",
 "1–2 hours in the evening.","Free.",
 "Best at dusk. These are residential streets. Do not follow people or take their photograph.",
-[])
+[
+"https://www.instagram.com/reel/Dg3wXGuh9eu/",
+"https://www.instagram.com/reel/DgKX8FPPShj/",
+"https://www.instagram.com/reel/DerASuZS7vb/"])
 add("tea-ceremony","Kyoto","Tea ceremony",35.0036,135.7715,"example",
 "A participatory tea ceremony. Most first-timer sessions are in Kyoto.",
 "45–90 minutes.","A shared session is about ¥4,000–6,000 for 45–60 minutes. A kimono package is about ¥7,000–10,000 or more.",
 "Book an English-guided session ahead. Wear socks. The pin is central Kyoto, not one school.",
-[])
+[
+"https://www.instagram.com/reel/DTkiQyNk8sO/",
+"https://www.instagram.com/reel/DVO9bOPkwC9/",
+"https://www.instagram.com/reel/DX9CvMvTW9H/"])
 add("fushimi-sake","Kyoto","Fushimi sake tasting",34.9298,135.7614,"example",
 "Brewery tasting in Fushimi, a working sake district.",
 "1–2 hours.","Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
 "Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery.",
-[])
+[
+"https://www.instagram.com/reel/DVskxGjCDis/",
+"https://www.instagram.com/reel/DWDA35_kzAw/",
+"https://www.instagram.com/reel/DQKvEiVDR1M/"])
 add("nishiki","Kyoto","Nishiki Market",35.0050,135.7648,"exact",
 "The covered food market, and the stalls for pickles, knives, and sweets.",
 "45–90 minutes.","Free to enter. Snacks are about ¥200–800. Specialty goods vary.",
 "Cash is preferred at many stalls. Buy, then step aside. Do not walk while eating. Quieter mid-morning or after 15:00.",
-[])
+[
+"https://www.instagram.com/reel/DYoyoaHJqFq/",
+"https://www.instagram.com/reel/DTEYKcyk5IU/",
+"https://www.instagram.com/reel/DFUCxSIybWJ/"])
 add("kyoto-neighbourhoods","Kyoto","Quieter Kyoto neighbourhoods",35.0305,135.7730,"example",
 "Residential streets away from the main temples.",
 "Flexible.","Free.",
 "Demachiyanagi, and the streets further west, are the quieter walk. The pin is Demachiyanagi, one example.",
-[])
+[
+"https://www.instagram.com/reel/DYWLRQKgq4X/",
+"https://www.instagram.com/reel/DR4VBAuD_IL/"])
 add("kaiseki","Kyoto","Kyoto kaiseki",35.0083,135.7708,"example",
 "A traditional multi-course meal in a Kyoto setting.",
 "1.5–2.5 hours.","About ¥10,000–30,000 or more.",
 "Book well ahead. A lunch set costs less than dinner. The pin is Pontocho, one example street.",
-[])
+[
+"https://www.instagram.com/reel/DWi3CVdhcsK/",
+"https://www.instagram.com/reel/DVGe19kEobU/",
+"https://www.instagram.com/reel/DQwJ4CiEmpg/"])
 add("kyoto-craft","Kyoto","Kyoto craft and textile shops",35.0260,135.7470,"example",
 "Craft and textile shops off the main temple streets.",
 "Flexible.","Purchases vary.",
 "Nishijin and the side streets near Nishiki are a better start than the lanes below Kiyomizu. The pin is Nishijin, one example.",
-[])
+[
+"https://www.instagram.com/reel/DUv8mkKk0D0/",
+"https://www.instagram.com/reel/DQqRO8CkmG8/",
+"https://www.instagram.com/reel/DNNfLfeT-yQ/"])
 # Nara
 add("nara-deer","Nara","Nara deer",34.6851,135.8430,"exact",
 "Free-roaming deer in Nara Park. They are used to people, and they are not a zoo.",
 "1–2 hours in the park.","The park is free. Crackers are about ¥200.",
 "Protect bags and keep some distance. Buy the official crackers only.",
-[])
+[
+"https://www.instagram.com/reel/DgKSmZGIQxo/",
+"https://www.instagram.com/reel/DgFAxgNEjLv/",
+"https://www.instagram.com/reel/DWQ-16aEWX5/"])
 add("todaiji","Nara","Todai-ji Great Buddha",34.6889,135.8398,"exact",
 "The Great Buddha hall.",
-"45–60 minutes.","Adult about ¥800–1,000.",
+"45–60 minutes.","Adult ¥800 for the Great Buddha Hall.",
 "Combine it with the deer park. The scale of the hall is the point.",
-[])
+[
+"https://www.instagram.com/reel/DbLOs-Fhmsg/",
+"https://www.instagram.com/reel/Da7dE_aRs6l/",
+"https://www.instagram.com/reel/DS88WEjCfaj/"])
 # Fuji and Hakone
 add("fuji-summit","Fuji","Mount Fuji summit climb",35.3606,138.7274,"exact",
 "The overnight summit climb. This is separate from a day of looking at Fuji from the lakes.",
-"A full overnight climb.","Climbing fee about ¥4,000, plus a mountain hut about ¥10,000.",
+"A full overnight climb.","Climbing fee ¥4,000 per person, paid once. In 2026 the Shizuoka trails run to 10 September: Subashiri from 1 July, Fujinomiya and Gotemba from 10 July. The official page does not state a hut price.",
 "The season is July to early September. Book the hut early. The climb is not possible in May.",
-[])
+[
+"https://www.instagram.com/reel/DRty82LE7xg/",
+"https://www.instagram.com/reel/DMUwqR8vnUL/",
+"https://www.instagram.com/reel/DMTSuFlTzfn/"])
 add("hakone-nature","Fuji","Hakone nature loop",35.2434,139.0196,"exact",
 "Owakudani and the shores of Lake Ashi.",
-"A full day.","The Hakone Free Pass is about ¥7,100.",
+"A full day.","The adult Hakone Free Pass from Shinjuku is ¥7,100, valid for 2 days.",
 "Clear days give Fuji views. The Romancecar is the comfortable ride from Shinjuku. Better with a ryokan night. The pin is Owakudani.",
-[])
+[
+"https://www.instagram.com/reel/DbnaLfOTzHR/",
+"https://www.instagram.com/reel/DcYYhLixrAu/",
+"https://www.instagram.com/reel/DRRa2hXEoN5/"])
 add("hakone-loop","Fuji","Hakone ropeway, ship, and train",35.2040,139.0255,"exact",
 "The scenic circuit: ropeway, pirate ship, and train.",
-"A full day.","Included in the Hakone Free Pass, about ¥7,100.",
+"A full day.","Included in the adult Hakone Free Pass from Shinjuku, ¥7,100 for 2 days.",
 "Clockwise and counterclockwise both work. The pin is Lake Ashi at Moto-Hakone.",
-[])
+[
+"https://www.instagram.com/reel/DTWh3p9k5Uo/",
+"https://www.instagram.com/reel/DcYYhLixrAu/",
+"https://www.instagram.com/reel/DSv1BMdkxY8/"])
 add("hakone-ryokan","Fuji","Hakone ryokan",35.2325,139.1067,"example",
 "A ryokan night in Hakone with an onsen.",
 "Overnight.","About ¥20,000–50,000 or more.",
 "Book early. A room with a private onsen costs more. The pin is Hakone-Yumoto, one example.",
-[])
+[
+"https://www.instagram.com/reel/DghwfCPJcuN/",
+"https://www.instagram.com/reel/DhHom6JRinh/"])
 # Nikko and Mashiko
 add("nikko-trails","Nikko","Nikko trails and waterfalls",36.7383,139.5017,"exact",
 "Park trails and waterfalls, including Kegon Falls.",
-"Half a day to a full day from Tokyo.","The park is free. Buses are extra. The Kegon Falls lift is about ¥570.",
+"Half a day to a full day from Tokyo.","The park is free. Buses are extra. The Kegon Falls elevator is ¥600 round trip for adults and ¥400 for elementary students.",
 "Easy to combine with Toshogu. The pin is Kegon Falls.",
-[])
+[
+"https://www.instagram.com/reel/DeLeuahjsZq/",
+"https://www.instagram.com/reel/DVRsYzRk9pC/",
+"https://www.instagram.com/reel/DQGrq3iExVk/"])
 add("nikko-toshogu","Nikko","Nikko Toshogu",36.7581,139.5987,"exact",
 "The Toshogu shrine complex.",
 "1.5–2 hours.","Adult ¥1,600 for the shrine. A combination with the museum is ¥2,400.",
 "From April through October the hours are 9:00–17:00. Cash. An audio guide is ¥500.",
-[])
+[
+"https://www.instagram.com/reel/DXjrpSSiSzB/",
+"https://www.instagram.com/reel/DKZO7YIybIC/",
+"https://www.instagram.com/reel/DXo-DVLkvrD/"])
 add("mashiko","Tochigi","Mashiko pottery town",36.4665,140.0935,"exact",
 "A pottery town where the kilns are open to visitors.",
 "Half a day to a full day from Tokyo.","Free to visit. Purchases vary.",
 "Many kilns welcome visitors. Go for the workshops, not a single shop.",
-[])
+[
+"https://www.instagram.com/reel/DejJzBIJmCl/",
+"https://www.instagram.com/reel/DeJv3a_yPVm/",
+"https://www.instagram.com/reel/Da7Wpfvhwpo/"])
 # Kamakura
 add("kamakura","Kamakura","Kamakura coastal and hillside walks",35.3167,139.5356,"exact",
 "Coastal and hillside paths, with the Great Buddha and Hasedera nearby.",
-"Half a day to a full day from Tokyo.","Most paths are free.",
+"Half a day to a full day from Tokyo.","Most paths are free. Kotoku-in is ¥300 for a general ticket, ¥150 for elementary students, and ¥50 to go inside the Buddha. Preschool children are free.",
 "The Enoden line is the scenic ride along the coast. The pin is the Great Buddha.",
-[])
+[
+"https://www.instagram.com/reel/DUWZfalk222/",
+"https://www.instagram.com/reel/DSZpIr8Eg_D/",
+"https://www.instagram.com/reel/DSjBad6E797/"])
 add("kamakura-streets","Kamakura","Kamakura streets and shops",35.3194,139.5502,"exact",
 "The smaller shops and streets of the coastal town.",
 "Half a day.","Free.",
 "Pair the streets with the temples instead of rushing both. The pin is Komachi-dori.",
-[])
+[
+"https://www.instagram.com/reel/DRD3nCcksDf/",
+"https://www.instagram.com/reel/DLrrfnNTXj0/"])
 # Other regions
 add("shirakawa-go","Gifu","Shirakawa-go and Gokayama",36.2576,136.9062,"exact",
 "The thatched-village landscape of Shirakawa-go, with Gokayama in the same valley.",
-"2–3 hours.","Free to walk. Houses are ¥300–600 each.",
+"2–3 hours.","Free to walk. The viewpoint shuttle is ¥300 one way for adults. Gassho houses are ¥300–400 a person, and the folk park is ¥800.",
 "Best as a day trip from Takayama or Kanazawa. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
-[])
+[
+"https://www.instagram.com/reel/DYozlnStOG7/",
+"https://www.instagram.com/reel/DUSDQUaEuvS/",
+"https://www.instagram.com/reel/DTbsf5BEix_/"])
 add("kumano-kodo","Wakayama","Kumano Kodo",33.8404,135.7736,"exact",
 "Pilgrimage trails on the Kii Peninsula. Nakahechi is the usual route, and shorter sections work as a day hike.",
 "Half a day to several days.","The trail is free. Buses and lodgings vary.",
 "Book buses and lodgings ahead. Shorter sections start from Kii-Tanabe or Hongu. The pin is Hongu Taisha.",
-[])
+[
+"https://www.instagram.com/reel/DZW_0n1zcg5/",
+"https://www.instagram.com/reel/DXtbRQkTcBv/",
+"https://www.instagram.com/reel/DTPkzgwkqw6/"])
 add("koyasan","Wakayama","Mount Koya temple lodging",34.2136,135.5804,"exact",
 "A night in a temple lodging on Mount Koya. This is separate from the Zenko-ji shukubo in Nagano.",
 "Overnight.","About ¥10,000–20,000.",
 "Meals are usually vegetarian. Book on the temple's own site. The pin is Danjogaran.",
-[])
+[
+"https://www.instagram.com/reel/DYPP5SOBaIM/",
+"https://www.instagram.com/reel/DPTZIXHD5ZV/",
+"https://www.instagram.com/reel/DQ5FZTMEs_1/"])
 add("himeji","Hyogo","Himeji Castle",34.8394,134.6939,"exact",
 "An original castle, and one of the best preserved in Japan.",
-"2–3 hours.","Adult ¥1,000. A garden combination is available.",
+"2–3 hours.","General admission, 18 and older, is ¥2,500. Himeji residents pay ¥1,000. Under 18 is free. The castle and Kokoen combination is ¥2,600.",
 "An easy stop on the train between Osaka and Hiroshima.",
-[])
+[
+"https://www.instagram.com/reel/DhZrTglSE7J/",
+"https://www.instagram.com/reel/Df6AP9LvLdn/",
+"https://www.instagram.com/reel/DVay9X0E0GK/"])
 add("kobe-wagyu","Hyogo","Kobe wagyu",34.6951,135.1956,"example",
 "A Kobe beef tasting.",
 "1–1.5 hours.","About ¥5,000–15,000 or more.",
 "Easy from Osaka. Many of the restaurants are near Sannomiya. The pin is Sannomiya, not one restaurant.",
-[])
+[
+"https://www.instagram.com/reel/DeHS-6JhsbI/",
+"https://www.instagram.com/reel/DV3AXuCE5G0/",
+"https://www.instagram.com/reel/DLg-kqKTbX6/"])
 add("arima","Hyogo","Arima Onsen ryokan",34.7978,135.2478,"example",
 "A night in a ryokan at Arima Onsen, above Kobe.",
 "Overnight.","About ¥15,000–40,000 or more per person.",
 "An easy onsen break from Osaka. The pin is the town, not one inn.",
-[])
+[
+"https://www.instagram.com/reel/De1FEiSD_dG/",
+"https://www.instagram.com/reel/DeyF38kPlN6/",
+"https://www.instagram.com/reel/DT4BTAHEnof/"])
 add("naoshima","Naoshima","Naoshima and the art islands",34.4468,133.9953,"exact",
 "Contemporary art and architecture on Naoshima, with Teshima and Inujima nearby.",
-"A full day, or overnight.","Museums are ¥1,000–2,500 each, plus the ferry.",
+"A full day, or overnight.","Chichu is ¥2,800 at the door on a weekday and ¥3,000 on weekends and holidays. Online is ¥2,500 and ¥2,700 when that sale is open. Children 15 and under are free. The Uno–Miyanoura adult ferry is ¥370 one way.",
 "Plan the ferries before the day. Chichu Museum is the highlight. The pin is Chichu.",
-[])
+[
+"https://www.instagram.com/reel/DWYaGynjGZg/",
+"https://www.instagram.com/reel/DL2FiNHyY7o/",
+"https://www.instagram.com/reel/DSJxeOHEZxd/"])
 add("benesse","Naoshima","Benesse House",34.4475,133.9905,"exact",
 "A night at Benesse House, where the hotel is part of the museum.",
 "Overnight.","From about ¥50,000.",
 "Book far ahead. The stay includes museum access.",
-[])
+[
+"https://www.instagram.com/reel/DMkcCyITRFh/"])
 add("kerama","Okinawa","Kerama Islands snorkeling",26.2288,127.3032,"exact",
 "Snorkeling and marine life in the Kerama Islands.",
 "A full day from Naha.","Tours are about ¥8,000–15,000.",
 "Book the boat from Naha. The water is the reason to go. The pin is Zamami.",
-[])
+[
+"https://www.instagram.com/reel/DdJACf3Tf16/",
+"https://www.instagram.com/reel/DXxyOEeQLSe/",
+"https://www.instagram.com/reel/DWNWyFnD7yx/"])
 add("shiretoko","Hokkaido","Shiretoko wildlife",44.1240,145.0810,"exact",
 "Bears, deer, and birding in Shiretoko National Park, not in a zoo.",
-"Several days.","Depends on the tour.",
+"Several days.","The elevated boardwalk is free. Outside bear season the ground-path lecture is ¥450 for ages 12 and older. From 10 May to 31 July a guided walk is required: ¥7,000 for the large loop or ¥4,000 for the small loop, same day, ages 12 and older.",
 "Go with a guide. Bears are the safety reason. The pin is Shiretoko Five Lakes.",
-[])
+[
+"https://www.instagram.com/reel/DSwhcjEkiRk/",
+"https://www.instagram.com/reel/DhU-JPIBGx1/",
+"https://www.instagram.com/reel/DUgxpTrEXjo/"])
 add("ramen","Fukuoka","Regional ramen",33.5902,130.4207,"example",
 "A meal built around a regional ramen style.",
 "30–60 minutes.","About ¥900–1,500 a bowl.",
 "Tonkotsu is the Fukuoka style. Miso is the Sapporo style. The pin is Hakata, one example, not the only city.",
-[])
+[
+"https://www.instagram.com/reel/DS2RKDejFKC/",
+"https://www.instagram.com/reel/DSuIrHJkaZa/",
+"https://www.instagram.com/reel/DSHZ4gUAb2E/"])
 add("cycling","Shiga","Cycling beyond Shimanami",35.0170,135.8680,"example",
 "A day on a bike on a route other than the Shimanami Kaido.",
-"Half a day to a full day.","Rental is about ¥1,000–2,000 a day.",
+"Half a day to a full day.","Moriyama City’s Biwaichi rental at Misaki Park is ¥3,000 a day for residents and ¥4,000 for visitors. Other shops differ. The pin is Otsu, one example.",
 "Confirm the shop still rents before you plan the day. The pin is Otsu, on the Lake Biwa route, one example.",
-[])
+[
+"https://www.instagram.com/reel/DYGk0D6Sx4n/",
+"https://www.instagram.com/reel/DYJKVF-CLwK/",
+"https://www.instagram.com/reel/DWG5B5JARCn/"])
 # More Tokyo
 add("yakatabune","Tokyo","Yakatabune dinner cruise",35.7118,139.7975,"example",
 "Dinner on a covered boat on a Tokyo river.",
-"About 2 hours.","About ¥8,000–15,000 or more.",
+"About 2 hours.","Funayado Tsurishin in Asakusa prints ¥13,000 per adult, tax included, for its basic 2.5-hour shared cruise. Other boats differ.",
 "It is seasonal. Book the evening. The pin is Asakusa, one boarding area.",
-[])
+[
+"https://www.instagram.com/reel/DWbq7J2E1m0/",
+"https://www.instagram.com/reel/DTukWFSE3TZ/",
+"https://www.instagram.com/reel/DOr_-Pukjrn/"])
 add("depachika","Tokyo","Department-store food hall",35.6812,139.7671,"example",
 "A department-store basement of prepared food, in any large city.",
 "30–60 minutes.","A meal is often about ¥1,000–3,000.",
 "Late afternoon is when some counters discount. The pin is Tokyo Station, one example.",
-[])
+[
+"https://www.instagram.com/reel/DhShlHYu3VP/",
+"https://www.instagram.com/reel/De25zxUu4N8/",
+"https://www.instagram.com/reel/DSwteexERvy/"])
 add("capsule","Tokyo","Capsule hotel",35.6938,139.7034,"example",
 "A night in a capsule hotel.",
 "One night.","About ¥3,000–6,000.",
 "Clean and simple, and a reasonable option if you are traveling alone. The pin is Shinjuku, one example.",
-[])
+[
+"https://www.instagram.com/reel/Deguf4gBAah/",
+"https://www.instagram.com/reel/DWL5nYgBo_P/",
+"https://www.instagram.com/reel/DVGvYigCUNP/"])
 add("shinkansen","Tokyo","Shinkansen ride",35.6808,139.7685,"example",
 "The bullet train treated as part of the trip, not only as transport.",
 "Tokyo to Kyoto is about 2–2.5 hours.","A reserved seat is about ¥13,500–14,200.",
 "Reserve on SmartEX. Hikari is covered by a JR Pass. Nozomi needs a surcharge. The pin is Tokyo Station, the usual start.",
-[])
+[
+"https://www.instagram.com/reel/DcFFeC5BTiB/",
+"https://www.instagram.com/reel/DYN7k5ESCMw/",
+"https://www.instagram.com/reel/DU4dlVGkioE/"])
 
 ids = [item["id"] for item in P]
 if len(ids) != len(set(ids)):
