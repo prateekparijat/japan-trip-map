@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from place_tags import KINDS, TAGS
+
 # pin: exact = the place itself. example = one representative spot for a category.
 P = []
 
@@ -933,6 +935,17 @@ add("shinkansen","Tokyo","Shinkansen ride",35.6808,139.7685,"example",
 ids = [item["id"] for item in P]
 if len(ids) != len(set(ids)):
     raise SystemExit("duplicate ids")
+missing = [item["id"] for item in P if item["id"] not in TAGS]
+extra = sorted(set(TAGS) - set(ids))
+if missing or extra:
+    raise SystemExit(f"tag mismatch missing={missing} extra={extra}")
+for item in P:
+    town, kinds = TAGS[item["id"]]
+    bad = [kind for kind in kinds if kind not in KINDS]
+    if bad or not kinds:
+        raise SystemExit(f"bad types for {item['id']}: {kinds}")
+    item["town"] = town
+    item["types"] = kinds
 out = Path(__file__).with_name("places.js")
 out.write_text("window.PLACES = " + json.dumps(P, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 print(len(P), "places")

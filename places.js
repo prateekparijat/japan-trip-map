@@ -14,6 +14,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYJyoP6sp3r/",
       "https://www.instagram.com/reel/DOnXI-lgego/",
       "https://www.instagram.com/reel/DTQg8iQE8w_/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -31,6 +35,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DdG1u1hSR_l/",
       "https://www.instagram.com/reel/DXT7shbEmpT/",
       "https://www.instagram.com/reel/DSdsuFMksSb/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -48,6 +56,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYwGWMLKhk7/",
       "https://www.instagram.com/reel/DJlpzq_Kgis/",
       "https://www.instagram.com/reel/DFHEd0QKSgI/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -65,6 +77,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/C4ik0LXr7Sb/",
       "https://www.instagram.com/reel/DVuYJiZCeol/",
       "https://www.instagram.com/reel/DFBUX40I6pr/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -82,6 +98,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWfUhtKCvry/",
       "https://www.instagram.com/reel/DK6Pgb-MvjF/",
       "https://www.instagram.com/reel/DYhPvXsyjPl/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -99,6 +119,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DT2jXTxEmEg/",
       "https://www.instagram.com/reel/DMXYtG5PP9v/",
       "https://www.instagram.com/reel/DT7GpcdkWjt/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -116,6 +140,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DL7maOxRblZ/",
       "https://www.instagram.com/reel/DKCK_W2zvDF/",
       "https://www.instagram.com/reel/DMDJFFHyAJe/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture",
+      "Nature"
     ]
   },
   {
@@ -133,6 +162,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWdkFKzD24F/",
       "https://www.instagram.com/reel/DWTG239ksVN/",
       "https://www.instagram.com/reel/DWKta82kUF8/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -150,6 +183,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DTNP9sAEoOf/",
       "https://www.instagram.com/reel/DWDHW8clast/",
       "https://www.instagram.com/reel/DKRueXHpUBV/"
+    ],
+    "town": "Takao",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -167,6 +204,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DRS5WsqEwYh/",
       "https://www.instagram.com/reel/DYjhXG4SBbi/",
       "https://www.instagram.com/reel/DbxmVTfiH9D/"
+    ],
+    "town": "Okutama",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -184,6 +225,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DY0_PnRmx5O/",
       "https://www.instagram.com/reel/DZ9br-azbM5/",
       "https://www.instagram.com/reel/DcLFFWGT002/"
+    ],
+    "town": "Okutama",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -201,6 +246,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DVYHKqRAAou/",
       "https://www.instagram.com/reel/DZtvPvsxvNA/",
       "https://www.instagram.com/reel/DaCcz1nydBf/"
+    ],
+    "town": "Sayama",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -218,6 +267,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DMhIaG2Tg2a/",
       "https://www.instagram.com/reel/DNKJFIJvvV8/",
       "https://www.instagram.com/reel/C8ZDxWTKkRJ/"
+    ],
+    "town": "Niijima",
+    "types": [
+      "Nature",
+      "Stays"
     ]
   },
   {
@@ -235,6 +289,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DTg2JbyEoX0/",
       "https://www.instagram.com/reel/DS6YdHSkrQS/",
       "https://www.instagram.com/reel/Da4TrNaPTnS/"
+    ],
+    "town": "Shikinejima",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -251,6 +309,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DMWl_fPSoEO/",
       "https://www.instagram.com/reel/DDba6kMydB-/"
+    ],
+    "town": "Oshima",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -268,6 +330,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfZSpAommez/",
       "https://www.instagram.com/reel/DNpuOuuS3D8/",
       "https://www.instagram.com/reel/DgpChYSMOAh/"
+    ],
+    "town": "Enoshima",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -285,6 +351,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXKrMn-k7ZG/",
       "https://www.instagram.com/reel/DVYmDDAj0gk/",
       "https://www.instagram.com/reel/DVIxxy6D_2c/"
+    ],
+    "town": "Hinohara",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -302,6 +372,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeCUUqyS9PC/",
       "https://www.instagram.com/reel/DeecT9dASqd/",
       "https://www.instagram.com/reel/DZzK-ABPT_Y/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Culture"
     ]
   },
   {
@@ -319,6 +394,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DVhYJABEt_Y/",
       "https://www.instagram.com/reel/DSEZLZ2ki_a/",
       "https://www.instagram.com/reel/DNpVmq3p-Jy/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -336,6 +415,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYRyo9ZvfJT/",
       "https://www.instagram.com/reel/DVbMsAPk3VX/",
       "https://www.instagram.com/reel/DU8Ol44kjm5/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -353,6 +437,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYLrpPQSBkP/",
       "https://www.instagram.com/reel/DWU7KS8E4IH/",
       "https://www.instagram.com/reel/DVlMoh9yps1/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture",
+      "Local life"
     ]
   },
   {
@@ -370,6 +459,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DUZM5-kE881/",
       "https://www.instagram.com/reel/DVADu9BEjFx/",
       "https://www.instagram.com/reel/DLS2eCDzMra/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Food",
+      "Local life"
     ]
   },
   {
@@ -387,6 +481,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeLOnxTTlRw/",
       "https://www.instagram.com/reel/DbDBY97SyCg/",
       "https://www.instagram.com/reel/DMO1hQKq6yk/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -404,6 +503,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXyroPFhBRT/",
       "https://www.instagram.com/reel/DYVV1fHzyfU/",
       "https://www.instagram.com/reel/DUhRObVgZ5a/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -421,6 +525,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DRTXtpcFKsk/",
       "https://www.instagram.com/reel/DQiR0oBEn75/",
       "https://www.instagram.com/reel/DQ_cEDjCXUE/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -438,6 +547,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZRhQWWTTja/",
       "https://www.instagram.com/reel/DYMZkxxzkQL/",
       "https://www.instagram.com/reel/DVVsowgkQvC/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -455,6 +568,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWEcubBiSZ_/",
       "https://www.instagram.com/reel/DU2XzIMieXy/",
       "https://www.instagram.com/reel/DS00x1dEsA6/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -472,6 +589,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXgfQRSzxj-/",
       "https://www.instagram.com/reel/DVZWd38jy-6/",
       "https://www.instagram.com/reel/DWTUmoxEsxB/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -489,6 +610,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DTAQmpqkQr-/",
       "https://www.instagram.com/reel/DbV-UT2tnuM/",
       "https://www.instagram.com/reel/DTKEPLGkWck/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping"
     ]
   },
   {
@@ -506,6 +631,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DVgSFv7kZpA/",
       "https://www.instagram.com/reel/DSq90jYEksi/",
       "https://www.instagram.com/reel/DONozbVj0ZH/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping"
     ]
   },
   {
@@ -523,6 +652,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfA_f1fDztz/",
       "https://www.instagram.com/reel/De1QULbzRdZ/",
       "https://www.instagram.com/reel/DTJ3mWhkxe_/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping",
+      "Local life"
     ]
   },
   {
@@ -540,6 +674,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWceN3wEwP8/",
       "https://www.instagram.com/reel/DUDSy2GAUc9/",
       "https://www.instagram.com/reel/DRUh3hsD1IU/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -557,6 +695,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DW54Z-EisG4/",
       "https://www.instagram.com/reel/DUw5fM0AWxa/",
       "https://www.instagram.com/reel/DWEacXLEgPe/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -574,6 +717,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DdNnJc-TXQr/",
       "https://www.instagram.com/reel/DXyf59oKlrh/",
       "https://www.instagram.com/reel/DWV1T2fikBr/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -591,6 +739,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfjwNL2jLnX/",
       "https://www.instagram.com/reel/DQB-Eo-k8im/",
       "https://www.instagram.com/reel/DN20eDz5h1J/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping"
     ]
   },
   {
@@ -608,6 +760,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZV30zRyneI/",
       "https://www.instagram.com/reel/DSEMvGmEyui/",
       "https://www.instagram.com/reel/DRVs2Jcj9b0/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -625,6 +781,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DepCuKGTcvn/",
       "https://www.instagram.com/reel/DS2MHIYksxR/",
       "https://www.instagram.com/reel/DRmTSWYEVY8/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -642,6 +802,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DVS7pCcE2DK/",
       "https://www.instagram.com/reel/DSJcSW_E1ka/",
       "https://www.instagram.com/reel/DL0uXWhzi6i/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -659,6 +823,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DbR2A11FJmq/",
       "https://www.instagram.com/reel/DXx05h1git6/",
       "https://www.instagram.com/reel/DR3UB0JFO5H/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -676,6 +844,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/De1zIWKPlDB/",
       "https://www.instagram.com/reel/DWFxpJFgXoS/",
       "https://www.instagram.com/reel/DSGUKL6j1mf/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -693,6 +865,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DdFsSEfRuHc/",
       "https://www.instagram.com/reel/DZW8t0ETBSf/",
       "https://www.instagram.com/reel/DOcxE6VgT42/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -710,6 +886,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeeX6DvzYZv/",
       "https://www.instagram.com/reel/DfIE4GORrEP/",
       "https://www.instagram.com/reel/DSW88g6iaJs/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture",
+      "Shopping"
     ]
   },
   {
@@ -727,6 +908,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DVXXBSBErSt/",
       "https://www.instagram.com/reel/DVAPVQMknj3/",
       "https://www.instagram.com/reel/DPk-A4Uklmt/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture",
+      "Nature"
     ]
   },
   {
@@ -744,6 +930,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfEMfChIshB/",
       "https://www.instagram.com/reel/De08OvZETK_/",
       "https://www.instagram.com/reel/DOfIF6Xjd-C/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Nature",
+      "Culture"
     ]
   },
   {
@@ -761,6 +952,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DgkVRmbNLyM/",
       "https://www.instagram.com/reel/Dgm42AjN6c7/",
       "https://www.instagram.com/reel/DSl0BO1k0WU/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping"
     ]
   },
   {
@@ -776,6 +971,10 @@ window.PLACES = [
     "tips": "Weekends are extremely crowded. Side streets are slightly calmer. Only one recent Reel clearly showed the street.",
     "reels": [
       "https://www.instagram.com/reel/DUnbJnKEmNo/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping"
     ]
   },
   {
@@ -793,6 +992,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYRfc3MSeZM/",
       "https://www.instagram.com/reel/DT9T45QAYmK/",
       "https://www.instagram.com/reel/DSNJwECCWwb/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Shopping"
     ]
   },
   {
@@ -810,6 +1013,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dg8BBpftjDv/",
       "https://www.instagram.com/reel/DV-T1dcAe51/",
       "https://www.instagram.com/reel/DQrO8WYD1FI/"
+    ],
+    "town": "Mitaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -827,6 +1034,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeboxyNsmY9/",
       "https://www.instagram.com/reel/DazJgpkvXq3/",
       "https://www.instagram.com/reel/DPLn8AbDJhn/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -844,6 +1055,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfwptvXSLtm/",
       "https://www.instagram.com/reel/DWTUbxzE8BH/",
       "https://www.instagram.com/reel/DVihqVwj2LU/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -861,6 +1076,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dey-gQCPP_o/",
       "https://www.instagram.com/reel/DbD3V9LNOV2/",
       "https://www.instagram.com/reel/DT-rSuACCTr/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -878,6 +1097,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DggUsyETj5-/",
       "https://www.instagram.com/reel/DftUIF5p_3N/",
       "https://www.instagram.com/reel/DeeOmQyjV3r/"
+    ],
+    "town": "Urayasu",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -895,6 +1118,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Ddyu6G1JH2D/",
       "https://www.instagram.com/reel/DYO5iyjyv-1/",
       "https://www.instagram.com/reel/DUSWVCjEYQm/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -912,6 +1139,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZjCaH4th_E/",
       "https://www.instagram.com/reel/DYJ28tOgfRk/",
       "https://www.instagram.com/reel/DTz33W3j6J2/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -929,6 +1160,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/De0U9l1lVEB/",
       "https://www.instagram.com/reel/DdVYM5Ik107/",
       "https://www.instagram.com/reel/DWTn5yTE-WT/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -946,6 +1181,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DX6O8RlzThn/",
       "https://www.instagram.com/reel/DTaBIEHiS5H/",
       "https://www.instagram.com/reel/DO0Q_lYAH0m/"
+    ],
+    "town": "Tokyo",
+    "types": [
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -963,6 +1203,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/Df9muUJuZ0r/",
       "https://www.instagram.com/reel/Df_HhZWRj6o/",
       "https://www.instagram.com/reel/DP55Cstk-te/"
+    ],
+    "town": "Kawaguchiko",
+    "types": [
+      "Nature",
+      "Getting around"
     ]
   },
   {
@@ -980,6 +1225,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DcvZb9lERQp/",
       "https://www.instagram.com/reel/DYrcBUmlZ-Y/",
       "https://www.instagram.com/reel/DTrp-DJkluR/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -997,6 +1246,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Da24oc9TpqC/",
       "https://www.instagram.com/reel/DT36Z4sgsgP/",
       "https://www.instagram.com/reel/DVlK4Dkki8X/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -1014,6 +1267,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DX-jdklhjkl/",
       "https://www.instagram.com/reel/DV5m13ME0nS/",
       "https://www.instagram.com/reel/DPNXonrkrNM/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Getting around",
+      "Local life"
     ]
   },
   {
@@ -1031,6 +1289,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DToRptok9ee/",
       "https://www.instagram.com/reel/DULAQI6kfKy/",
       "https://www.instagram.com/reel/DN6ihzDk4Df/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Food",
+      "Local life"
     ]
   },
   {
@@ -1048,6 +1311,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DgTf-FABpom/",
       "https://www.instagram.com/reel/DVJYfAxjbJi/",
       "https://www.instagram.com/reel/DWpzgJEESLG/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Culture",
+      "Nature"
     ]
   },
   {
@@ -1064,6 +1332,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/Dg0C60xziUm/",
       "https://www.instagram.com/reel/DYi5q8TBb3-/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1081,6 +1353,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWYvb7QjRMN/",
       "https://www.instagram.com/reel/DVUboc7kflV/",
       "https://www.instagram.com/reel/DP47QfzkvTC/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Nature",
+      "Culture"
     ]
   },
   {
@@ -1098,6 +1375,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DUpu0ZdE8Ym/",
       "https://www.instagram.com/reel/DcvaKV8J85L/",
       "https://www.instagram.com/reel/DL9sjPjzexW/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1113,6 +1394,11 @@ window.PLACES = [
     "tips": "The tower is open 9:00–17:00 and closed Wednesdays. The grounds outside it stay open. Best in migration seasons. Only one Reel passed the check.",
     "reels": [
       "https://www.instagram.com/reel/DeIef96Srm0/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Animals",
+      "Nature"
     ]
   },
   {
@@ -1130,6 +1416,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dbwa3BWTFZ5/",
       "https://www.instagram.com/reel/DRPFTtMkhGM/",
       "https://www.instagram.com/reel/DNRVallzk6P/"
+    ],
+    "town": "Minoo",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1147,6 +1437,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DT2nPrOk5oG/",
       "https://www.instagram.com/reel/DRMJsZZE5kn/",
       "https://www.instagram.com/reel/DNsiH6lQta8/"
+    ],
+    "town": "Takedao",
+    "types": [
+      "Nature",
+      "Getting around"
     ]
   },
   {
@@ -1164,6 +1459,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DapwMs8PLpn/",
       "https://www.instagram.com/reel/DXl4kECEYyU/",
       "https://www.instagram.com/reel/DO0Tkb6k3PP/"
+    ],
+    "town": "Ikoma",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1181,6 +1480,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXq9ao-DiQ7/",
       "https://www.instagram.com/reel/DS8gQwhEyeL/",
       "https://www.instagram.com/reel/DSv43S6Eu9O/"
+    ],
+    "town": "Rokko",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1198,6 +1501,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeIjgk4hIAt/",
       "https://www.instagram.com/reel/DWLe7YCk67X/",
       "https://www.instagram.com/reel/DSAU_f9Exy4/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -1215,6 +1522,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/Db-onUTBdmE/",
       "https://www.instagram.com/reel/DW8XjCjiU6a/",
       "https://www.instagram.com/reel/DKi_yLozaIb/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -1232,6 +1544,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYmHy2TRFXp/",
       "https://www.instagram.com/reel/DK7Pu_dvFX_/",
       "https://www.instagram.com/reel/DQNu5f4kuNR/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -1249,6 +1565,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dddy57mzKya/",
       "https://www.instagram.com/reel/DWkrjffErWe/",
       "https://www.instagram.com/reel/DMwaZfCz-iU/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -1265,6 +1586,11 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DSHhDdvExfT/",
       "https://www.instagram.com/reel/DOhis3bjzvF/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Shopping",
+      "Local life"
     ]
   },
   {
@@ -1280,6 +1606,11 @@ window.PLACES = [
     "tips": "Low visitor presence. Only one recent Reel showed the lane itself.",
     "reels": [
       "https://www.instagram.com/reel/DV5P41aOxrm/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life",
+      "Culture"
     ]
   },
   {
@@ -1297,6 +1628,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXlw4EmCUZJ/",
       "https://www.instagram.com/reel/DTIE2PeEitw/",
       "https://www.instagram.com/reel/DQnEBPCk8Bf/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -1314,6 +1649,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DcnE-TDRQNd/",
       "https://www.instagram.com/reel/DZ01kFBThE1/",
       "https://www.instagram.com/reel/DY4R_eUvU-2/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -1331,6 +1670,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DdDrDnJT7SO/",
       "https://www.instagram.com/reel/DTrYRcHiWzB/",
       "https://www.instagram.com/reel/DPDVlknjti_/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Food",
+      "Local life"
     ]
   },
   {
@@ -1348,6 +1692,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfB9AfEMYxV/",
       "https://www.instagram.com/reel/DWyNEeJE4RF/",
       "https://www.instagram.com/reel/DVM3nkkEvgC/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Shopping",
+      "Local life"
     ]
   },
   {
@@ -1365,6 +1714,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DVfcJ3OEmzn/",
       "https://www.instagram.com/reel/DUAiLleEYhS/",
       "https://www.instagram.com/reel/DL7LchcP-Ba/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Food",
+      "Local life"
     ]
   },
   {
@@ -1382,6 +1736,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeqYMfsyPdx/",
       "https://www.instagram.com/reel/DWQtsfVktmg/",
       "https://www.instagram.com/reel/DOBDDnMAafW/"
+    ],
+    "town": "Minoo",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -1397,6 +1755,10 @@ window.PLACES = [
     "tips": "The shuttle does not take reservations and can turn people away when full. Only one Reel passed the check.",
     "reels": [
       "https://www.instagram.com/reel/Dd3ip9APXF0/"
+    ],
+    "town": "Minoo",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -1414,6 +1776,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfBawYSAhfZ/",
       "https://www.instagram.com/reel/Dacq-DUhv-H/",
       "https://www.instagram.com/reel/DXfdbv3kxX6/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Food",
+      "Local life"
     ]
   },
   {
@@ -1431,6 +1798,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXd37THDtYj/",
       "https://www.instagram.com/reel/DYrZOxThmdX/",
       "https://www.instagram.com/reel/DMPkoObvZJe/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -1448,6 +1819,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfzNne5zVRe/",
       "https://www.instagram.com/reel/Dab3KVeRO-2/",
       "https://www.instagram.com/reel/DXLR_lXkS3q/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -1465,6 +1840,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DfHg4TRxNcC/",
       "https://www.instagram.com/reel/DS9uJu7kkAX/",
       "https://www.instagram.com/reel/DSDHR1rkoOH/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -1482,6 +1861,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DhZ36eptshS/",
       "https://www.instagram.com/reel/Dfqx-VPRLZR/",
       "https://www.instagram.com/reel/Dd2zH2qRpU4/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -1499,6 +1882,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DeJxhoOPk92/",
       "https://www.instagram.com/reel/DWP838eAcgb/",
       "https://www.instagram.com/reel/DOk7rgwEt_e/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -1515,6 +1902,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DgorzvfJXmP/",
       "https://www.instagram.com/reel/DTIQJkmEYKf/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Sights"
     ]
   },
   {
@@ -1530,6 +1921,10 @@ window.PLACES = [
     "tips": "Do not treat that table as the next tournament until a new one is posted. Different from Sumo Studio. The pin is the arena.",
     "reels": [
       "https://www.instagram.com/reel/DVnNnOZE2s8/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -1547,6 +1942,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DTysAs3kshT/",
       "https://www.instagram.com/reel/DSFqaDCEi-3/",
       "https://www.instagram.com/reel/DQJPdAsE1MH/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Shopping",
+      "Culture"
     ]
   },
   {
@@ -1564,6 +1964,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DQ3ANL8Ejfv/",
       "https://www.instagram.com/reel/DLzXfS8T88y/",
       "https://www.instagram.com/reel/DLUWdG7t12z/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -1580,6 +1984,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DQrB5KVj737/",
       "https://www.instagram.com/reel/DLIufSmxQI-/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -1595,6 +2003,10 @@ window.PLACES = [
     "tips": "The bath is Hanafū no Yu on the 2nd floor. Free night soba is 21:30–23:00. The pin is Onyado Nono Namba.",
     "reels": [
       "https://www.instagram.com/reel/DWD0z0zDiI8/"
+    ],
+    "town": "Osaka",
+    "types": [
+      "Stays"
     ]
   },
   {
@@ -1612,6 +2024,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DgqxjT_hJUm/",
       "https://www.instagram.com/reel/DfNp7s5xlbm/",
       "https://www.instagram.com/reel/DS4ZD7Lj8fO/"
+    ],
+    "town": "Miyajima",
+    "types": [
+      "Culture",
+      "Nature"
     ]
   },
   {
@@ -1629,6 +2046,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYcBEHUvvZI/",
       "https://www.instagram.com/reel/DXJrpKrgVXM/",
       "https://www.instagram.com/reel/DSR1nekEu0_/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Culture",
+      "Nature"
     ]
   },
   {
@@ -1646,6 +2068,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZsAdRrJ_Mf/",
       "https://www.instagram.com/reel/DUULOilEsIN/",
       "https://www.instagram.com/reel/DSmhxKqErFA/"
+    ],
+    "town": "Okunoshima",
+    "types": [
+      "Animals",
+      "Nature"
     ]
   },
   {
@@ -1663,6 +2090,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dd8YqdnBlDZ/",
       "https://www.instagram.com/reel/DYD73NhJhhF/",
       "https://www.instagram.com/reel/DQ6vRHsEW5q/"
+    ],
+    "town": "Sandankyo",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1680,6 +2111,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXEpuzGjwK-/",
       "https://www.instagram.com/reel/DXRi46VDwAv/",
       "https://www.instagram.com/reel/DQ9VlReiZOF/"
+    ],
+    "town": "Shimanami",
+    "types": [
+      "Getting around",
+      "Nature"
     ]
   },
   {
@@ -1697,6 +2133,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dfybw4VypI4/",
       "https://www.instagram.com/reel/DeojZg1oqrq/",
       "https://www.instagram.com/reel/DVQWrDhE0WR/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -1713,6 +2154,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DbssegjTnuU/",
       "https://www.instagram.com/reel/DWIx6PSkuL7/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -1730,6 +2175,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXmEAB2E3ud/",
       "https://www.instagram.com/reel/DV0gv6vAYeR/",
       "https://www.instagram.com/reel/DSKM_7MERML/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -1747,6 +2196,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DbIS1UNzdGA/",
       "https://www.instagram.com/reel/DZASOr8vEfF/",
       "https://www.instagram.com/reel/DN9sLjrk36g/"
+    ],
+    "town": "Miyajima",
+    "types": [
+      "Stays"
     ]
   },
   {
@@ -1764,6 +2217,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dbc5MywhsZo/",
       "https://www.instagram.com/reel/DbLVDQzgW-5/",
       "https://www.instagram.com/reel/DVlb3hgkvkq/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -1781,6 +2238,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWm827zAV4n/",
       "https://www.instagram.com/reel/DSZWp5xEl3w/",
       "https://www.instagram.com/reel/DOfqeBdgRiK/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Shopping",
+      "Local life"
     ]
   },
   {
@@ -1797,6 +2259,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DR4UOz8E8iE/",
       "https://www.instagram.com/reel/DOi0-CcEwDn/"
+    ],
+    "town": "Hiroshima",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -1814,6 +2280,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZj7Ty8JnGA/",
       "https://www.instagram.com/reel/DVUae3LEmvF/",
       "https://www.instagram.com/reel/DSCW6iKknof/"
+    ],
+    "town": "Onomichi",
+    "types": [
+      "Culture",
+      "Local life"
     ]
   },
   {
@@ -1831,6 +2302,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DX6Vm-WhNBN/",
       "https://www.instagram.com/reel/DSKOJbvE-pV/",
       "https://www.instagram.com/reel/DQWOF_nEsJK/"
+    ],
+    "town": "Takehara",
+    "types": [
+      "Culture",
+      "Local life"
     ]
   },
   {
@@ -1847,6 +2323,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DVGhDpyk3mo/",
       "https://www.instagram.com/reel/DT97zUpCW1n/"
+    ],
+    "town": "Yudanaka",
+    "types": [
+      "Animals"
     ]
   },
   {
@@ -1864,6 +2344,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DgmWlLftFPf/",
       "https://www.instagram.com/reel/DYUGny1zXEP/",
       "https://www.instagram.com/reel/DTSJcnQCV66/"
+    ],
+    "town": "Togakushi",
+    "types": [
+      "Nature",
+      "Culture"
     ]
   },
   {
@@ -1881,6 +2366,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/De9TNXXgnDJ/",
       "https://www.instagram.com/reel/DSw5L3LD24c/",
       "https://www.instagram.com/reel/DOlJwa1ge9O/"
+    ],
+    "town": "Yudanaka",
+    "types": [
+      "Local life",
+      "Stays"
     ]
   },
   {
@@ -1898,6 +2388,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZACWIOTc18/",
       "https://www.instagram.com/reel/DTNJD3OD6M8/",
       "https://www.instagram.com/reel/DRg09yXD2Rz/"
+    ],
+    "town": "Yudanaka",
+    "types": [
+      "Stays",
+      "Local life"
     ]
   },
   {
@@ -1914,6 +2409,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DeWzo_dN5h1/",
       "https://www.instagram.com/reel/DY4DGIwzfAX/"
+    ],
+    "town": "Hakuba",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1931,6 +2430,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYyzInlSH_p/",
       "https://www.instagram.com/reel/DNZav41z9dd/",
       "https://www.instagram.com/reel/DMXbdu1BnHF/"
+    ],
+    "town": "Shiga Kogen",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1948,6 +2451,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DaPHFABJ3mB/",
       "https://www.instagram.com/reel/DXi8Z3zE28J/",
       "https://www.instagram.com/reel/DXoUGaMv_QN/"
+    ],
+    "town": "Kamikochi",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -1965,6 +2472,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DZOF4ojtnaW/",
       "https://www.instagram.com/reel/DUnSUkkkmUG/",
       "https://www.instagram.com/reel/DTdV2F4CAbX/"
+    ],
+    "town": "Kiso",
+    "types": [
+      "Nature",
+      "Culture"
     ]
   },
   {
@@ -1982,6 +2494,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DbNSMNXTOQU/",
       "https://www.instagram.com/reel/DXq_ckPkRaD/",
       "https://www.instagram.com/reel/DTAFD_vE2rj/"
+    ],
+    "town": "Obuse",
+    "types": [
+      "Culture",
+      "Food"
     ]
   },
   {
@@ -1998,6 +2515,11 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DR1bwb3D4b3/",
       "https://www.instagram.com/reel/DSeCptpk7pW/"
+    ],
+    "town": "Nagano",
+    "types": [
+      "Culture",
+      "Local life"
     ]
   },
   {
@@ -2015,6 +2537,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXbfZx_gKLW/",
       "https://www.instagram.com/reel/DVn3GoZk9xi/",
       "https://www.instagram.com/reel/DUvL7nUkqEk/"
+    ],
+    "town": "Nagano",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -2031,6 +2557,11 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DTfYUbhkxbW/",
       "https://www.instagram.com/reel/DUM2prpgd-g/"
+    ],
+    "town": "Nagano",
+    "types": [
+      "Stays",
+      "Culture"
     ]
   },
   {
@@ -2047,6 +2578,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DYzlZ_mvnYw/",
       "https://www.instagram.com/reel/DXeTHxwT5fy/"
+    ],
+    "town": "Nagano",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -2064,6 +2599,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYMwypIxyrl/",
       "https://www.instagram.com/reel/DNxNFzt5NhX/",
       "https://www.instagram.com/reel/DMCe-ECyr93/"
+    ],
+    "town": "Nozawa",
+    "types": [
+      "Local life",
+      "Stays"
     ]
   },
   {
@@ -2081,6 +2621,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DU9N7rSDVQ2/",
       "https://www.instagram.com/reel/DUDKmXQko8-/",
       "https://www.instagram.com/reel/DTZU_Crj8Wy/"
+    ],
+    "town": "Matsumoto",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -2096,6 +2640,11 @@ window.PLACES = [
     "tips": "Often more atmospheric than the castle interior alone. Only one recent Reel showed the street itself.",
     "reels": [
       "https://www.instagram.com/reel/DRdpLfjibIp/"
+    ],
+    "town": "Matsumoto",
+    "types": [
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -2111,6 +2660,11 @@ window.PLACES = [
     "tips": "More commercial than the onsen villages. The pin is Kumoba Pond. Only one Reel sits inside the recent window.",
     "reels": [
       "https://www.instagram.com/reel/DJ0mloqToO2/"
+    ],
+    "town": "Karuizawa",
+    "types": [
+      "Nature",
+      "Local life"
     ]
   },
   {
@@ -2128,6 +2682,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DWBlnMJEgjx/",
       "https://www.instagram.com/reel/DQ_jB9Hk3uA/",
       "https://www.instagram.com/reel/DQ1L_lqkdvD/"
+    ],
+    "town": "Matsushima",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -2145,6 +2703,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYedKNRh3rj/",
       "https://www.instagram.com/reel/DYb1APATcZF/",
       "https://www.instagram.com/reel/DQOfWFZEvYL/"
+    ],
+    "town": "Akiu",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -2161,6 +2723,11 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DdcydobyRuP/",
       "https://www.instagram.com/reel/DYtGaSmT08B/"
+    ],
+    "town": "Kinkasan",
+    "types": [
+      "Animals",
+      "Nature"
     ]
   },
   {
@@ -2178,6 +2745,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DUbGQHICfS1/",
       "https://www.instagram.com/reel/DT72OqlCV4P/",
       "https://www.instagram.com/reel/DS4pk60gZrY/"
+    ],
+    "town": "Tashirojima",
+    "types": [
+      "Animals"
     ]
   },
   {
@@ -2194,6 +2765,10 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DXyBIGnPDEh/",
       "https://www.instagram.com/reel/DVssjuOE0wn/"
+    ],
+    "town": "Urato",
+    "types": [
+      "Nature"
     ]
   },
   {
@@ -2211,6 +2786,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DYeJHCRxa1S/",
       "https://www.instagram.com/reel/DWvmMZ7JgfO/",
       "https://www.instagram.com/reel/DVku0RgkfGv/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Nature",
+      "Local life"
     ]
   },
   {
@@ -2228,6 +2808,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/DREpOA6jx_h/",
       "https://www.instagram.com/reel/DQQ50_fkmQh/",
       "https://www.instagram.com/reel/DMyx36rTZB-/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Food",
+      "Local life"
     ]
   },
   {
@@ -2244,6 +2829,11 @@ window.PLACES = [
     "reels": [
       "https://www.instagram.com/reel/DUnXwpUk_Id/",
       "https://www.instagram.com/reel/DRHAQIAjySt/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Shopping",
+      "Local life"
     ]
   },
   {
@@ -2259,6 +2849,10 @@ window.PLACES = [
     "tips": "Only one Reel showed a neighbourhood bath. The others were large super-sento. The pin is the Kokubuncho bath in that Reel.",
     "reels": [
       "https://www.instagram.com/reel/DUxv3DlEuyE/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Local life"
     ]
   },
   {
@@ -2276,6 +2870,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dgrk1QvSHRI/",
       "https://www.instagram.com/reel/DXWYifVEbQL/",
       "https://www.instagram.com/reel/DWLr1A6EkL-/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -2293,6 +2891,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DV0TEvWAFpl/",
       "https://www.instagram.com/reel/DQJRkl4kkRa/",
       "https://www.instagram.com/reel/DNxg4kH4hgv/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -2310,6 +2912,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DXT6OaLDTkv/",
       "https://www.instagram.com/reel/DPWDn6VDKpF/",
       "https://www.instagram.com/reel/DP8rv6jERpa/"
+    ],
+    "town": "Matsushima",
+    "types": [
+      "Food"
     ]
   },
   {
@@ -2327,6 +2933,10 @@ window.PLACES = [
       "https://www.instagram.com/reel/DNLlr87Tr8R/",
       "https://www.instagram.com/reel/DNH_Ke7y5a5/",
       "https://www.instagram.com/reel/DM-czXdyN0-/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Culture"
     ]
   },
   {
@@ -2340,7 +2950,12 @@ window.PLACES = [
     "time": "1–2 hours.",
     "cost": "Free to browse. Workshops extra.",
     "tips": "Easy to combine with the Akiu valley. No Reel named this village in the search.",
-    "reels": []
+    "reels": [],
+    "town": "Akiu",
+    "types": [
+      "Shopping",
+      "Culture"
+    ]
   },
   {
     "id": "sakunami",
@@ -2357,6 +2972,11 @@ window.PLACES = [
       "https://www.instagram.com/reel/Dd_i3Zyznr8/",
       "https://www.instagram.com/reel/DV8IQDCj6qi/",
       "https://www.instagram.com/reel/DL4oUt8zrDr/"
+    ],
+    "town": "Sakunami",
+    "types": [
+      "Stays",
+      "Local life"
     ]
   },
   {
@@ -2372,6 +2992,10 @@ window.PLACES = [
     "tips": "A practical mix of a city hotel and an onsen. Only one Reel is inside the recent window.",
     "reels": [
       "https://www.instagram.com/reel/DO5qgvWCVZG/"
+    ],
+    "town": "Sendai",
+    "types": [
+      "Stays"
     ]
   },
   {
@@ -2385,7 +3009,12 @@ window.PLACES = [
     "time": "1.5–3 hours.",
     "cost": "The grove and paths are free. Tenryu-ji is ¥500–1,000.",
     "tips": "Arrive before 8:00. The bamboo is free. The temple gardens are paid.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Nature",
+      "Culture"
+    ]
   },
   {
     "id": "fushimi-inari",
@@ -2398,7 +3027,11 @@ window.PLACES = [
     "time": "30 minutes to more than 2 hours.",
     "cost": "Free.",
     "tips": "Open 24 hours. Go at dawn. The lower gates are crowded by mid-morning.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "kinkakuji",
@@ -2411,7 +3044,11 @@ window.PLACES = [
     "time": "45–60 minutes.",
     "cost": "Adult ¥500.",
     "tips": "It is crowded. Go early. The garden is the visit.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "kiyomizu",
@@ -2424,7 +3061,11 @@ window.PLACES = [
     "time": "60–90 minutes, plus the approach.",
     "cost": "Adult ¥500. Child ¥200.",
     "tips": "Opens at 6:00. Arrive at opening. Cash only. The two lanes are part of the visit.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "gion",
@@ -2437,7 +3078,12 @@ window.PLACES = [
     "time": "1–2 hours in the evening.",
     "cost": "Free.",
     "tips": "Best at dusk. These are residential streets. Do not follow people or take their photograph.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Culture",
+      "Local life"
+    ]
   },
   {
     "id": "tea-ceremony",
@@ -2450,7 +3096,11 @@ window.PLACES = [
     "time": "45–90 minutes.",
     "cost": "A shared session is about ¥4,000–6,000 for 45–60 minutes. A kimono package is about ¥7,000–10,000 or more.",
     "tips": "Book an English-guided session ahead. Wear socks. The pin is central Kyoto, not one school.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "fushimi-sake",
@@ -2463,7 +3113,12 @@ window.PLACES = [
     "time": "1–2 hours.",
     "cost": "Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
     "tips": "Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Food",
+      "Culture"
+    ]
   },
   {
     "id": "nishiki",
@@ -2476,7 +3131,12 @@ window.PLACES = [
     "time": "45–90 minutes.",
     "cost": "Free to enter. Snacks are about ¥200–800. Specialty goods vary.",
     "tips": "Cash is preferred at many stalls. Buy, then step aside. Do not walk while eating. Quieter mid-morning or after 15:00.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Food",
+      "Shopping"
+    ]
   },
   {
     "id": "kyoto-neighbourhoods",
@@ -2489,7 +3149,11 @@ window.PLACES = [
     "time": "Flexible.",
     "cost": "Free.",
     "tips": "Demachiyanagi, and the streets further west, are the quieter walk. The pin is Demachiyanagi, one example.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Local life"
+    ]
   },
   {
     "id": "kaiseki",
@@ -2502,7 +3166,11 @@ window.PLACES = [
     "time": "1.5–2.5 hours.",
     "cost": "About ¥10,000–30,000 or more.",
     "tips": "Book well ahead. A lunch set costs less than dinner. The pin is Pontocho, one example street.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Food"
+    ]
   },
   {
     "id": "kyoto-craft",
@@ -2515,7 +3183,11 @@ window.PLACES = [
     "time": "Flexible.",
     "cost": "Purchases vary.",
     "tips": "Nishijin and the side streets near Nishiki are a better start than the lanes below Kiyomizu. The pin is Nishijin, one example.",
-    "reels": []
+    "reels": [],
+    "town": "Kyoto",
+    "types": [
+      "Shopping"
+    ]
   },
   {
     "id": "nara-deer",
@@ -2528,7 +3200,11 @@ window.PLACES = [
     "time": "1–2 hours in the park.",
     "cost": "The park is free. Crackers are about ¥200.",
     "tips": "Protect bags and keep some distance. Buy the official crackers only.",
-    "reels": []
+    "reels": [],
+    "town": "Nara",
+    "types": [
+      "Animals"
+    ]
   },
   {
     "id": "todaiji",
@@ -2541,7 +3217,11 @@ window.PLACES = [
     "time": "45–60 minutes.",
     "cost": "Adult about ¥800–1,000.",
     "tips": "Combine it with the deer park. The scale of the hall is the point.",
-    "reels": []
+    "reels": [],
+    "town": "Nara",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "fuji-summit",
@@ -2554,7 +3234,11 @@ window.PLACES = [
     "time": "A full overnight climb.",
     "cost": "Climbing fee about ¥4,000, plus a mountain hut about ¥10,000.",
     "tips": "The season is July to early September. Book the hut early. The climb is not possible in May.",
-    "reels": []
+    "reels": [],
+    "town": "Fuji",
+    "types": [
+      "Nature"
+    ]
   },
   {
     "id": "hakone-nature",
@@ -2567,7 +3251,11 @@ window.PLACES = [
     "time": "A full day.",
     "cost": "The Hakone Free Pass is about ¥7,100.",
     "tips": "Clear days give Fuji views. The Romancecar is the comfortable ride from Shinjuku. Better with a ryokan night. The pin is Owakudani.",
-    "reels": []
+    "reels": [],
+    "town": "Hakone",
+    "types": [
+      "Nature"
+    ]
   },
   {
     "id": "hakone-loop",
@@ -2580,7 +3268,12 @@ window.PLACES = [
     "time": "A full day.",
     "cost": "Included in the Hakone Free Pass, about ¥7,100.",
     "tips": "Clockwise and counterclockwise both work. The pin is Lake Ashi at Moto-Hakone.",
-    "reels": []
+    "reels": [],
+    "town": "Hakone",
+    "types": [
+      "Getting around",
+      "Nature"
+    ]
   },
   {
     "id": "hakone-ryokan",
@@ -2593,7 +3286,11 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "About ¥20,000–50,000 or more.",
     "tips": "Book early. A room with a private onsen costs more. The pin is Hakone-Yumoto, one example.",
-    "reels": []
+    "reels": [],
+    "town": "Hakone",
+    "types": [
+      "Stays"
+    ]
   },
   {
     "id": "nikko-trails",
@@ -2606,7 +3303,11 @@ window.PLACES = [
     "time": "Half a day to a full day from Tokyo.",
     "cost": "The park is free. Buses are extra. The Kegon Falls lift is about ¥570.",
     "tips": "Easy to combine with Toshogu. The pin is Kegon Falls.",
-    "reels": []
+    "reels": [],
+    "town": "Nikko",
+    "types": [
+      "Nature"
+    ]
   },
   {
     "id": "nikko-toshogu",
@@ -2619,7 +3320,11 @@ window.PLACES = [
     "time": "1.5–2 hours.",
     "cost": "Adult ¥1,600 for the shrine. A combination with the museum is ¥2,400.",
     "tips": "From April through October the hours are 9:00–17:00. Cash. An audio guide is ¥500.",
-    "reels": []
+    "reels": [],
+    "town": "Nikko",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "mashiko",
@@ -2632,7 +3337,12 @@ window.PLACES = [
     "time": "Half a day to a full day from Tokyo.",
     "cost": "Free to visit. Purchases vary.",
     "tips": "Many kilns welcome visitors. Go for the workshops, not a single shop.",
-    "reels": []
+    "reels": [],
+    "town": "Mashiko",
+    "types": [
+      "Shopping",
+      "Culture"
+    ]
   },
   {
     "id": "kamakura",
@@ -2645,7 +3355,12 @@ window.PLACES = [
     "time": "Half a day to a full day from Tokyo.",
     "cost": "Most paths are free.",
     "tips": "The Enoden line is the scenic ride along the coast. The pin is the Great Buddha.",
-    "reels": []
+    "reels": [],
+    "town": "Kamakura",
+    "types": [
+      "Nature",
+      "Culture"
+    ]
   },
   {
     "id": "kamakura-streets",
@@ -2658,7 +3373,12 @@ window.PLACES = [
     "time": "Half a day.",
     "cost": "Free.",
     "tips": "Pair the streets with the temples instead of rushing both. The pin is Komachi-dori.",
-    "reels": []
+    "reels": [],
+    "town": "Kamakura",
+    "types": [
+      "Local life",
+      "Shopping"
+    ]
   },
   {
     "id": "shirakawa-go",
@@ -2671,7 +3391,12 @@ window.PLACES = [
     "time": "2–3 hours.",
     "cost": "Free to walk. Houses are ¥300–600 each.",
     "tips": "Best as a day trip from Takayama or Kanazawa. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
-    "reels": []
+    "reels": [],
+    "town": "Shirakawa-go",
+    "types": [
+      "Culture",
+      "Nature"
+    ]
   },
   {
     "id": "kumano-kodo",
@@ -2684,7 +3409,12 @@ window.PLACES = [
     "time": "Half a day to several days.",
     "cost": "The trail is free. Buses and lodgings vary.",
     "tips": "Book buses and lodgings ahead. Shorter sections start from Kii-Tanabe or Hongu. The pin is Hongu Taisha.",
-    "reels": []
+    "reels": [],
+    "town": "Kumano",
+    "types": [
+      "Nature",
+      "Culture"
+    ]
   },
   {
     "id": "koyasan",
@@ -2697,7 +3427,12 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "About ¥10,000–20,000.",
     "tips": "Meals are usually vegetarian. Book on the temple's own site. The pin is Danjogaran.",
-    "reels": []
+    "reels": [],
+    "town": "Koyasan",
+    "types": [
+      "Stays",
+      "Culture"
+    ]
   },
   {
     "id": "himeji",
@@ -2710,7 +3445,11 @@ window.PLACES = [
     "time": "2–3 hours.",
     "cost": "Adult ¥1,000. A garden combination is available.",
     "tips": "An easy stop on the train between Osaka and Hiroshima.",
-    "reels": []
+    "reels": [],
+    "town": "Himeji",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "kobe-wagyu",
@@ -2723,7 +3462,11 @@ window.PLACES = [
     "time": "1–1.5 hours.",
     "cost": "About ¥5,000–15,000 or more.",
     "tips": "Easy from Osaka. Many of the restaurants are near Sannomiya. The pin is Sannomiya, not one restaurant.",
-    "reels": []
+    "reels": [],
+    "town": "Kobe",
+    "types": [
+      "Food"
+    ]
   },
   {
     "id": "arima",
@@ -2736,7 +3479,11 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "About ¥15,000–40,000 or more per person.",
     "tips": "An easy onsen break from Osaka. The pin is the town, not one inn.",
-    "reels": []
+    "reels": [],
+    "town": "Arima",
+    "types": [
+      "Stays"
+    ]
   },
   {
     "id": "naoshima",
@@ -2749,7 +3496,11 @@ window.PLACES = [
     "time": "A full day, or overnight.",
     "cost": "Museums are ¥1,000–2,500 each, plus the ferry.",
     "tips": "Plan the ferries before the day. Chichu Museum is the highlight. The pin is Chichu.",
-    "reels": []
+    "reels": [],
+    "town": "Naoshima",
+    "types": [
+      "Culture"
+    ]
   },
   {
     "id": "benesse",
@@ -2762,7 +3513,12 @@ window.PLACES = [
     "time": "Overnight.",
     "cost": "From about ¥50,000.",
     "tips": "Book far ahead. The stay includes museum access.",
-    "reels": []
+    "reels": [],
+    "town": "Naoshima",
+    "types": [
+      "Stays",
+      "Culture"
+    ]
   },
   {
     "id": "kerama",
@@ -2775,7 +3531,12 @@ window.PLACES = [
     "time": "A full day from Naha.",
     "cost": "Tours are about ¥8,000–15,000.",
     "tips": "Book the boat from Naha. The water is the reason to go. The pin is Zamami.",
-    "reels": []
+    "reels": [],
+    "town": "Kerama",
+    "types": [
+      "Animals",
+      "Nature"
+    ]
   },
   {
     "id": "shiretoko",
@@ -2788,7 +3549,12 @@ window.PLACES = [
     "time": "Several days.",
     "cost": "Depends on the tour.",
     "tips": "Go with a guide. Bears are the safety reason. The pin is Shiretoko Five Lakes.",
-    "reels": []
+    "reels": [],
+    "town": "Shiretoko",
+    "types": [
+      "Animals",
+      "Nature"
+    ]
   },
   {
     "id": "ramen",
@@ -2801,7 +3567,11 @@ window.PLACES = [
     "time": "30–60 minutes.",
     "cost": "About ¥900–1,500 a bowl.",
     "tips": "Tonkotsu is the Fukuoka style. Miso is the Sapporo style. The pin is Hakata, one example, not the only city.",
-    "reels": []
+    "reels": [],
+    "town": "",
+    "types": [
+      "Food"
+    ]
   },
   {
     "id": "cycling",
@@ -2814,7 +3584,11 @@ window.PLACES = [
     "time": "Half a day to a full day.",
     "cost": "Rental is about ¥1,000–2,000 a day.",
     "tips": "Confirm the shop still rents before you plan the day. The pin is Otsu, on the Lake Biwa route, one example.",
-    "reels": []
+    "reels": [],
+    "town": "",
+    "types": [
+      "Getting around"
+    ]
   },
   {
     "id": "yakatabune",
@@ -2827,7 +3601,11 @@ window.PLACES = [
     "time": "About 2 hours.",
     "cost": "About ¥8,000–15,000 or more.",
     "tips": "It is seasonal. Book the evening. The pin is Asakusa, one boarding area.",
-    "reels": []
+    "reels": [],
+    "town": "Tokyo",
+    "types": [
+      "Food"
+    ]
   },
   {
     "id": "depachika",
@@ -2840,7 +3618,11 @@ window.PLACES = [
     "time": "30–60 minutes.",
     "cost": "A meal is often about ¥1,000–3,000.",
     "tips": "Late afternoon is when some counters discount. The pin is Tokyo Station, one example.",
-    "reels": []
+    "reels": [],
+    "town": "",
+    "types": [
+      "Food"
+    ]
   },
   {
     "id": "capsule",
@@ -2853,7 +3635,11 @@ window.PLACES = [
     "time": "One night.",
     "cost": "About ¥3,000–6,000.",
     "tips": "Clean and simple, and a reasonable option if you are traveling alone. The pin is Shinjuku, one example.",
-    "reels": []
+    "reels": [],
+    "town": "",
+    "types": [
+      "Stays"
+    ]
   },
   {
     "id": "shinkansen",
@@ -2866,6 +3652,10 @@ window.PLACES = [
     "time": "Tokyo to Kyoto is about 2–2.5 hours.",
     "cost": "A reserved seat is about ¥13,500–14,200.",
     "tips": "Reserve on SmartEX. Hikari is covered by a JR Pass. Nozomi needs a surcharge. The pin is Tokyo Station, the usual start.",
-    "reels": []
+    "reels": [],
+    "town": "",
+    "types": [
+      "Getting around"
+    ]
   }
 ];
