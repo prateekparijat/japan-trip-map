@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Japan trip map</title>
   <meta name="description" content="A shareable map of Japan trip options, with time, cost, tips, and Instagram Reels where a public caption matched the place.">
   <meta property="og:title" content="Japan trip map">
@@ -67,6 +67,22 @@
       box-shadow: var(--shadow);
       overflow: hidden;
     }
+    .handle {
+      display: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 8px 0 2px;
+      cursor: pointer;
+    }
+    .handle span {
+      display: block;
+      width: 42px;
+      height: 5px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: #d5cdc2;
+    }
     header { padding: 16px 16px 10px; }
     h1 {
       font-family: Fraunces, serif;
@@ -124,6 +140,7 @@
     .zones button[data-zone="Fukuoka"][aria-pressed="true"] { background: var(--fukuoka); }
     .zones button[data-zone="Shiga"][aria-pressed="true"] { background: var(--shiga); }
     .count { padding: 0 16px 8px; color: var(--muted); font-size: 12px; }
+    .list, .detail { flex: 1; min-height: 0; }
     .list { overflow: auto; padding: 0 8px 12px; }
     .place-btn {
       width: 100%;
@@ -139,10 +156,11 @@
       align-items: start;
     }
     .place-btn:hover, .place-btn[aria-current="true"] { background: #efe7da; }
+    .place-btn { min-height: 48px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
     .place-btn strong { display: block; font-size: 15px; font-weight: 560; }
     .place-btn span { color: var(--muted); font-size: 12.5px; }
-    .detail { display: none; overflow: auto; padding: 4px 16px 18px; }
+    .detail { display: none; overflow: auto; padding: 4px 16px 18px; -webkit-overflow-scrolling: touch; }
     .panel.show-detail .list, .panel.show-detail .count { display: none; }
     .panel.show-detail .detail { display: block; }
     .detail h2 {
@@ -177,15 +195,66 @@
     }
     .leaflet-popup-content { margin: 10px 12px; font-size: 14px; }
     .leaflet-popup-content strong { font-family: Fraunces, serif; }
-    @media (max-width: 720px) {
-      .panel { top: auto; height: 46vh; bottom: 0; left: 0; width: 100%; border-radius: 18px 18px 0 0; }
-      .panel.show-detail { height: 72vh; }
+    @media (max-width: 760px) {
+      .handle { display: block; }
+      .panel {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 50dvh;
+        border-radius: 20px 20px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .panel.show-detail { height: 86dvh; }
+      .panel.sheet-peek {
+        height: calc(112px + env(safe-area-inset-bottom));
+      }
+      .panel.sheet-peek .search,
+      .panel.sheet-peek .zones,
+      .panel.sheet-peek .list,
+      .panel.sheet-peek .detail,
+      .panel.sheet-peek .sub { display: none; }
+      .panel.sheet-peek header { padding-top: 0; padding-bottom: 8px; }
+      .panel.sheet-peek h1 { font-size: 20px; margin: 0; }
+      .panel.show-detail header,
+      .panel.show-detail .search,
+      .panel.show-detail .zones,
+      .panel.show-detail .count { display: none; }
+      header { padding: 2px 16px 6px; }
+      h1 { font-size: 22px; }
+      .sub { display: none; }
+      .search {
+        font-size: 16px;
+        margin-top: 6px;
+        padding: 12px 14px;
+      }
+      .zones {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding-top: 8px;
+        scrollbar-width: none;
+      }
+      .zones::-webkit-scrollbar { display: none; }
+      .zones button, .share, .back {
+        flex: 0 0 auto;
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 15px;
+      }
+      .leaflet-bottom { bottom: var(--sheet-h, 50dvh); }
+      .leaflet-control-attribution { max-width: calc(100vw - 24px); font-size: 10px; white-space: normal; }
+      .leaflet-top.leaflet-right { top: calc(10px + env(safe-area-inset-top)); }
+      .detail .row { position: sticky; top: 0; background: rgba(255, 253, 248, 0.96); padding: 8px 0; z-index: 1; }
     }
   </style>
 </head>
 <body>
   <div id="map"></div>
   <aside class="panel" id="panel">
+    <button class="handle" id="peek" type="button" aria-label="Show or hide the place list"><span></span></button>
     <header>
       <h1>Japan trip map</h1>
       <p class="sub">Open a place, then copy a link that lands on it.</p>
@@ -215,13 +284,17 @@
     let selected = null;
 
     const map = L.map("map", { zoomControl: false, maxZoom: 18, minZoom: 4 }).setView([36.4, 138.2], 6);
-    L.control.zoom({ position: "bottomright" }).addTo(map);
-    L.maplibreGL({
-      style: "https://tiles.openfreemap.org/styles/positron",
-      attributionControl: {
-        customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-      }
-    }).addTo(map);
+    L.control.zoom({ position: "topright" }).addTo(map);
+    try {
+      L.maplibreGL({
+        style: "https://tiles.openfreemap.org/styles/positron",
+        attributionControl: {
+          customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+        }
+      }).addTo(map);
+    } catch (err) {
+      console.error(err);
+    }
 
     const cluster = L.markerClusterGroup({
       showCoverageOnHover: false,
@@ -259,7 +332,44 @@
     const detailEl = document.getElementById("detail");
     const panel = document.getElementById("panel");
     const q = document.getElementById("q");
+    const peekBtn = document.getElementById("peek");
     q.addEventListener("input", renderList);
+    peekBtn.addEventListener("click", () => {
+      panel.classList.toggle("sheet-peek");
+      applySheet();
+    });
+
+    function mobile() {
+      return window.matchMedia("(max-width: 760px)").matches;
+    }
+
+    function sheetHeight() {
+      if (!mobile()) return 0;
+      if (panel.classList.contains("sheet-peek")) return 112;
+      if (panel.classList.contains("show-detail")) return Math.round(window.innerHeight * 0.86);
+      return Math.round(window.innerHeight * 0.5);
+    }
+
+    function applySheet() {
+      document.documentElement.style.setProperty("--sheet-h", sheetHeight() + "px");
+      setTimeout(() => map.invalidateSize(), 60);
+    }
+
+    function mapPad() {
+      if (!mobile()) return { paddingTopLeft: [430, 24], paddingBottomRight: [24, 40] };
+      return { paddingTopLeft: [16, 72], paddingBottomRight: [16, sheetHeight() + 72] };
+    }
+
+    function focusPlace(latlng) {
+      const zoom = Math.max(map.getZoom(), 13);
+      if (!mobile()) {
+        map.flyTo(latlng, zoom, { duration: 0.45 });
+        return;
+      }
+      const point = map.project(latlng, zoom);
+      point.y += sheetHeight() / 2;
+      map.flyTo(map.unproject(point, zoom), zoom, { duration: 0.45 });
+    }
 
     function visible() {
       const query = q.value.trim().toLowerCase();
@@ -295,8 +405,9 @@
     function setZone(next) {
       zone = next;
       selected = null;
-      panel.classList.remove("show-detail");
+      panel.classList.remove("show-detail", "sheet-peek");
       detailEl.hidden = true;
+      applySheet();
       for (const button of zonesEl.querySelectorAll("button")) {
         button.setAttribute("aria-pressed", button.dataset.zone === next ? "true" : "false");
       }
@@ -306,7 +417,7 @@
       const rows = visible();
       if (rows.length) {
         const bounds = L.latLngBounds(rows.map((place) => [place.lat, place.lng]));
-        map.fitBounds(bounds.pad(0.25), { animate: true });
+        map.fitBounds(bounds.pad(0.25), Object.assign({ animate: true }, mapPad()));
       }
     }
 
@@ -317,7 +428,9 @@
       const url = location.origin + location.pathname + "#" + id;
       history.replaceState(null, "", url);
       detailEl.hidden = false;
+      panel.classList.remove("sheet-peek");
       panel.classList.add("show-detail");
+      applySheet();
       detailEl.innerHTML = "";
       const back = document.createElement("button");
       back.className = "back";
@@ -382,8 +495,8 @@
       detailEl.append(note);
       renderList();
       const marker = markers.get(id);
-      map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 13), { duration: 0.6 });
-      setTimeout(() => marker.openPopup(), 650);
+      focusPlace([place.lat, place.lng]);
+      setTimeout(() => marker.openPopup(), 520);
       if (fromList) detailEl.scrollTop = 0;
     }
 
@@ -430,9 +543,11 @@
     }
 
     renderList();
-    map.fitBounds(L.latLngBounds(places.map((place) => [place.lat, place.lng])).pad(0.15));
+    applySheet();
+    map.fitBounds(L.latLngBounds(places.map((place) => [place.lat, place.lng])).pad(0.15), mapPad());
     readHash();
     window.addEventListener("hashchange", readHash);
+    window.addEventListener("resize", applySheet);
   </script>
 </body>
 </html>
