@@ -292,7 +292,7 @@
     <button class="handle" id="peek" type="button" aria-label="Show or hide the place list"><span></span></button>
     <header>
       <h1>Japan trip map</h1>
-      <p class="sub">Switch between the map and experience types. Filter by area, then by town inside that area.</p>
+      <p class="sub">Switch between the map and experience types. Seven areas, then the towns inside the one you pick.</p>
     </header>
     <input class="search" id="q" type="search" placeholder="Search a place, food, or neighbourhood" aria-label="Search places">
     <div class="modes">
@@ -322,6 +322,15 @@
       Kamakura: "#c4784a", Gifu: "#6b7a3a", Wakayama: "#2f6b5a", Hyogo: "#5c4a7a", Naoshima: "#a84858",
       Okinawa: "#1f8a94", Hokkaido: "#4a6488", Fukuoka: "#8c4a32", Shiga: "#5a7a55"
     };
+    const AREAS = [
+      { id: "tokyo", label: "Tokyo and nearby", zones: ["Tokyo", "Kamakura", "Nikko", "Tochigi", "Fuji"] },
+      { id: "kyoto", label: "Kyoto", zones: ["Kyoto"] },
+      { id: "osaka", label: "Osaka and nearby", zones: ["Osaka", "Nara", "Hyogo", "Wakayama"] },
+      { id: "hiroshima", label: "Hiroshima and nearby", zones: ["Hiroshima", "Naoshima"] },
+      { id: "nagano", label: "Nagano and nearby", zones: ["Nagano", "Gifu"] },
+      { id: "miyagi", label: "Miyagi", zones: ["Miyagi"] },
+      { id: "other", label: "Other", zones: ["Hokkaido", "Okinawa", "Fukuoka", "Shiga"] },
+    ];
     const KINDS = ["Nature", "Animals", "Culture", "Local life", "Food", "Stays", "Shopping", "Getting around", "Sights"];
     const places = window.PLACES;
     let mode = "map";
@@ -441,9 +450,17 @@
       return place.town || "__none__";
     }
 
+    function areaById(id) {
+      return AREAS.find((area) => area.id === id) || null;
+    }
+
+    function areaForZone(name) {
+      return AREAS.find((area) => area.zones.includes(name)) || null;
+    }
+
     function fillFilters() {
       zoneSelect.innerHTML = "";
-      for (const [value, label] of [["all", "All areas"], ...ZONES.map((name) => [name, name])]) {
+      for (const [value, label] of [["all", "All areas"], ...AREAS.map((area) => [area.id, area.label])]) {
         const option = document.createElement("option");
         option.value = value;
         option.textContent = label;
@@ -460,7 +477,8 @@
     }
 
     function fillTowns() {
-      const names = [...new Set(places.filter((place) => place.zone === zone).map(townKey))];
+      const allowed = areaById(zone);
+      const names = [...new Set(places.filter((place) => allowed && allowed.zones.includes(place.zone)).map(townKey))];
       names.sort((a, b) => a.localeCompare(b));
       const show = zone !== "all" && names.length > 1;
       townSelect.hidden = !show;
@@ -482,7 +500,7 @@
     function setFilterHash() {
       let hash = "";
       if (zone !== "all") {
-        hash = "#zone/" + zone.toLowerCase();
+        hash = "#area/" + zone;
         if (town !== "all") hash += "/" + encodeURIComponent(town === "__none__" ? "_" : town);
       }
       history.replaceState(null, "", location.pathname + location.search + hash);
@@ -495,7 +513,8 @@
     }
 
     function matches(place) {
-      if (zone !== "all" && place.zone !== zone) return false;
+      const allowed = areaById(zone);
+      if (allowed && !allowed.zones.includes(place.zone)) return false;
       if (town !== "all" && townKey(place) !== town) return false;
       if (mode === "map" && kind !== "all" && !(place.types || []).includes(kind)) return false;
       const query = q.value.trim().toLowerCase();
@@ -693,21 +712,30 @@
 
     function readHash() {
       const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+      const townFrom = (parts) => {
+        if (parts.length < 2) return "all";
+        const raw = parts.slice(1).join("/");
+        return raw === "_" ? "__none__" : raw;
+      };
       if (hash.startsWith("town/")) {
         const name = hash.slice(5);
         const place = places.find((item) => item.town === name);
-        if (place) applyArea(place.zone, townKey(place));
+        const area = place && areaForZone(place.zone);
+        if (area) applyArea(area.id, townKey(place));
+        return;
+      }
+      if (hash.startsWith("area/")) {
+        const parts = hash.slice(5).split("/");
+        if (!areaById(parts[0])) return;
+        applyArea(parts[0], townFrom(parts));
         return;
       }
       if (hash.startsWith("zone/")) {
         const parts = hash.slice(5).split("/");
         const name = ZONES.find((item) => item.toLowerCase() === parts[0]);
-        if (!name) return;
-        let nextTown = "all";
-        if (parts.length > 1) {
-          nextTown = parts.slice(1).join("/") === "_" ? "__none__" : parts.slice(1).join("/");
-        }
-        applyArea(name, nextTown);
+        const area = name && areaForZone(name);
+        if (!area) return;
+        applyArea(area.id, townFrom(parts));
         return;
       }
       if (places.some((place) => place.id === hash)) openPlace(hash, false);
