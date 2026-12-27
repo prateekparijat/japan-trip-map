@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Japan trip map</title>
-  <meta name="description" content="A shareable map of Japan trip options across Tokyo, Osaka, Hiroshima, Nagano, and Miyagi, with time, cost, tips, and Instagram Reels.">
+  <meta name="description" content="A shareable map of Japan trip options, with time, cost, tips, and Instagram Reels where a public caption matched the place.">
   <meta property="og:title" content="Japan trip map">
   <meta property="og:description" content="Travel options on a map of Japan. Open a zone or a single place from the link.">
   <meta property="og:type" content="website">
@@ -27,6 +27,20 @@
       --hiroshima: #8c3a4b;
       --nagano: #3d6b3a;
       --miyagi: #2f5278;
+      --kyoto: #7a3e5c;
+      --nara: #a67c2d;
+      --fuji: #2a5f8a;
+      --nikko: #3d6b54;
+      --tochigi: #8a6232;
+      --kamakura: #c4784a;
+      --gifu: #6b7a3a;
+      --wakayama: #2f6b5a;
+      --hyogo: #5c4a7a;
+      --naoshima: #a84858;
+      --okinawa: #1f8a94;
+      --hokkaido: #4a6488;
+      --fukuoka: #8c4a32;
+      --shiga: #5a7a55;
       --shadow: 0 16px 40px rgba(40, 28, 16, 0.12);
     }
     * { box-sizing: border-box; }
@@ -95,6 +109,20 @@
     .zones button[data-zone="Hiroshima"][aria-pressed="true"] { background: var(--hiroshima); }
     .zones button[data-zone="Nagano"][aria-pressed="true"] { background: var(--nagano); }
     .zones button[data-zone="Miyagi"][aria-pressed="true"] { background: var(--miyagi); }
+    .zones button[data-zone="Kyoto"][aria-pressed="true"] { background: var(--kyoto); }
+    .zones button[data-zone="Nara"][aria-pressed="true"] { background: var(--nara); }
+    .zones button[data-zone="Fuji"][aria-pressed="true"] { background: var(--fuji); }
+    .zones button[data-zone="Nikko"][aria-pressed="true"] { background: var(--nikko); }
+    .zones button[data-zone="Tochigi"][aria-pressed="true"] { background: var(--tochigi); }
+    .zones button[data-zone="Kamakura"][aria-pressed="true"] { background: var(--kamakura); }
+    .zones button[data-zone="Gifu"][aria-pressed="true"] { background: var(--gifu); }
+    .zones button[data-zone="Wakayama"][aria-pressed="true"] { background: var(--wakayama); }
+    .zones button[data-zone="Hyogo"][aria-pressed="true"] { background: var(--hyogo); }
+    .zones button[data-zone="Naoshima"][aria-pressed="true"] { background: var(--naoshima); }
+    .zones button[data-zone="Okinawa"][aria-pressed="true"] { background: var(--okinawa); }
+    .zones button[data-zone="Hokkaido"][aria-pressed="true"] { background: var(--hokkaido); }
+    .zones button[data-zone="Fukuoka"][aria-pressed="true"] { background: var(--fukuoka); }
+    .zones button[data-zone="Shiga"][aria-pressed="true"] { background: var(--shiga); }
     .count { padding: 0 16px 8px; color: var(--muted); font-size: 12px; }
     .list { overflow: auto; padding: 0 8px 12px; }
     .place-btn {
@@ -133,6 +161,9 @@
       color: var(--muted);
     }
     .detail p { margin: 0; font-size: 15px; line-height: 1.45; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .gallery a { display: block; }
+    .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #efe7da; }
     .reels { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .reels a { color: #1d4e89; display: flex; flex-direction: column; gap: 4px; font-size: 13px; text-decoration: none; }
     .reels img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #efe7da; }
@@ -157,7 +188,7 @@
   <aside class="panel" id="panel">
     <header>
       <h1>Japan trip map</h1>
-      <p class="sub">Five zones. Open a place, then copy a link that lands on it.</p>
+      <p class="sub">Open a place, then copy a link that lands on it.</p>
     </header>
     <input class="search" id="q" type="search" placeholder="Search a place, food, or neighbourhood" aria-label="Search places">
     <div class="zones" id="zones"></div>
@@ -170,9 +201,15 @@
   <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="places.js"></script>
+  <script src="photos.js"></script>
   <script>
-    const ZONES = ["Tokyo", "Osaka", "Hiroshima", "Nagano", "Miyagi"];
-    const COLORS = { Tokyo: "#c45c26", Osaka: "#1f6f6a", Hiroshima: "#8c3a4b", Nagano: "#3d6b3a", Miyagi: "#2f5278" };
+    const ZONES = ["Tokyo", "Osaka", "Kyoto", "Nara", "Hyogo", "Hiroshima", "Wakayama", "Naoshima", "Nagano", "Gifu", "Fuji", "Nikko", "Kamakura", "Tochigi", "Miyagi", "Hokkaido", "Okinawa", "Fukuoka", "Shiga"];
+    const COLORS = {
+      Tokyo: "#c45c26", Osaka: "#1f6f6a", Hiroshima: "#8c3a4b", Nagano: "#3d6b3a", Miyagi: "#2f5278",
+      Kyoto: "#7a3e5c", Nara: "#a67c2d", Fuji: "#2a5f8a", Nikko: "#3d6b54", Tochigi: "#8a6232",
+      Kamakura: "#c4784a", Gifu: "#6b7a3a", Wakayama: "#2f6b5a", Hyogo: "#5c4a7a", Naoshima: "#a84858",
+      Okinawa: "#1f8a94", Hokkaido: "#4a6488", Fukuoka: "#8c4a32", Shiga: "#5a7a55"
+    };
     const places = window.PLACES;
     let zone = "all";
     let selected = null;
@@ -195,7 +232,7 @@
     for (const place of places) {
       const icon = L.divIcon({
         className: "",
-        html: `<div class="pin" style="background:${COLORS[place.zone]}"></div>`,
+        html: `<div class="pin" style="background:${COLORS[place.zone] || "#5e574e"}"></div>`,
         iconSize: [18, 18],
         iconAnchor: [9, 16]
       });
@@ -242,7 +279,7 @@
         button.type = "button";
         button.className = "place-btn";
         button.setAttribute("aria-current", selected === place.id ? "true" : "false");
-        button.innerHTML = `<i class="dot" style="background:${COLORS[place.zone]}"></i><div><strong></strong><span></span></div>`;
+        button.innerHTML = `<i class="dot" style="background:${COLORS[place.zone] || "#5e574e"}"></i><div><strong></strong><span></span></div>`;
         button.querySelector("strong").textContent = place.name;
         button.querySelector("span").textContent = place.zone + (place.pin === "example" ? " · example pin" : "");
         button.addEventListener("click", () => openPlace(place.id, true));
@@ -306,6 +343,7 @@
       meta.textContent = place.zone + (place.pin === "example" ? " · pin is one example, not the only spot" : "");
       detailEl.append(row, title, meta);
       addBlock("What it is", place.brief);
+      addPhotos(place);
       addBlock("Time", place.time);
       addBlock("Cost", place.cost);
       addBlock("Traveler notes", place.tips);
@@ -314,7 +352,7 @@
       detailEl.append(heading);
       if (!place.reels.length) {
         const gap = document.createElement("p");
-        gap.textContent = "No Reel passed the check for this place.";
+        gap.textContent = "No Reel is linked for this place.";
         detailEl.append(gap);
       } else {
         const list = document.createElement("ol");
@@ -347,6 +385,30 @@
       map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 13), { duration: 0.6 });
       setTimeout(() => marker.openPopup(), 650);
       if (fromList) detailEl.scrollTop = 0;
+    }
+
+    function addPhotos(place) {
+      const photos = (window.PHOTOS && window.PHOTOS[place.id]) || [];
+      if (!photos.length) return;
+      const heading = document.createElement("h3");
+      heading.textContent = "Photos";
+      const grid = document.createElement("div");
+      grid.className = "gallery";
+      photos.forEach((photo) => {
+        const link = document.createElement("a");
+        link.href = photo.page;
+        link.target = "_blank";
+        link.rel = "noreferrer";
+        const img = document.createElement("img");
+        img.src = photo.file;
+        img.alt = "";
+        link.append(img);
+        grid.append(link);
+      });
+      const credit = document.createElement("p");
+      credit.className = "note";
+      credit.textContent = photos.map((photo) => (photo.author || "Wikimedia Commons") + " (" + photo.license + ")").join(" · ");
+      detailEl.append(heading, grid, credit);
     }
 
     function addBlock(label, text) {

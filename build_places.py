@@ -731,6 +731,205 @@ add("nono-sendai","Miyagi","Onyado Nono Sendai",38.2605,140.8825,"exact",
 "A practical mix of a city hotel and an onsen. Only one Reel is inside the recent window.",
 ["https://www.instagram.com/reel/DO5qgvWCVZG/"])
 
+# Added from late-2026 top-list gaps. Costs are the figures supplied with that list.
+# Kyoto
+add("arashiyama","Kyoto","Arashiyama bamboo grove",35.0170,135.6719,"exact",
+"The bamboo grove and the riverside paths. A first-timer walk that is on almost every Kyoto list.",
+"1.5–3 hours.","The grove and paths are free. Tenryu-ji is ¥500–1,000.",
+"Arrive before 8:00. The bamboo is free. The temple gardens are paid.",
+[])
+add("fushimi-inari","Kyoto","Fushimi Inari",34.9671,135.7727,"exact",
+"The shrine of the vermilion torii, and the paths that climb the hill behind it.",
+"30 minutes to more than 2 hours.","Free.",
+"Open 24 hours. Go at dawn. The lower gates are crowded by mid-morning.",
+[])
+add("kinkakuji","Kyoto","Kinkaku-ji",35.0394,135.7292,"exact",
+"The Golden Pavilion and its garden.",
+"45–60 minutes.","Adult ¥500.",
+"It is crowded. Go early. The garden is the visit.",
+[])
+add("kiyomizu","Kyoto","Kiyomizu-dera",34.9948,135.7850,"exact",
+"The hillside temple, reached through Sannenzaka and Ninenzaka.",
+"60–90 minutes, plus the approach.","Adult ¥500. Child ¥200.",
+"Opens at 6:00. Arrive at opening. Cash only. The two lanes are part of the visit.",
+[])
+add("gion","Kyoto","Gion and Miyagawacho",35.0037,135.7758,"exact",
+"An evening walk through the geisha district.",
+"1–2 hours in the evening.","Free.",
+"Best at dusk. These are residential streets. Do not follow people or take their photograph.",
+[])
+add("tea-ceremony","Kyoto","Tea ceremony",35.0036,135.7715,"example",
+"A participatory tea ceremony. Most first-timer sessions are in Kyoto.",
+"45–90 minutes.","A shared session is about ¥4,000–6,000 for 45–60 minutes. A kimono package is about ¥7,000–10,000 or more.",
+"Book an English-guided session ahead. Wear socks. The pin is central Kyoto, not one school.",
+[])
+add("fushimi-sake","Kyoto","Fushimi sake tasting",34.9298,135.7614,"example",
+"Brewery tasting in Fushimi, a working sake district.",
+"1–2 hours.","Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
+"Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery.",
+[])
+add("nishiki","Kyoto","Nishiki Market",35.0050,135.7648,"exact",
+"The covered food market, and the stalls for pickles, knives, and sweets.",
+"45–90 minutes.","Free to enter. Snacks are about ¥200–800. Specialty goods vary.",
+"Cash is preferred at many stalls. Buy, then step aside. Do not walk while eating. Quieter mid-morning or after 15:00.",
+[])
+add("kyoto-neighbourhoods","Kyoto","Quieter Kyoto neighbourhoods",35.0305,135.7730,"example",
+"Residential streets away from the main temples.",
+"Flexible.","Free.",
+"Demachiyanagi, and the streets further west, are the quieter walk. The pin is Demachiyanagi, one example.",
+[])
+add("kaiseki","Kyoto","Kyoto kaiseki",35.0083,135.7708,"example",
+"A traditional multi-course meal in a Kyoto setting.",
+"1.5–2.5 hours.","About ¥10,000–30,000 or more.",
+"Book well ahead. A lunch set costs less than dinner. The pin is Pontocho, one example street.",
+[])
+add("kyoto-craft","Kyoto","Kyoto craft and textile shops",35.0260,135.7470,"example",
+"Craft and textile shops off the main temple streets.",
+"Flexible.","Purchases vary.",
+"Nishijin and the side streets near Nishiki are a better start than the lanes below Kiyomizu. The pin is Nishijin, one example.",
+[])
+# Nara
+add("nara-deer","Nara","Nara deer",34.6851,135.8430,"exact",
+"Free-roaming deer in Nara Park. They are used to people, and they are not a zoo.",
+"1–2 hours in the park.","The park is free. Crackers are about ¥200.",
+"Protect bags and keep some distance. Buy the official crackers only.",
+[])
+add("todaiji","Nara","Todai-ji Great Buddha",34.6889,135.8398,"exact",
+"The Great Buddha hall.",
+"45–60 minutes.","Adult about ¥800–1,000.",
+"Combine it with the deer park. The scale of the hall is the point.",
+[])
+# Fuji and Hakone
+add("fuji-summit","Fuji","Mount Fuji summit climb",35.3606,138.7274,"exact",
+"The overnight summit climb. This is separate from a day of looking at Fuji from the lakes.",
+"A full overnight climb.","Climbing fee about ¥4,000, plus a mountain hut about ¥10,000.",
+"The season is July to early September. Book the hut early. The climb is not possible in May.",
+[])
+add("hakone-nature","Fuji","Hakone nature loop",35.2434,139.0196,"exact",
+"Owakudani and the shores of Lake Ashi.",
+"A full day.","The Hakone Free Pass is about ¥7,100.",
+"Clear days give Fuji views. The Romancecar is the comfortable ride from Shinjuku. Better with a ryokan night. The pin is Owakudani.",
+[])
+add("hakone-loop","Fuji","Hakone ropeway, ship, and train",35.2040,139.0255,"exact",
+"The scenic circuit: ropeway, pirate ship, and train.",
+"A full day.","Included in the Hakone Free Pass, about ¥7,100.",
+"Clockwise and counterclockwise both work. The pin is Lake Ashi at Moto-Hakone.",
+[])
+add("hakone-ryokan","Fuji","Hakone ryokan",35.2325,139.1067,"example",
+"A ryokan night in Hakone with an onsen.",
+"Overnight.","About ¥20,000–50,000 or more.",
+"Book early. A room with a private onsen costs more. The pin is Hakone-Yumoto, one example.",
+[])
+# Nikko and Mashiko
+add("nikko-trails","Nikko","Nikko trails and waterfalls",36.7383,139.5017,"exact",
+"Park trails and waterfalls, including Kegon Falls.",
+"Half a day to a full day from Tokyo.","The park is free. Buses are extra. The Kegon Falls lift is about ¥570.",
+"Easy to combine with Toshogu. The pin is Kegon Falls.",
+[])
+add("nikko-toshogu","Nikko","Nikko Toshogu",36.7581,139.5987,"exact",
+"The Toshogu shrine complex.",
+"1.5–2 hours.","Adult ¥1,600 for the shrine. A combination with the museum is ¥2,400.",
+"From April through October the hours are 9:00–17:00. Cash. An audio guide is ¥500.",
+[])
+add("mashiko","Tochigi","Mashiko pottery town",36.4665,140.0935,"exact",
+"A pottery town where the kilns are open to visitors.",
+"Half a day to a full day from Tokyo.","Free to visit. Purchases vary.",
+"Many kilns welcome visitors. Go for the workshops, not a single shop.",
+[])
+# Kamakura
+add("kamakura","Kamakura","Kamakura coastal and hillside walks",35.3167,139.5356,"exact",
+"Coastal and hillside paths, with the Great Buddha and Hasedera nearby.",
+"Half a day to a full day from Tokyo.","Most paths are free.",
+"The Enoden line is the scenic ride along the coast. The pin is the Great Buddha.",
+[])
+add("kamakura-streets","Kamakura","Kamakura streets and shops",35.3194,139.5502,"exact",
+"The smaller shops and streets of the coastal town.",
+"Half a day.","Free.",
+"Pair the streets with the temples instead of rushing both. The pin is Komachi-dori.",
+[])
+# Other regions
+add("shirakawa-go","Gifu","Shirakawa-go and Gokayama",36.2576,136.9062,"exact",
+"The thatched-village landscape of Shirakawa-go, with Gokayama in the same valley.",
+"2–3 hours.","Free to walk. Houses are ¥300–600 each.",
+"Best as a day trip from Takayama or Kanazawa. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
+[])
+add("kumano-kodo","Wakayama","Kumano Kodo",33.8404,135.7736,"exact",
+"Pilgrimage trails on the Kii Peninsula. Nakahechi is the usual route, and shorter sections work as a day hike.",
+"Half a day to several days.","The trail is free. Buses and lodgings vary.",
+"Book buses and lodgings ahead. Shorter sections start from Kii-Tanabe or Hongu. The pin is Hongu Taisha.",
+[])
+add("koyasan","Wakayama","Mount Koya temple lodging",34.2136,135.5804,"exact",
+"A night in a temple lodging on Mount Koya. This is separate from the Zenko-ji shukubo in Nagano.",
+"Overnight.","About ¥10,000–20,000.",
+"Meals are usually vegetarian. Book on the temple's own site. The pin is Danjogaran.",
+[])
+add("himeji","Hyogo","Himeji Castle",34.8394,134.6939,"exact",
+"An original castle, and one of the best preserved in Japan.",
+"2–3 hours.","Adult ¥1,000. A garden combination is available.",
+"An easy stop on the train between Osaka and Hiroshima.",
+[])
+add("kobe-wagyu","Hyogo","Kobe wagyu",34.6951,135.1956,"example",
+"A Kobe beef tasting.",
+"1–1.5 hours.","About ¥5,000–15,000 or more.",
+"Easy from Osaka. Many of the restaurants are near Sannomiya. The pin is Sannomiya, not one restaurant.",
+[])
+add("arima","Hyogo","Arima Onsen ryokan",34.7978,135.2478,"example",
+"A night in a ryokan at Arima Onsen, above Kobe.",
+"Overnight.","About ¥15,000–40,000 or more per person.",
+"An easy onsen break from Osaka. The pin is the town, not one inn.",
+[])
+add("naoshima","Naoshima","Naoshima and the art islands",34.4468,133.9953,"exact",
+"Contemporary art and architecture on Naoshima, with Teshima and Inujima nearby.",
+"A full day, or overnight.","Museums are ¥1,000–2,500 each, plus the ferry.",
+"Plan the ferries before the day. Chichu Museum is the highlight. The pin is Chichu.",
+[])
+add("benesse","Naoshima","Benesse House",34.4475,133.9905,"exact",
+"A night at Benesse House, where the hotel is part of the museum.",
+"Overnight.","From about ¥50,000.",
+"Book far ahead. The stay includes museum access.",
+[])
+add("kerama","Okinawa","Kerama Islands snorkeling",26.2288,127.3032,"exact",
+"Snorkeling and marine life in the Kerama Islands.",
+"A full day from Naha.","Tours are about ¥8,000–15,000.",
+"Book the boat from Naha. The water is the reason to go. The pin is Zamami.",
+[])
+add("shiretoko","Hokkaido","Shiretoko wildlife",44.1240,145.0810,"exact",
+"Bears, deer, and birding in Shiretoko National Park, not in a zoo.",
+"Several days.","Depends on the tour.",
+"Go with a guide. Bears are the safety reason. The pin is Shiretoko Five Lakes.",
+[])
+add("ramen","Fukuoka","Regional ramen",33.5902,130.4207,"example",
+"A meal built around a regional ramen style.",
+"30–60 minutes.","About ¥900–1,500 a bowl.",
+"Tonkotsu is the Fukuoka style. Miso is the Sapporo style. The pin is Hakata, one example, not the only city.",
+[])
+add("cycling","Shiga","Cycling beyond Shimanami",35.0170,135.8680,"example",
+"A day on a bike on a route other than the Shimanami Kaido.",
+"Half a day to a full day.","Rental is about ¥1,000–2,000 a day.",
+"Confirm the shop still rents before you plan the day. The pin is Otsu, on the Lake Biwa route, one example.",
+[])
+# More Tokyo
+add("yakatabune","Tokyo","Yakatabune dinner cruise",35.7118,139.7975,"example",
+"Dinner on a covered boat on a Tokyo river.",
+"About 2 hours.","About ¥8,000–15,000 or more.",
+"It is seasonal. Book the evening. The pin is Asakusa, one boarding area.",
+[])
+add("depachika","Tokyo","Department-store food hall",35.6812,139.7671,"example",
+"A department-store basement of prepared food, in any large city.",
+"30–60 minutes.","A meal is often about ¥1,000–3,000.",
+"Late afternoon is when some counters discount. The pin is Tokyo Station, one example.",
+[])
+add("capsule","Tokyo","Capsule hotel",35.6938,139.7034,"example",
+"A night in a capsule hotel.",
+"One night.","About ¥3,000–6,000.",
+"Clean and simple, and a reasonable option if you are traveling alone. The pin is Shinjuku, one example.",
+[])
+add("shinkansen","Tokyo","Shinkansen ride",35.6808,139.7685,"example",
+"The bullet train treated as part of the trip, not only as transport.",
+"Tokyo to Kyoto is about 2–2.5 hours.","A reserved seat is about ¥13,500–14,200.",
+"Reserve on SmartEX. Hikari is covered by a JR Pass. Nozomi needs a surcharge. The pin is Tokyo Station, the usual start.",
+[])
+
 ids = [item["id"] for item in P]
 if len(ids) != len(set(ids)):
     raise SystemExit("duplicate ids")
