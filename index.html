@@ -133,8 +133,9 @@
       color: var(--muted);
     }
     .detail p { margin: 0; font-size: 15px; line-height: 1.45; }
-    .reels { margin: 6px 0 0; padding: 0; list-style: none; }
-    .reels a { color: #1d4e89; }
+    .reels { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .reels a { color: #1d4e89; display: flex; flex-direction: column; gap: 4px; font-size: 13px; text-decoration: none; }
+    .reels img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #efe7da; }
     .note { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
     .row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
     .pin {
@@ -324,7 +325,14 @@
           link.href = reel;
           link.target = "_blank";
           link.rel = "noreferrer";
-          link.textContent = "Reel " + (index + 1);
+          const code = (reel.split("/reel/")[1] || "").replace(/\/$/, "");
+          const img = document.createElement("img");
+          img.alt = "";
+          img.src = "thumbs/" + code + ".jpg";
+          img.addEventListener("error", () => img.remove());
+          const label = document.createElement("span");
+          label.textContent = "Reel " + (index + 1);
+          link.append(img, label);
           item.append(link);
           list.append(item);
         });
