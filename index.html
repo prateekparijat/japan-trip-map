@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Japan trip map</title>
+  <meta name="description" content="A shareable map of Japan trip options across Tokyo, Osaka, Hiroshima, Nagano, and Miyagi, with time, cost, tips, and Instagram Reels.">
+  <meta property="og:title" content="Japan trip map">
+  <meta property="og:description" content="Travel options on a map of Japan. Open a zone or a single place from the link.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1915;
+      --muted: #5e574e;
+      --line: #e4ddd2;
+      --paper: #f6f1e8;
+      --card: #fffdf8;
+      --tokyo: #c45c26;
+      --osaka: #1f6f6a;
+      --hiroshima: #8c3a4b;
+      --nagano: #3d6b3a;
+      --miyagi: #2f5278;
+      --shadow: 0 16px 40px rgba(40, 28, 16, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: Outfit, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    #map { position: absolute; inset: 0; }
+    .leaflet-container { background: #d7e3ea; font-family: Outfit, sans-serif; }
+    .panel {
+      position: absolute;
+      z-index: 500;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      width: min(400px, calc(100vw - 28px));
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 253, 248, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    header { padding: 16px 16px 10px; }
+    h1 {
+      font-family: Fraunces, serif;
+      font-size: 28px;
+      line-height: 1;
+      margin: 0 0 6px;
+      font-weight: 560;
+    }
+    .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .search {
+      margin: 12px 16px 0;
+      width: calc(100% - 32px);
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font: inherit;
+      font-size: 15px;
+    }
+    .zones {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 16px 8px;
+    }
+    .zones button, .share, .back {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .zones button[aria-pressed="true"] { color: white; border-color: transparent; }
+    .zones button[data-zone="all"][aria-pressed="true"] { background: var(--ink); }
+    .zones button[data-zone="Tokyo"][aria-pressed="true"] { background: var(--tokyo); }
+    .zones button[data-zone="Osaka"][aria-pressed="true"] { background: var(--osaka); }
+    .zones button[data-zone="Hiroshima"][aria-pressed="true"] { background: var(--hiroshima); }
+    .zones button[data-zone="Nagano"][aria-pressed="true"] { background: var(--nagano); }
+    .zones button[data-zone="Miyagi"][aria-pressed="true"] { background: var(--miyagi); }
+    .count { padding: 0 16px 8px; color: var(--muted); font-size: 12px; }
+    .list { overflow: auto; padding: 0 8px 12px; }
+    .place-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 10px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .place-btn:hover, .place-btn[aria-current="true"] { background: #efe7da; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+    .place-btn strong { display: block; font-size: 15px; font-weight: 560; }
+    .place-btn span { color: var(--muted); font-size: 12.5px; }
+    .detail { display: none; overflow: auto; padding: 4px 16px 18px; }
+    .panel.show-detail .list, .panel.show-detail .count { display: none; }
+    .panel.show-detail .detail { display: block; }
+    .detail h2 {
+      font-family: Fraunces, serif;
+      font-size: 28px;
+      line-height: 1.1;
+      margin: 8px 0 6px;
+      font-weight: 560;
+    }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .detail h3 {
+      margin: 14px 0 4px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .detail p { margin: 0; font-size: 15px; line-height: 1.45; }
+    .reels { margin: 6px 0 0; padding: 0; list-style: none; }
+    .reels a { color: #1d4e89; }
+    .note { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+    .row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+    .pin {
+      width: 18px; height: 18px; border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      border: 2px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,.35);
+    }
+    .leaflet-popup-content { margin: 10px 12px; font-size: 14px; }
+    .leaflet-popup-content strong { font-family: Fraunces, serif; }
+    @media (max-width: 720px) {
+      .panel { top: auto; height: 46vh; bottom: 0; left: 0; width: 100%; border-radius: 18px 18px 0 0; }
+      .panel.show-detail { height: 72vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <aside class="panel" id="panel">
+    <header>
+      <h1>Japan trip map</h1>
+      <p class="sub">Five zones. Open a place, then copy a link that lands on it.</p>
+    </header>
+    <input class="search" id="q" type="search" placeholder="Search a place, food, or neighbourhood" aria-label="Search places">
+    <div class="zones" id="zones"></div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+    <article class="detail" id="detail" hidden></article>
+  </aside>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="places.js"></script>
+  <script>
+    const ZONES = ["Tokyo", "Osaka", "Hiroshima", "Nagano", "Miyagi"];
+    const COLORS = { Tokyo: "#c45c26", Osaka: "#1f6f6a", Hiroshima: "#8c3a4b", Nagano: "#3d6b3a", Miyagi: "#2f5278" };
+    const places = window.PLACES;
+    let zone = "all";
+    let selected = null;
+
+    const map = L.map("map", { zoomControl: false }).setView([36.4, 138.2], 6);
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      subdomains: "abcd",
+      maxZoom: 19
+    }).addTo(map);
+
+    const cluster = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      maxClusterRadius: 42,
+      spiderfyOnMaxZoom: true
+    });
+    const markers = new Map();
+    for (const place of places) {
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="pin" style="background:${COLORS[place.zone]}"></div>`,
+        iconSize: [18, 18],
+        iconAnchor: [9, 16]
+      });
+      const marker = L.marker([place.lat, place.lng], { icon, title: place.name });
+      marker.bindPopup(`<strong>${place.name}</strong><br>${place.zone}`);
+      marker.on("click", () => openPlace(place.id, false));
+      markers.set(place.id, marker);
+      cluster.addLayer(marker);
+    }
+    map.addLayer(cluster);
+
+    const zonesEl = document.getElementById("zones");
+    for (const name of ["all", ...ZONES]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.zone = name === "all" ? "all" : name;
+      button.textContent = name === "all" ? "All" : name;
+      button.setAttribute("aria-pressed", name === "all" ? "true" : "false");
+      button.addEventListener("click", () => setZone(button.dataset.zone));
+      zonesEl.appendChild(button);
+    }
+
+    const listEl = document.getElementById("list");
+    const detailEl = document.getElementById("detail");
+    const panel = document.getElementById("panel");
+    const q = document.getElementById("q");
+    q.addEventListener("input", renderList);
+
+    function visible() {
+      const query = q.value.trim().toLowerCase();
+      return places.filter((place) => {
+        if (zone !== "all" && place.zone !== zone) return false;
+        if (!query) return true;
+        return (place.name + " " + place.brief + " " + place.zone).toLowerCase().includes(query);
+      });
+    }
+
+    function renderList() {
+      const rows = visible();
+      document.getElementById("count").textContent = `${rows.length} places`;
+      listEl.innerHTML = "";
+      for (const place of rows) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "place-btn";
+        button.setAttribute("aria-current", selected === place.id ? "true" : "false");
+        button.innerHTML = `<i class="dot" style="background:${COLORS[place.zone]}"></i><div><strong></strong><span></span></div>`;
+        button.querySelector("strong").textContent = place.name;
+        button.querySelector("span").textContent = place.zone + (place.pin === "example" ? " · example pin" : "");
+        button.addEventListener("click", () => openPlace(place.id, true));
+        listEl.appendChild(button);
+      }
+      const shown = new Set(rows.map((place) => place.id));
+      cluster.clearLayers();
+      for (const place of places) {
+        if (shown.has(place.id)) cluster.addLayer(markers.get(place.id));
+      }
+    }
+
+    function setZone(next) {
+      zone = next;
+      selected = null;
+      panel.classList.remove("show-detail");
+      detailEl.hidden = true;
+      for (const button of zonesEl.querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", button.dataset.zone === next ? "true" : "false");
+      }
+      const hash = next === "all" ? "" : "#zone/" + next.toLowerCase();
+      history.replaceState(null, "", location.pathname + location.search + hash);
+      renderList();
+      const rows = visible();
+      if (rows.length) {
+        const bounds = L.latLngBounds(rows.map((place) => [place.lat, place.lng]));
+        map.fitBounds(bounds.pad(0.25), { animate: true });
+      }
+    }
+
+    function openPlace(id, fromList) {
+      const place = places.find((item) => item.id === id);
+      if (!place) return;
+      selected = id;
+      const url = location.origin + location.pathname + "#" + id;
+      history.replaceState(null, "", url);
+      detailEl.hidden = false;
+      panel.classList.add("show-detail");
+      detailEl.innerHTML = "";
+      const back = document.createElement("button");
+      back.className = "back";
+      back.type = "button";
+      back.textContent = "All places";
+      back.addEventListener("click", () => setZone(zone));
+      const share = document.createElement("button");
+      share.className = "share";
+      share.type = "button";
+      share.textContent = "Copy link";
+      share.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(url);
+        share.textContent = "Link copied";
+        setTimeout(() => { share.textContent = "Copy link"; }, 1600);
+      });
+      const row = document.createElement("div");
+      row.className = "row";
+      row.append(back, share);
+      const title = document.createElement("h2");
+      title.textContent = place.name;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = place.zone + (place.pin === "example" ? " · pin is one example, not the only spot" : "");
+      detailEl.append(row, title, meta);
+      addBlock("What it is", place.brief);
+      addBlock("Time", place.time);
+      addBlock("Cost", place.cost);
+      addBlock("Traveler notes", place.tips);
+      const heading = document.createElement("h3");
+      heading.textContent = "Instagram Reels";
+      detailEl.append(heading);
+      if (!place.reels.length) {
+        const gap = document.createElement("p");
+        gap.textContent = "No Reel passed the check for this place.";
+        detailEl.append(gap);
+      } else {
+        const list = document.createElement("ol");
+        list.className = "reels";
+        place.reels.forEach((reel, index) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = reel;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          link.textContent = "Reel " + (index + 1);
+          item.append(link);
+          list.append(item);
+        });
+        detailEl.append(list);
+      }
+      const note = document.createElement("p");
+      note.className = "note";
+      note.textContent = "Reels were matched from public captions. The video itself was not watched. Share this page with the link above; it opens on this place.";
+      detailEl.append(note);
+      renderList();
+      const marker = markers.get(id);
+      map.flyTo([place.lat, place.lng], Math.max(map.getZoom(), 13), { duration: 0.6 });
+      setTimeout(() => marker.openPopup(), 650);
+      if (fromList) detailEl.scrollTop = 0;
+    }
+
+    function addBlock(label, text) {
+      const heading = document.createElement("h3");
+      heading.textContent = label;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      detailEl.append(heading, paragraph);
+    }
+
+    function readHash() {
+      const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+      if (hash.startsWith("zone/")) {
+        const name = ZONES.find((item) => item.toLowerCase() === hash.slice(5));
+        if (name) setZone(name);
+        return;
+      }
+      if (places.some((place) => place.id === hash)) openPlace(hash, false);
+    }
+
+    renderList();
+    map.fitBounds(L.latLngBounds(places.map((place) => [place.lat, place.lng])).pad(0.15));
+    readHash();
+    window.addEventListener("hashchange", readHash);
+  </script>
+</body>
+</html>

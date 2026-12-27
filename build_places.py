@@ -1,0 +1,734 @@
+#!/usr/bin/env python3
+"""Write places.js for the trip map. Run from this directory."""
+import json
+from pathlib import Path
+
+# pin: exact = the place itself. example = one representative spot for a category.
+P = []
+
+def add(id, zone, name, lat, lng, pin, brief, time, cost, tips, reels):
+    P.append({
+        "id": id, "zone": zone, "name": name, "lat": lat, "lng": lng, "pin": pin,
+        "brief": brief, "time": time, "cost": cost, "tips": tips, "reels": reels,
+    })
+
+add("sumo-asageiko","Tokyo","Sumo morning practice",35.6968,139.7933,"example",
+"Early training at a sumo stable. Drills, shiko stomps, and sparring, quiet and physical rather than a staged show.",
+"Usually 6:00–10:00. Allow 1–1.5 hours. Most visits need a booking.","Free at some stable windows. Guided visits about ¥3,000–8,000.",
+"Arrive early, stay quiet, and do not photograph without permission. Confirm the current visitor rule. The pin is Ryogoku, where many stables sit.",
+["https://www.instagram.com/reel/DYJyoP6sp3r/","https://www.instagram.com/reel/DOnXI-lgego/","https://www.instagram.com/reel/DTQg8iQE8w_/"])
+add("tokyo-sento","Tokyo","Neighbourhood sento",35.7265,139.8235,"example",
+"Ordinary public baths in residential Tokyo. Wash at the stations first, then soak. Routine and local, not a performance.",
+"45–90 minutes.","Usually ¥500–800.",
+"Quieter outside the evening peak. Cash is still common. Tattoo rules differ by bath. The pin is Denkiyu in Kyojima, one real example.",
+["https://www.instagram.com/reel/DdG1u1hSR_l/","https://www.instagram.com/reel/DXT7shbEmpT/","https://www.instagram.com/reel/DSdsuFMksSb/"])
+add("teamlab-planets","Tokyo","teamLab Planets",35.6493,139.7896,"exact",
+"Barefoot digital-art space in Toyosu. Water, mirrors, and rooms you walk through. Sensory, not only visual.",
+"1.5–2.5 hours. Timed entry.","About ¥3,800–4,800.",
+"Book weeks ahead. Feet get wet. Lockers are on site. The water rooms are the difference from Borderless.",
+["https://www.instagram.com/reel/DYwGWMLKhk7/","https://www.instagram.com/reel/DJlpzq_Kgis/","https://www.instagram.com/reel/DFHEd0QKSgI/"])
+add("teamlab-borderless","Tokyo","teamLab Borderless",35.6604,139.7402,"exact",
+"A large digital-art museum in Azabudai Hills with no fixed route. Rooms connect and the works move.",
+"2–3 hours. Timed entry.","About ¥3,800–4,800.",
+"Book ahead. Shoes stay on. It feels larger and more maze-like than Planets.",
+["https://www.instagram.com/reel/C4ik0LXr7Sb/","https://www.instagram.com/reel/DVuYJiZCeol/","https://www.instagram.com/reel/DFBUX40I6pr/"])
+add("edo-tokyo-museum","Tokyo","Edo-Tokyo Open-Air Architectural Museum",35.7158,139.5136,"exact",
+"Historic buildings moved into Koganei Park, from Edo houses to early Showa shops and a public bath. Some rooms informed Ghibli drawings.",
+"Half a day with travel. 1.5–2.5 hours on site. About 40–60 minutes from central Tokyo plus a short bus.","About ¥400.",
+"Closed Mondays. Pair it with a walk in the park.",
+["https://www.instagram.com/reel/DWfUhtKCvry/","https://www.instagram.com/reel/DK6Pgb-MvjF/","https://www.instagram.com/reel/DYhPvXsyjPl/"])
+add("hands-on","Tokyo","Hands-on workshops",35.6442,139.6988,"example",
+"Small kintsugi or sushi sessions. A short class in a real shop is closer to a living practice than a large tourist show.",
+"Usually 1.5–3 hours.","About ¥5,000–15,000.",
+"Book a small group. Check English support and the cancellation rule. The pin is a Nakameguro sushi classroom used as the example.",
+["https://www.instagram.com/reel/DT2jXTxEmEg/","https://www.instagram.com/reel/DMXYtG5PP9v/","https://www.instagram.com/reel/DT7GpcdkWjt/"])
+add("meiji-jingu","Tokyo","Meiji Jingu",35.6764,139.6993,"exact",
+"A Shinto shrine inside a forest of trees planted in the 1920s. The gravel path from Harajuku drops the city noise quickly.",
+"40–70 minutes for the approach and shrine. The inner garden adds 30–45 minutes.","Grounds free. Inner garden about ¥500.",
+"Enter from Harajuku. Weekday mornings are quieter.",
+["https://www.instagram.com/reel/DL7maOxRblZ/","https://www.instagram.com/reel/DKCK_W2zvDF/","https://www.instagram.com/reel/DMDJFFHyAJe/"])
+add("shinjuku-gyoen","Tokyo","Shinjuku Gyoen",35.6852,139.7100,"exact",
+"A large park with lawns, a Japanese garden, and formal plantings. Strong for a slow walk, and for cherry blossom in spring.",
+"1–2 hours. A few minutes from Shinjuku-Gyoenmae.","¥500.",
+"Weekday mornings are quieter. Peak sakura weekends may use timed entry.",
+["https://www.instagram.com/reel/DWdkFKzD24F/","https://www.instagram.com/reel/DWTG239ksVN/","https://www.instagram.com/reel/DWKta82kUF8/"])
+add("mount-takao","Tokyo","Mount Takao",35.6252,139.2436,"exact",
+"The closest real mountain to central Tokyo, with marked trails, Yakuoin near the summit, and Fuji views on a clear day.",
+"50–60 minutes from Shinjuku. The hike is 2–4 hours, shorter with the cable car or lift.","Train about ¥500–800 one way. Lift about ¥500–900. Trail free.",
+"Go early on a weekday. Clear-day Fuji views are the reward.",
+["https://www.instagram.com/reel/DTNP9sAEoOf/","https://www.instagram.com/reel/DWDHW8clast/","https://www.instagram.com/reel/DKRueXHpUBV/"])
+add("mitake","Tokyo","Mitake gorge and Mount Mitake",35.8015,139.1848,"exact",
+"Riverside paths along the Tama, or a cable car and trail up to Musashi Mitake Shrine and the mossy Rock Garden.",
+"70–90 minutes from central Tokyo. Walks of 1–3 hours.","Train fare. Cable car roughly ¥500–1,000 one way. Trail free.",
+"The lower river path fits a shorter walk. The mountain adds more.",
+["https://www.instagram.com/reel/DRS5WsqEwYh/","https://www.instagram.com/reel/DYjhXG4SBbi/","https://www.instagram.com/reel/DbxmVTfiH9D/"])
+add("okutama","Tokyo","Okutama and Hatonosu Gorge",35.8078,139.1245,"exact",
+"Further gorges, suspension bridges, and the Lake Okutama circuit, inside Chichibu-Tama-Kai National Park.",
+"A full day from central Tokyo.","Train fare. Trails free.",
+"Carry a bear bell on deeper trails and read the notices. The pin is Hatonosu Gorge.",
+["https://www.instagram.com/reel/DY0_PnRmx5O/","https://www.instagram.com/reel/DZ9br-azbM5/","https://www.instagram.com/reel/DcLFFWGT002/"])
+add("sayama","Tokyo","Sayama Hills and Totoro Forest",35.7894,139.4142,"exact",
+"Protected woodland on the Tokyo–Saitama border, with short paths and the old farmhouse called Kurosuke House.",
+"About an hour from central Tokyo. Walks of 1–2 hours.","Forest free. The house is ¥500 and needs a reservation.",
+"The house opens only on some mornings. The walking is the main point. The pin is Kurosuke House.",
+["https://www.instagram.com/reel/DVYHKqRAAou/","https://www.instagram.com/reel/DZtvPvsxvNA/","https://www.instagram.com/reel/DaCcz1nydBf/"])
+add("niijima","Tokyo","Niijima",34.3772,139.2572,"exact",
+"An Izu island with a long white beach, surf, and a free open-air onsen that mixes with seawater.",
+"Overnight. Jet ferry or a short flight from Tokyo.","Ferry or flight, plus lodging. Yunohama onsen is free.",
+"Treat it as a night on the island, not a day trip.",
+["https://www.instagram.com/reel/DMhIaG2Tg2a/","https://www.instagram.com/reel/DNKJFIJvvV8/","https://www.instagram.com/reel/C8ZDxWTKkRJ/"])
+add("shikinejima","Tokyo","Shikinejima",34.3205,139.2162,"exact",
+"A smaller Izu island with coastal onsen, including Jinata, where hot spring water meets the sea.",
+"Overnight.","Ferry or flight, plus lodging. The coastal baths are free.",
+"Swimsuits are required. Tide changes the bathing temperature at Jinata.",
+["https://www.instagram.com/reel/DTg2JbyEoX0/","https://www.instagram.com/reel/DS6YdHSkrQS/","https://www.instagram.com/reel/Da4TrNaPTnS/"])
+add("oshima","Tokyo","Izu Oshima",34.736,139.399,"exact",
+"A volcanic Izu island with a coastal cycling loop and hiking on Mount Mihara.",
+"Overnight.","Ferry or flight, plus lodging.",
+"Check volcanic notices before the hike. The pin is Mount Mihara.",
+["https://www.instagram.com/reel/DMWl_fPSoEO/","https://www.instagram.com/reel/DDba6kMydB-/"])
+add("enoshima","Tokyo","Enoshima and the Shonan coast",35.2998,139.4803,"exact",
+"A small island linked by a bridge, with sea caves, a lighthouse, and the Shonan beach towns around it. Fuji is visible on a clear day.",
+"Half a day to a full day by train.","Walking is free. Caves, the Sea Candle, and the escalator are ticketed.",
+"Weekends are busy. The island has a lot of stairs.",
+["https://www.instagram.com/reel/DfZSpAommez/","https://www.instagram.com/reel/DNpuOuuS3D8/","https://www.instagram.com/reel/DgpChYSMOAh/"])
+add("hinohara","Tokyo","Hinohara and the Akigawa",35.727,139.149,"exact",
+"A remote village and forest walks beyond the usual Okutama stations. The train ends, then a bus.",
+"A full day.","Train plus bus.",
+"Quieter than the main Okutama stops. Check the bus times. The pin is the Kita-Akigawa valley.",
+["https://www.instagram.com/reel/DXKrMn-k7ZG/","https://www.instagram.com/reel/DVYmDDAj0gk/","https://www.instagram.com/reel/DVIxxy6D_2c/"])
+add("yanaka","Tokyo","Yanaka",35.7265,139.7665,"exact",
+"Low wooden houses, small temples, the cemetery, and the short Yanaka Ginza shopping street. One of the older neighbourhoods still intact.",
+"1.5–3 hours. Five minutes from Nippori.","Free to walk. Food often ¥200–1,500.",
+"Pair it with Nezu Shrine. Many shops close by early evening. Yuyake Dandan is the sunset stair.",
+["https://www.instagram.com/reel/DeCUUqyS9PC/","https://www.instagram.com/reel/DeecT9dASqd/","https://www.instagram.com/reel/DZzK-ABPT_Y/"])
+add("monzen-nakacho","Tokyo","Monzen-Nakacho",35.6722,139.7958,"exact",
+"Tomioka Hachimangu, a covered shopping street, family restaurants, a neighbourhood sento, and old tea rooms. Daily rhythm, low visitor density.",
+"1–2 hours.","Free to walk.",
+"Easy to combine with Fukagawa Fudo. Weekdays are quieter.",
+["https://www.instagram.com/reel/DVhYJABEt_Y/","https://www.instagram.com/reel/DSEZLZ2ki_a/","https://www.instagram.com/reel/DNpVmq3p-Jy/"])
+add("kuramae","Tokyo","Kuramae",35.7028,139.7915,"exact",
+"Former warehouses a short walk from Asakusa, now used by stationery, leather, ceramics, and small coffee shops. Some workshops are still working.",
+"1–2 hours.","Free to walk.",
+"Slower than Asakusa’s main street. Good for browsing.",
+["https://www.instagram.com/reel/DYRyo9ZvfJT/","https://www.instagram.com/reel/DVbMsAPk3VX/","https://www.instagram.com/reel/DU8Ol44kjm5/"])
+add("shibamata","Tokyo","Shibamata",35.7582,139.8782,"exact",
+"The Taishakuten approach in eastern Tokyo, still a local shopping street of grilled senbei and small shops.",
+"Half a day including the train, about 50–60 minutes.","Free to walk.",
+"Best as its own half day, not a quick add-on.",
+["https://www.instagram.com/reel/DYLrpPQSBkP/","https://www.instagram.com/reel/DWU7KS8E4IH/","https://www.instagram.com/reel/DVlMoh9yps1/"])
+add("kita-senju","Tokyo","Kita-Senju and Adachi Market",35.7495,139.8048,"exact",
+"A working shotengai and the smaller Adachi seafood wholesale market that supplies neighbourhood restaurants.",
+"1–2 hours.","Free to walk.",
+"Go for ordinary commercial life. The market is utilitarian. The pin is Kita-Senju.",
+["https://www.instagram.com/reel/DUZM5-kE881/","https://www.instagram.com/reel/DVADu9BEjFx/","https://www.instagram.com/reel/DLS2eCDzMra/"])
+add("kagurazaka","Tokyo","Kagurazaka",35.7015,139.7402,"exact",
+"Cobblestone side lanes with a remaining geisha-district character, ryotei, and French-leaning cafes.",
+"1–2 hours.","Free to walk.",
+"Evening feels different from daytime. Less crowded than Yanaka or Asakusa.",
+["https://www.instagram.com/reel/DeLOnxTTlRw/","https://www.instagram.com/reel/DbDBY97SyCg/","https://www.instagram.com/reel/DMO1hQKq6yk/"])
+add("sugamo","Tokyo","Sugamo",35.7334,139.7394,"exact",
+"Jizo-dori, often called the older residents’ shopping street. Everyday goods, food, and a local pace.",
+"45–90 minutes.","Free to walk.",
+"A clear contrast with youth shopping districts.",
+["https://www.instagram.com/reel/DXyroPFhBRT/","https://www.instagram.com/reel/DYVV1fHzyfU/","https://www.instagram.com/reel/DUhRObVgZ5a/"])
+add("ningyocho","Tokyo","Ningyocho",35.6862,139.7822,"exact",
+"An older neighbourhood with small shops and a quieter pace than the main tourist streets.",
+"About an hour.","Free to walk.",
+"Best combined with nearby Ningyocho lanes and Amazake Yokocho, not treated as a full-day destination.",
+["https://www.instagram.com/reel/DRTXtpcFKsk/","https://www.instagram.com/reel/DQiR0oBEn75/","https://www.instagram.com/reel/DQ_cEDjCXUE/"])
+add("fukagawa-fudo","Tokyo","Fukagawa Fudo",35.6734,139.7966,"exact",
+"An active temple near Monzen-Nakacho with regular goma fire rituals.",
+"30–60 minutes. Check the ritual times.","Free.",
+"Watch quietly. Easy to pair with the Monzen-Nakacho walk.",
+["https://www.instagram.com/reel/DZRhQWWTTja/","https://www.instagram.com/reel/DYMZkxxzkQL/","https://www.instagram.com/reel/DVVsowgkQvC/"])
+add("toyosu","Tokyo","Toyosu Market",35.6454,139.7818,"exact",
+"The wholesale fish market that moved from Tsukiji. Restaurants and public viewing are open in market hours. The auction floor is not a casual walk-in.",
+"A morning visit.","Public areas free. Food extra.",
+"Closed Sundays, most holidays, and some Wednesdays. Yurikamome to Shijo-mae.",
+["https://www.instagram.com/reel/DWEcubBiSZ_/","https://www.instagram.com/reel/DU2XzIMieXy/","https://www.instagram.com/reel/DS00x1dEsA6/"])
+add("tsukiji","Tokyo","Tsukiji Outer Market",35.6654,139.7707,"exact",
+"The retail streets that stayed after the wholesale market moved. Seafood stalls, knives, and standing snacks.",
+"1–2 hours.","Free to enter. Food often ¥500–2,000.",
+"Go early. It is crowded by mid-morning and more visitor-oriented than Toyosu.",
+["https://www.instagram.com/reel/DXgfQRSzxj-/","https://www.instagram.com/reel/DVZWd38jy-6/","https://www.instagram.com/reel/DWTUmoxEsxB/"])
+add("kappabashi","Tokyo","Kappabashi",35.7126,139.7886,"exact",
+"About 800 metres of kitchenware, knives, tableware, plastic food samples, and restaurant equipment between Asakusa and Ueno.",
+"1–2 hours. Many shops close Sunday.","Free to browse.",
+"Weekday mornings are best. Bring some cash. Knife shops may allow a test cut.",
+["https://www.instagram.com/reel/DTAQmpqkQr-/","https://www.instagram.com/reel/DbV-UT2tnuM/","https://www.instagram.com/reel/DTKEPLGkWck/"])
+add("nippori-fabric","Tokyo","Nippori Fabric Town",35.7278,139.7708,"exact",
+"About a kilometre of fabric, trim, and sewing shops used by makers more than by general visitors.",
+"1–2 hours.","Free to browse.",
+"Shops are small and specialised.",
+["https://www.instagram.com/reel/DVgSFv7kZpA/","https://www.instagram.com/reel/DSq90jYEksi/","https://www.instagram.com/reel/DONozbVj0ZH/"])
+add("jimbocho","Tokyo","Jimbocho",35.6956,139.7575,"exact",
+"A few streets of new, used, and specialist bookshops.",
+"1–2 hours.","Free to browse.",
+"Many shops close early. Better as a slow browse.",
+["https://www.instagram.com/reel/DfA_f1fDztz/","https://www.instagram.com/reel/De1QULbzRdZ/","https://www.instagram.com/reel/DTJ3mWhkxe_/"])
+add("nishi-ogi","Tokyo","Nishi-Ogikubo",35.7042,139.5997,"exact",
+"Antique shops, odd lots, and independent cafes, with less visitor traffic than the central vintage streets.",
+"1–2 hours.","Free to browse.",
+"Shops are small. A quieter specialty stop.",
+["https://www.instagram.com/reel/DWceN3wEwP8/","https://www.instagram.com/reel/DUDSy2GAUc9/","https://www.instagram.com/reel/DRUh3hsD1IU/"])
+add("shimokitazawa","Tokyo","Shimokitazawa",35.6614,139.6682,"exact",
+"Independent thrift and vintage clothing, small music rooms, and a counter-culture street.",
+"1–3 hours.","Free to walk.",
+"A local creative rhythm, less polished than the big shopping districts.",
+["https://www.instagram.com/reel/DW54Z-EisG4/","https://www.instagram.com/reel/DUw5fM0AWxa/","https://www.instagram.com/reel/DWEacXLEgPe/"])
+add("koenji","Tokyo","Koenji",35.7052,139.6496,"exact",
+"A stronger underground music and punk history than Shimokitazawa, with independent shops and small venues.",
+"1–2 hours.","Free to walk.",
+"Distinct from the more fashion-led vintage areas.",
+["https://www.instagram.com/reel/DdNnJc-TXQr/","https://www.instagram.com/reel/DXyf59oKlrh/","https://www.instagram.com/reel/DWV1T2fikBr/"])
+add("nakano-broadway","Tokyo","Nakano Broadway",35.7092,139.6654,"exact",
+"A 1960s complex of anime, manga, vintage toys, and Mandarake. Dense and maze-like.",
+"1–2 hours.","Free to enter.",
+"Better if you already collect something. It is easy to get lost.",
+["https://www.instagram.com/reel/DfjwNL2jLnX/","https://www.instagram.com/reel/DQB-Eo-k8im/","https://www.instagram.com/reel/DN20eDz5h1J/"])
+add("gotokuji","Tokyo","Gotokuji",35.6486,139.6474,"exact",
+"A quieter temple in Setagaya, known as a home of the beckoning-cat figures.",
+"30–60 minutes on site, plus the train.","Free.",
+"Less crowded than central temples. The cats are the reason most people come.",
+["https://www.instagram.com/reel/DZV30zRyneI/","https://www.instagram.com/reel/DSEMvGmEyui/","https://www.instagram.com/reel/DRVs2Jcj9b0/"])
+add("shibuya-crossing","Tokyo","Shibuya Crossing and Hachiko",35.6595,139.7004,"exact",
+"The scramble crossing and the Hachiko statue.",
+"15–30 minutes.","Free.",
+"Crowded at most hours. A short stop.",
+["https://www.instagram.com/reel/DepCuKGTcvn/","https://www.instagram.com/reel/DS2MHIYksxR/","https://www.instagram.com/reel/DRmTSWYEVY8/"])
+add("shibuya-sky","Tokyo","Shibuya Sky",35.6584,139.7022,"exact",
+"An open-air deck at about 229 metres on Shibuya Scramble Square.",
+"45–90 minutes. Timed entry.","About ¥2,000–3,000.",
+"Sunset slots sell out. Book ahead.",
+["https://www.instagram.com/reel/DVS7pCcE2DK/","https://www.instagram.com/reel/DSJcSW_E1ka/","https://www.instagram.com/reel/DL0uXWhzi6i/"])
+add("skytree","Tokyo","Tokyo Skytree",35.7101,139.8107,"exact",
+"Japan’s tallest structure, with decks at 350 m and 450 m. Fuji is possible on a clear day.",
+"1–2 hours.","Deck tickets vary by height.",
+"Weather decides the view. Book a time.",
+["https://www.instagram.com/reel/DbR2A11FJmq/","https://www.instagram.com/reel/DXx05h1git6/","https://www.instagram.com/reel/DR3UB0JFO5H/"])
+add("tokyo-tower","Tokyo","Tokyo Tower",35.6586,139.7454,"exact",
+"The red lattice tower and its observation decks.",
+"About an hour.","Deck tickets vary by level.",
+"Night lighting is the usual reason to go.",
+["https://www.instagram.com/reel/De1zIWKPlDB/","https://www.instagram.com/reel/DWFxpJFgXoS/","https://www.instagram.com/reel/DSGUKL6j1mf/"])
+add("tmg","Tokyo","Tokyo Metropolitan Government observatory",35.6896,139.6917,"exact",
+"Free observation decks in the Shinjuku government building.",
+"30–60 minutes.","Free.",
+"A practical alternative to a paid deck. Check for a temporary closure.",
+["https://www.instagram.com/reel/DdFsSEfRuHc/","https://www.instagram.com/reel/DZW8t0ETBSf/","https://www.instagram.com/reel/DOcxE6VgT42/"])
+add("sensoji","Tokyo","Senso-ji and Nakamise",35.7148,139.7967,"exact",
+"The main Asakusa temple and the shop-lined approach. High visitor density. Side streets are a bit quieter.",
+"45–90 minutes.","Free.",
+"The approach is heavily commercial. Step off it for a calmer sense of the blocks.",
+["https://www.instagram.com/reel/DeeX6DvzYZv/","https://www.instagram.com/reel/DfIE4GORrEP/","https://www.instagram.com/reel/DSW88g6iaJs/"])
+add("east-gardens","Tokyo","Imperial Palace East Gardens",35.6852,139.7570,"exact",
+"Public gardens on the old Edo Castle site, with remaining earthworks.",
+"45–90 minutes.","Free.",
+"Closed some Mondays and holidays. Quieter than most central parks on a weekday.",
+["https://www.instagram.com/reel/DVXXBSBErSt/","https://www.instagram.com/reel/DVAPVQMknj3/","https://www.instagram.com/reel/DPk-A4Uklmt/"])
+add("hamarikyu","Tokyo","Hamarikyu Gardens",35.6597,139.7634,"exact",
+"A waterfront garden with a teahouse and a tidal pond.",
+"45–90 minutes.","Admission applies.",
+"The seawater pond is what sets it apart from inland gardens.",
+["https://www.instagram.com/reel/DfEMfChIshB/","https://www.instagram.com/reel/De08OvZETK_/","https://www.instagram.com/reel/DOfIF6Xjd-C/"])
+add("akihabara","Tokyo","Akihabara",35.6984,139.7731,"exact",
+"Anime, manga, electronics, arcades, and figure shops packed into a few blocks.",
+"1–3 hours.","Free to walk.",
+"It works better with a specific interest.",
+["https://www.instagram.com/reel/DgkVRmbNLyM/","https://www.instagram.com/reel/Dgm42AjN6c7/","https://www.instagram.com/reel/DSl0BO1k0WU/"])
+add("takeshita","Tokyo","Harajuku and Takeshita Street",35.6715,139.7030,"exact",
+"Youth fashion and a dense commercial strip in front of Harajuku Station.",
+"45–90 minutes.","Free to walk.",
+"Weekends are extremely crowded. Side streets are slightly calmer. Only one recent Reel clearly showed the street.",
+["https://www.instagram.com/reel/DUnbJnKEmNo/"])
+add("ginza","Tokyo","Ginza",35.6717,139.7649,"exact",
+"Department stores, luxury shopping, and the Kabukiza area.",
+"1–3 hours.","Free to walk.",
+"More polished than a neighbourhood shopping street. Weekend afternoons close the main avenue to cars.",
+["https://www.instagram.com/reel/DYRfc3MSeZM/","https://www.instagram.com/reel/DT9T45QAYmK/","https://www.instagram.com/reel/DSNJwECCWwb/"])
+add("ghibli","Tokyo","Studio Ghibli Museum",35.6962,139.5704,"exact",
+"The Mitaka museum of the studio’s work. Tickets are timed and sell out.",
+"Half a day with travel.","Set by the official sale, often about ¥1,000.",
+"There are no same-day tickets. Book when the system opens. Indoor photography is restricted.",
+["https://www.instagram.com/reel/Dg8BBpftjDv/","https://www.instagram.com/reel/DV-T1dcAe51/","https://www.instagram.com/reel/DQrO8WYD1FI/"])
+add("tnm","Tokyo","Tokyo National Museum",35.7188,139.7765,"exact",
+"The major museum in Ueno for Japanese art, archaeology, and historical objects.",
+"1.5–3 hours.","Admission applies.",
+"The grounds are worth walking as well as the galleries.",
+["https://www.instagram.com/reel/DeboxyNsmY9/","https://www.instagram.com/reel/DazJgpkvXq3/","https://www.instagram.com/reel/DPLn8AbDJhn/"])
+add("warner","Tokyo","Warner Bros. Studio Tour Tokyo",35.7424,139.6472,"exact",
+"A studio tour of the Harry Potter films, in Nerima.",
+"Half a day to a full day.","Ticketed.",
+"Book ahead. It is a large time commitment.",
+["https://www.instagram.com/reel/DfwptvXSLtm/","https://www.instagram.com/reel/DWTUbxzE8BH/","https://www.instagram.com/reel/DVihqVwj2LU/"])
+add("ueno-zoo","Tokyo","Ueno Zoo",35.7163,139.7713,"exact",
+"The city zoo inside Ueno Park.",
+"2–3 hours.","Admission applies.",
+"A conventional zoo, not animals in a wild setting.",
+["https://www.instagram.com/reel/Dey-gQCPP_o/","https://www.instagram.com/reel/DbD3V9LNOV2/","https://www.instagram.com/reel/DT-rSuACCTr/"])
+add("disney","Tokyo","Tokyo Disneyland and DisneySea",35.6329,139.8804,"exact",
+"Two large theme parks in Urayasu. Each is its own day.",
+"A full day per park.","Ticketed.",
+"Only if parks are a priority. The pin sits between the two gates.",
+["https://www.instagram.com/reel/DggUsyETj5-/","https://www.instagram.com/reel/DftUIF5p_3N/","https://www.instagram.com/reel/DeeOmQyjV3r/"])
+add("sumo-basho","Tokyo","Sumo tournament at Ryogoku",35.6969,139.7935,"exact",
+"The official tournaments at Ryogoku Kokugikan in January, May, and September.",
+"Half a day or more.","Ticketed.",
+"Different from morning stable practice. Book early for better seats.",
+["https://www.instagram.com/reel/Ddyu6G1JH2D/","https://www.instagram.com/reel/DYO5iyjyv-1/","https://www.instagram.com/reel/DUSWVCjEYQm/"])
+add("kabuki","Tokyo","Kabuki at the Kabukiza",35.6694,139.7678,"exact",
+"Kabuki in Ginza. Single-act tickets exist for a shorter visit.",
+"Varies by programme. One act is shorter.","Ticketed.",
+"A single act cuts the time. English guidance is sometimes available.",
+["https://www.instagram.com/reel/DZjCaH4th_E/","https://www.instagram.com/reel/DYJ28tOgfRk/","https://www.instagram.com/reel/DTz33W3j6J2/"])
+add("odaiba","Tokyo","Odaiba",35.629,139.776,"exact",
+"Reclaimed waterfront with Rainbow Bridge views and a mix of leisure buildings.",
+"Half a day.","Free to walk. Attractions extra.",
+"Easy to combine with teamLab Planets. More developed than an old neighbourhood.",
+["https://www.instagram.com/reel/De0U9l1lVEB/","https://www.instagram.com/reel/DdVYM5Ik107/","https://www.instagram.com/reel/DWTn5yTE-WT/"])
+add("golden-gai","Tokyo","Golden Gai and Omoide Yokocho",35.6939,139.7046,"exact",
+"Tiny bars in Shinjuku. Golden Gai is the late-night alley. Omoide Yokocho is more about grilled food.",
+"An evening.","Drinks and small plates. Some bars add a cover.",
+"Rooms are very small. Some bars restrict photos. The pin is Golden Gai. Omoide Yokocho is a few minutes west.",
+["https://www.instagram.com/reel/DX6O8RlzThn/","https://www.instagram.com/reel/DTaBIEHiS5H/","https://www.instagram.com/reel/DO0Q_lYAH0m/"])
+add("fuji-day","Tokyo","Mount Fuji day trips",35.517,138.755,"exact",
+"A full day toward Fuji, usually Kawaguchiko or Hakone. Views depend on the weather.",
+"A full day.","Transport, plus any pass or activity.",
+"The pin is the north shore of Kawaguchiko. Hakone is a different route, with the ropeway and Lake Ashi.",
+["https://www.instagram.com/reel/Df9muUJuZ0r/","https://www.instagram.com/reel/Df_HhZWRj6o/","https://www.instagram.com/reel/DP55Cstk-te/"])
+
+# Osaka
+add("osaka-sento","Osaka","Neighbourhood sento",34.662,135.497,"example",
+"Ordinary public baths still used as neighbourhood facilities.",
+"45–90 minutes.","Often about ¥600.",
+"Rules differ by bath. The pin is a sento in the Namba wholesale-market area, one example.",
+["https://www.instagram.com/reel/DcvZb9lERQp/","https://www.instagram.com/reel/DYrcBUmlZ-Y/","https://www.instagram.com/reel/DTrp-DJkluR/"])
+add("sumo-studio","Osaka","Sumo Studio Osaka",34.6524,135.5062,"exact",
+"A small session near Shinsekai with former professionals or strong amateurs. Short demonstration and limited participation.",
+"1–1.5 hours.","About ¥3,000–6,000.",
+"Book ahead. This is not morning stable practice and not an official tournament.",
+["https://www.instagram.com/reel/Da24oc9TpqC/","https://www.instagram.com/reel/DT36Z4sgsgP/","https://www.instagram.com/reel/DVlK4Dkki8X/"])
+add("hankai","Osaka","Hankai tram",34.612,135.493,"exact",
+"A slow tram through southern neighbourhoods toward Sumiyoshi. Ordinary streets and shopping arcades, not a tourist loop.",
+"Rides of 15–40 minutes.","A flat tram fare, often payable with IC cards.",
+"Hop off for a short walk. The pin is the Sumiyoshi end of the corridor.",
+["https://www.instagram.com/reel/DX-jdklhjkl/","https://www.instagram.com/reel/DV5m13ME0nS/","https://www.instagram.com/reel/DPNXonrkrNM/"])
+add("kissaten","Osaka","Kissaten",34.669,135.501,"example",
+"Showa-era coffee shops that still operate as ordinary local rooms, not as attractions.",
+"30–60 minutes.","Coffee often ¥500–1,500.",
+"Many are cash only. The pin is a Dotonbori kissaten used as one example.",
+["https://www.instagram.com/reel/DToRptok9ee/","https://www.instagram.com/reel/DULAQI6kfKy/","https://www.instagram.com/reel/DN6ihzDk4Df/"])
+add("osaka-castle-park","Osaka","Osaka Castle Park",34.6873,135.5262,"exact",
+"Lawns and paths around the castle. The park and the keep are separate visits.",
+"1–2 hours for the park. The keep adds more.","Park free. Keep ticketed.",
+"Busy on weekends and in cherry-blossom season.",
+["https://www.instagram.com/reel/DgTf-FABpom/","https://www.instagram.com/reel/DVJYfAxjbJi/","https://www.instagram.com/reel/DWpzgJEESLG/"])
+add("nakanoshima","Osaka","Nakanoshima Park",34.6932,135.5085,"exact",
+"A narrow park on the river island between the Dojima and Tosabori rivers.",
+"30–60 minutes.","Free.",
+"A short break between central stops.",
+["https://www.instagram.com/reel/Dg0C60xziUm/","https://www.instagram.com/reel/DYi5q8TBb3-/"])
+add("keitakuen","Osaka","Tennoji Park and Keitakuen",34.6512,135.5118,"exact",
+"Park space near Tennoji with a traditional garden, Keitakuen, around a pond.",
+"45–90 minutes.","The garden has admission. The surrounding park is free.",
+"Quieter than the main tourist zones.",
+["https://www.instagram.com/reel/DWYvb7QjRMN/","https://www.instagram.com/reel/DVUboc7kflV/","https://www.instagram.com/reel/DP47QfzkvTC/"])
+add("tsurumi","Osaka","Tsurumi Ryokuchi",34.711,135.580,"exact",
+"A large outer park with open lawns and seasonal flowers.",
+"1–2 hours.","Free.",
+"Worth it when you want space rather than a historic garden.",
+["https://www.instagram.com/reel/DUpu0ZdE8Ym/","https://www.instagram.com/reel/DcvaKV8J85L/","https://www.instagram.com/reel/DL9sjPjzexW/"])
+add("nanko-birds","Osaka","Osaka Nanko Bird Sanctuary",34.635,135.425,"exact",
+"A wetland with observation decks and short trails, useful for migratory birds.",
+"1–2 hours.","Usually free or a small fee.",
+"Best in migration seasons. Only one Reel passed the check.",
+["https://www.instagram.com/reel/DeIef96Srm0/"])
+add("minoo","Osaka","Minoo Park and the falls",34.853,135.472,"exact",
+"A mostly paved riverside path of about 3 km to a 33 m waterfall, with temples along the way and occasional wild macaques.",
+"3–4 hours round trip, about 30 minutes north on the Hankyu line.","Trail free. The insect museum is extra.",
+"Do not feed the macaques. The path fits a comfortable walk. Katsuo-ji or Minoh Onsen can share the day.",
+["https://www.instagram.com/reel/Dbwa3BWTFZ5/","https://www.instagram.com/reel/DRPFTtMkhGM/","https://www.instagram.com/reel/DNRVallzk6P/"])
+add("takedao","Osaka","Takedao abandoned railway",34.858,135.307,"exact",
+"A gentle walk on a closed rail line, through tunnels and over bridges, on the border toward Hyogo.",
+"Half a day including access.","Free.",
+"Check seasonal closures. The pin is the Takedao end.",
+["https://www.instagram.com/reel/DT2nPrOk5oG/","https://www.instagram.com/reel/DRMJsZZE5kn/","https://www.instagram.com/reel/DNsiH6lQta8/"])
+add("ikoma","Osaka","Mount Hiraoka and Ikoma",34.679,135.650,"exact",
+"Short hills east of the city, with views, as a lighter day than Mount Rokko.",
+"Half a day.","Train, plus an optional cable or lift.",
+"The pin is the Ikoma ridge above Hiraoka.",
+["https://www.instagram.com/reel/DapwMs8PLpn/","https://www.instagram.com/reel/DXl4kECEYyU/","https://www.instagram.com/reel/DO0Tkb6k3PP/"])
+add("rokko","Osaka","Mount Rokko",34.778,135.263,"exact",
+"A longer day on the Hyogo side, with trails, views, and an onsen option at the end.",
+"A full day.","Transport, plus an optional onsen fee.",
+"Treat it as its own day. Recent Reels mostly show the Garden Terrace rather than a trail.",
+["https://www.instagram.com/reel/DXq9ao-DiQ7/","https://www.instagram.com/reel/DS8gQwhEyeL/","https://www.instagram.com/reel/DSv43S6Eu9O/"])
+add("nakazaki","Osaka","Nakazakicho",34.7082,135.5052,"exact",
+"Pre-war wooden houses near Umeda. Narrow lanes with cafes, galleries, vintage shops, and small studios.",
+"1–2 hours.","Free to walk. Coffee often ¥500–2,000.",
+"Weekdays are quieter. The houses are still lived in.",
+["https://www.instagram.com/reel/DeIjgk4hIAt/","https://www.instagram.com/reel/DWLe7YCk67X/","https://www.instagram.com/reel/DSAU_f9Exy4/"])
+add("shinsekai","Osaka","Shinsekai",34.6522,135.5064,"exact",
+"The retro entertainment district under Tsutenkaku. Kushikatsu streets and older shopfronts, less polished than Dotonbori.",
+"1–2 hours.","Free to walk. A kushikatsu set often ¥1,000–2,500.",
+"Grittier than the central tourist zone. Easy to combine with the tower.",
+["https://www.instagram.com/reel/Db-onUTBdmE/","https://www.instagram.com/reel/DW8XjCjiU6a/","https://www.instagram.com/reel/DKi_yLozaIb/"])
+add("semba","Osaka","Senba and Kitahama",34.691,135.507,"exact",
+"The old merchant quarter, with early 20th-century commercial buildings, Tekijuku, and quiet back streets.",
+"1–2 hours.","Free to walk.",
+"Lower visitor density. The pin is Kitahama.",
+["https://www.instagram.com/reel/DYmHy2TRFXp/","https://www.instagram.com/reel/DK7Pu_dvFX_/","https://www.instagram.com/reel/DQNu5f4kuNR/"])
+add("horie","Osaka","Horie",34.6725,135.4912,"exact",
+"A creative residential district west of Shinsaibashi, with independent cafes and design shops.",
+"1–2 hours.","Free to walk.",
+"Quieter than Dotonbori. The pin is Kita-Horie.",
+["https://www.instagram.com/reel/Dddy57mzKya/","https://www.instagram.com/reel/DWkrjffErWe/","https://www.instagram.com/reel/DMwaZfCz-iU/"])
+add("karahori","Osaka","Karahori Shotengai",34.676,135.515,"exact",
+"A covered arcade of antiques, second-hand goods, and independent shops.",
+"45–90 minutes.","Free to walk.",
+"Specialty shopping rather than everyday groceries.",
+["https://www.instagram.com/reel/DSHhDdvExfT/","https://www.instagram.com/reel/DOhis3bjzvF/"])
+add("tanimachi","Osaka","Tanimachi 6-chome lanes",34.6755,135.5165,"exact",
+"Older machiya and small workshops just off the Karahori arcade.",
+"About an hour.","Free to walk.",
+"Low visitor presence. Only one recent Reel showed the lane itself.",
+["https://www.instagram.com/reel/DV5P41aOxrm/"])
+add("nishinari","Osaka","Nishinari",34.650,135.498,"exact",
+"Residential and shopping-street fabric south of Shinsekai, with a higher local-life density.",
+"Flexible.","Free to walk.",
+"Walk the streets rather than hunting a single sight. The pin is Haginochaya.",
+["https://www.instagram.com/reel/DXlw4EmCUZJ/","https://www.instagram.com/reel/DTIE2PeEitw/","https://www.instagram.com/reel/DQnEBPCk8Bf/"])
+add("kuromon","Osaka","Kuromon Ichiba",34.6654,135.5064,"exact",
+"A covered market of about 580 metres near Namba. Seafood, produce, and cooked food, mixed local and visitor.",
+"1–2 hours.","Free to enter.",
+"It gets crowded. More visitor-oriented than Kizu.",
+["https://www.instagram.com/reel/DcnE-TDRQNd/","https://www.instagram.com/reel/DZ01kFBThE1/","https://www.instagram.com/reel/DY4R_eUvU-2/"])
+add("kizu","Osaka","Kizu Wholesale Market",34.6565,135.5015,"exact",
+"A private wholesale market near Namba. Public access is mainly the morning market on the second and last Saturday.",
+"A morning on a public day.","Free on those days. Purchases extra.",
+"Check the Saturday schedule. This is wholesale rhythm, not a casual browse.",
+["https://www.instagram.com/reel/DdDrDnJT7SO/","https://www.instagram.com/reel/DTrYRcHiWzB/","https://www.instagram.com/reel/DPDVlknjti_/"])
+add("tenjinbashi","Osaka","Tenjinbashi-suji",34.710,135.511,"exact",
+"The longest shopping street in Japan, about 2.6 km of everyday goods and food.",
+"1–3 hours, usually in sections.","Free to walk.",
+"Walk a section rather than forcing the full length. The pin is the Tenma end.",
+["https://www.instagram.com/reel/DfB9AfEMYxV/","https://www.instagram.com/reel/DWyNEeJE4RF/","https://www.instagram.com/reel/DVM3nkkEvgC/"])
+add("tsuruhashi","Osaka","Tsuruhashi",34.6652,135.5302,"exact",
+"Korea Town market streets. Specialty ingredients, prepared food, and restaurants.",
+"1–2 hours.","Free to walk.",
+"A different food neighbourhood from Dotonbori or Kuromon.",
+["https://www.instagram.com/reel/DVfcJ3OEmzn/","https://www.instagram.com/reel/DUAiLleEYhS/","https://www.instagram.com/reel/DL7LchcP-Ba/"])
+add("katsuoji","Osaka","Katsuo-ji",34.865,135.448,"exact",
+"A temple of many daruma, a short bus ride from the Minoo area.",
+"An extra stop on a Minoo day.","Admission applies.",
+"Easy to combine with the falls and Minoh Onsen.",
+["https://www.instagram.com/reel/DeqYMfsyPdx/","https://www.instagram.com/reel/DWQtsfVktmg/","https://www.instagram.com/reel/DOBDDnMAafW/"])
+add("minoh-onsen","Osaka","Minoh Onsen",34.826,135.471,"exact",
+"Day-use baths with city views, convenient after the forest walk.",
+"1–2 hours.","A day-use fee.",
+"A way to end a Minoo visit. Only one Reel passed the check.",
+["https://www.instagram.com/reel/Dd3ip9APXF0/"])
+add("dotonbori","Osaka","Dotonbori and Shinsaibashi",34.6687,135.5013,"exact",
+"The neon canal, street food, and the shopping streets beside it.",
+"1–3 hours.","Free to walk. Food extra.",
+"Extremely busy. Better as a short high-energy stop.",
+["https://www.instagram.com/reel/DfBawYSAhfZ/","https://www.instagram.com/reel/Dacq-DUhv-H/","https://www.instagram.com/reel/DXfdbv3kxX6/"])
+add("tsutenkaku","Osaka","Tsutenkaku",34.6525,135.5063,"exact",
+"The tower in the middle of Shinsekai.",
+"30–60 minutes.","The deck is ticketed.",
+"Most useful with time in the streets below.",
+["https://www.instagram.com/reel/DXd37THDtYj/","https://www.instagram.com/reel/DYrZOxThmdX/","https://www.instagram.com/reel/DMPkoObvZJe/"])
+add("umeda-sky","Osaka","Umeda Sky Building",34.7054,135.4903,"exact",
+"The floating-garden observatory in Umeda.",
+"45–90 minutes.","Ticketed, about ¥2,000.",
+"Sunset slots are popular.",
+["https://www.instagram.com/reel/DfzNne5zVRe/","https://www.instagram.com/reel/Dab3KVeRO-2/","https://www.instagram.com/reel/DXLR_lXkS3q/"])
+add("harukas","Osaka","Abeno Harukas",34.6458,135.5136,"exact",
+"The Harukas 300 observatory, the highest public view in the city, above a large commercial complex.",
+"45–90 minutes.","Ticketed.",
+"A clear day is the point.",
+["https://www.instagram.com/reel/DfHg4TRxNcC/","https://www.instagram.com/reel/DS9uJu7kkAX/","https://www.instagram.com/reel/DSDHR1rkoOH/"])
+add("usj","Osaka","Universal Studios Japan",34.6654,135.4323,"exact",
+"A full-day theme park on the bay.",
+"A full day.","Ticketed.",
+"A major time commitment.",
+["https://www.instagram.com/reel/DhZ36eptshS/","https://www.instagram.com/reel/Dfqx-VPRLZR/","https://www.instagram.com/reel/Dd2zH2qRpU4/"])
+add("tennoji-zoo","Osaka","Tennoji Zoo",34.6524,135.5084,"exact",
+"The city zoo inside Tennoji Park.",
+"2–3 hours.","Admission applies, often ¥500.",
+"A conventional zoo.",
+["https://www.instagram.com/reel/DeJxhoOPk92/","https://www.instagram.com/reel/DWP838eAcgb/","https://www.instagram.com/reel/DOk7rgwEt_e/"])
+add("kaiyukan","Osaka","Osaka Aquarium Kaiyukan",34.6545,135.4289,"exact",
+"The large aquarium on Osaka Bay.",
+"2–3 hours.","Ticketed.",
+"Popular with families. The central tank is the whale shark.",
+["https://www.instagram.com/reel/DgorzvfJXmP/","https://www.instagram.com/reel/DTIQJkmEYKf/"])
+add("osaka-basho","Osaka","Sumo tournament in Osaka",34.666,135.501,"exact",
+"The official Osaka basho when it is scheduled.",
+"Half a day or more.","Ticketed.",
+"Different from Sumo Studio. Only one Reel showed the tournament itself. The pin is the Namba arena area.",
+["https://www.instagram.com/reel/DVnNnOZE2s8/"])
+add("shitennoji-market","Osaka","Shitennoji flea market",34.6542,135.5163,"exact",
+"A monthly antiques market at the temple, usually on the 21st and 22nd.",
+"A morning on market days.","Free entry.",
+"Check the dates. Good for second-hand finds.",
+["https://www.instagram.com/reel/DTysAs3kshT/","https://www.instagram.com/reel/DSFqaDCEi-3/","https://www.instagram.com/reel/DQJPdAsE1MH/"])
+add("spa-world","Osaka","Spa World",34.6494,135.5055,"exact",
+"A large themed bath complex in Shinsekai.",
+"2–4 hours.","A day-use fee.",
+"More commercial than a neighbourhood sento.",
+["https://www.instagram.com/reel/DQ3ANL8Ejfv/","https://www.instagram.com/reel/DLzXfS8T88y/","https://www.instagram.com/reel/DLUWdG7t12z/"])
+add("solaniwa","Osaka","Solaniwa Onsen",34.667,135.461,"exact",
+"A deep-source spring complex in the Osaka Bay Tower.",
+"2–3 hours.","A day-use fee.",
+"An urban onsen with a designed atmosphere.",
+["https://www.instagram.com/reel/DQrB5KVj737/","https://www.instagram.com/reel/DLIufSmxQI-/"])
+add("osaka-ryokan","Osaka","Urban ryokan-style hotels",34.6665,135.5065,"example",
+"City stays with tatami, yukata, and a large or natural bath. Onyado Nono is the one with a verified Reel.",
+"Overnight.","Higher than a business hotel.",
+"Book ahead. The pin is Onyado Nono Namba. No Reel was found for Kaneyoshi or for Yamatoya Honten in Osaka.",
+["https://www.instagram.com/reel/DWD0z0zDiI8/"])
+
+# Hiroshima
+add("miyajima","Hiroshima","Miyajima",34.2959,132.3198,"exact",
+"Itsukushima Shrine and the floating torii, free-roaming deer, and Mount Misen by ropeway or on foot.",
+"A full day with the ferry. An overnight is quieter after day visitors leave.","Ferry, plus shrine and ropeway fees.",
+"Do not feed the deer. The ropeway shortens the climb.",
+["https://www.instagram.com/reel/DgqxjT_hJUm/","https://www.instagram.com/reel/DfNp7s5xlbm/","https://www.instagram.com/reel/DS4ZD7Lj8fO/"])
+add("mitaki","Hiroshima","Mitaki-dera",34.416,132.428,"exact",
+"A temple with three waterfalls and a shorter walk, quieter than the main Miyajima sites.",
+"1–2 hours on site, plus the trip from the city.","A small admission.",
+"A compact nature and temple combination.",
+["https://www.instagram.com/reel/DYcBEHUvvZI/","https://www.instagram.com/reel/DXJrpKrgVXM/","https://www.instagram.com/reel/DSR1nekEu0_/"])
+add("okunoshima","Hiroshima","Okunoshima",34.309,132.994,"exact",
+"A small Inland Sea island with free-roaming rabbits, paths, and coastal views.",
+"Half a day to a full day with the ferry.","Ferry fare.",
+"Do not feed the rabbits human food. Weekends are busy.",
+["https://www.instagram.com/reel/DZsAdRrJ_Mf/","https://www.instagram.com/reel/DUULOilEsIN/","https://www.instagram.com/reel/DSmhxKqErFA/"])
+add("sandankyo","Hiroshima","Sandankyo Gorge",34.578,132.228,"exact",
+"A gorge with walking trails, suspension bridges, and river scenery in Akiota.",
+"Half a day to a full day.","Trail free. Boats extra.",
+"Fits a moderate walk. Check the season and the weather.",
+["https://www.instagram.com/reel/Dd8YqdnBlDZ/","https://www.instagram.com/reel/DYD73NhJhhF/","https://www.instagram.com/reel/DQ6vRHsEW5q/"])
+add("shimanami","Hiroshima","Shimanami Kaido",34.405,133.196,"exact",
+"A cycling route across Seto Inland Sea islands, over long bridges.",
+"A full day for a meaningful section. Several days for the whole route.","Bike rental, plus bridge or ferry fees.",
+"Shorter segments are possible. Electric bikes are widely available. The pin is the Onomichi start.",
+["https://www.instagram.com/reel/DXEpuzGjwK-/","https://www.instagram.com/reel/DXRi46VDwAv/","https://www.instagram.com/reel/DQ9VlReiZOF/"])
+add("yokogawa","Hiroshima","Yokogawa",34.408,132.451,"exact",
+"A local neighbourhood of ordinary shopping streets, away from the Peace Park and the main arcade.",
+"1–2 hours.","Free to walk.",
+"Higher local-life density than the memorial core.",
+["https://www.instagram.com/reel/Dfybw4VypI4/","https://www.instagram.com/reel/DeojZg1oqrq/","https://www.instagram.com/reel/DVQWrDhE0WR/"])
+add("hiroshima-okonomi","Hiroshima","Hiroshima-style okonomiyaki",34.393,132.459,"example",
+"The local layered version, with cabbage, noodles, egg, and batter on a teppan.",
+"45–90 minutes.","Usually ¥1,000–2,000.",
+"Okonomimura concentrates many shops. A single neighbourhood counter is less of a visitor stop. The pin is a central counter area.",
+["https://www.instagram.com/reel/DbssegjTnuU/","https://www.instagram.com/reel/DWIx6PSkuL7/"])
+add("hiroshima-oysters","Hiroshima","Hiroshima oysters",34.299,132.322,"exact",
+"Seasonal oyster grills, especially around Miyajima and the bay.",
+"Flexible.","Varies by hut.",
+"Strongest in the winter months. The pin is a grill on Miyajima.",
+["https://www.instagram.com/reel/DXmEAB2E3ud/","https://www.instagram.com/reel/DV0gv6vAYeR/","https://www.instagram.com/reel/DSKM_7MERML/"])
+add("miyajima-stay","Hiroshima","Miyajima ryokan and onsen stays",34.300,132.319,"example",
+"Inns on Miyajima or the nearby coast, with tatami, kaiseki, and baths.",
+"Overnight.","Higher than a city hotel.",
+"Book early. Staying on the island is quieter after the day boats leave. The pin is the island shore.",
+["https://www.instagram.com/reel/DbIS1UNzdGA/","https://www.instagram.com/reel/DZASOr8vEfF/","https://www.instagram.com/reel/DN9sLjrk36g/"])
+add("peace-park","Hiroshima","Peace Memorial Park and the Atomic Bomb Dome",34.3955,132.4536,"exact",
+"The memorial park and the preserved dome, the city’s central site of the 1945 bombing.",
+"1–2 hours for the park and dome. The museum adds more.","Park and dome free. Museum ticketed.",
+"The tone is quiet. The museum is optional and takes longer.",
+["https://www.instagram.com/reel/Dbc5MywhsZo/","https://www.instagram.com/reel/DbLVDQzgW-5/","https://www.instagram.com/reel/DVlb3hgkvkq/"])
+add("hondori","Hiroshima","Hondori",34.394,132.458,"exact",
+"The covered shopping arcade in the centre, with everyday shops and casual food.",
+"45–90 minutes.","Free to walk.",
+"A practical commercial street, about 577 metres from the park side toward Parco.",
+["https://www.instagram.com/reel/DWm827zAV4n/","https://www.instagram.com/reel/DSZWp5xEl3w/","https://www.instagram.com/reel/DOfqeBdgRiK/"])
+add("okonomimura","Hiroshima","Okonomimura",34.3925,132.462,"exact",
+"A multi-storey building of Hiroshima-style okonomiyaki shops.",
+"45–90 minutes.","Food usually ¥1,000–2,000.",
+"Convenient, and more visitor-oriented than a single neighbourhood shop.",
+["https://www.instagram.com/reel/DR4UOz8E8iE/","https://www.instagram.com/reel/DOi0-CcEwDn/"])
+add("onomichi","Hiroshima","Onomichi",34.409,133.205,"exact",
+"A port town of hillside temples, cats, and coastal views, often used to start the Shimanami Kaido.",
+"Half a day to a full day.","Free to walk.",
+"The slopes and Cat Alley are the character of the town.",
+["https://www.instagram.com/reel/DZj7Ty8JnGA/","https://www.instagram.com/reel/DVUae3LEmvF/","https://www.instagram.com/reel/DSCW6iKknof/"])
+add("takehara","Hiroshima","Takehara",34.3415,132.907,"exact",
+"A preserved merchant district with a quieter pace.",
+"Half a day.","Free to walk.",
+"Lower visitor density than Miyajima or central Hiroshima.",
+["https://www.instagram.com/reel/DX6Vm-WhNBN/","https://www.instagram.com/reel/DSKOJbvE-pV/","https://www.instagram.com/reel/DQWOF_nEsJK/"])
+
+# Nagano
+add("jigokudani","Nagano","Jigokudani snow monkeys",36.733,138.462,"exact",
+"Wild Japanese macaques in a hot-spring valley. The viewing area is managed. The animals are not captive.",
+"Half a day to a full day from Nagano or Yudanaka.","Admission applies.",
+"Winter is the classic season. The path can be snowy. Do not feed or touch the monkeys.",
+["https://www.instagram.com/reel/DVGhDpyk3mo/","https://www.instagram.com/reel/DT97zUpCW1n/"])
+add("togakushi","Nagano","Togakushi and the cedar avenue",36.742,138.088,"exact",
+"A shrine complex approached by a long avenue of old cedars.",
+"Half a day from Nagano.","Walking the avenue is free.",
+"The avenue is the visit. Local soba pairs naturally with it. The pin is Okusha.",
+["https://www.instagram.com/reel/DgmWlLftFPf/","https://www.instagram.com/reel/DYUGny1zXEP/","https://www.instagram.com/reel/DTSJcnQCV66/"])
+add("shibu","Nagano","Shibu Onsen",36.733,138.432,"exact",
+"A historic onsen town with nine public baths that visitors hop between.",
+"Half a day, or overnight.","Day-use fees, or a stay.",
+"The bath round is the distinctive part. Book peak nights early.",
+["https://www.instagram.com/reel/De9TNXXgnDJ/","https://www.instagram.com/reel/DSw5L3LD24c/","https://www.instagram.com/reel/DOlJwa1ge9O/"])
+add("yudanaka","Nagano","Yudanaka Onsen",36.745,138.412,"exact",
+"The onsen town next to the snow-monkey park, with inns and public baths.",
+"Overnight if you are going to Jigokudani.","A stay or a day-use fee.",
+"A practical base for the monkeys.",
+["https://www.instagram.com/reel/DZACWIOTc18/","https://www.instagram.com/reel/DTNJD3OD6M8/","https://www.instagram.com/reel/DRg09yXD2Rz/"])
+add("hakuba","Nagano","Hakuba Valley in the green season",36.698,137.861,"exact",
+"Mountain hiking when the valley is green, rather than the ski season.",
+"A full day or overnight.","Transport, plus optional lifts.",
+"The pin is Hakuba Goryu, where the recent hiking Reels were filmed.",
+["https://www.instagram.com/reel/DeWzo_dN5h1/","https://www.instagram.com/reel/DY4DGIwzfAX/"])
+add("shiga","Nagano","Shiga Kogen",36.748,138.522,"exact",
+"A high plateau of trails, ponds, and open mountain scenery.",
+"A full day or overnight.","Transport, plus optional lifts.",
+"Check seasonal road access.",
+["https://www.instagram.com/reel/DYyzInlSH_p/","https://www.instagram.com/reel/DNZav41z9dd/","https://www.instagram.com/reel/DMXbdu1BnHF/"])
+add("kamikochi","Nagano","Kamikochi",36.248,137.637,"exact",
+"A high valley of river, forest, and trails. Private cars stop at the gate. You enter by bus or taxi.",
+"A full day or overnight.","The bus or taxi, plus optional lodging.",
+"One of the strongest nature days in this zone. Book peak dates early. The pin is Kappa Bridge.",
+["https://www.instagram.com/reel/DaPHFABJ3mB/","https://www.instagram.com/reel/DXi8Z3zE28J/","https://www.instagram.com/reel/DXoUGaMv_QN/"])
+add("obuse","Nagano","Obuse",36.698,138.312,"exact",
+"A small town of chestnut sweets and a Hokusai connection, at a slower pace.",
+"Half a day from Nagano.","Free to walk. Food and small museums extra.",
+"An easy add-on, mainly for the food and the museum.",
+["https://www.instagram.com/reel/DbNSMNXTOQU/","https://www.instagram.com/reel/DXq_ckPkRaD/","https://www.instagram.com/reel/DTAFD_vE2rj/"])
+add("zenkoji-approach","Nagano","Zenko-ji approach",36.6595,138.1875,"exact",
+"The streets leading to the temple, with shops, restaurants, and older urban fabric.",
+"1–2 hours.","Free to walk.",
+"A stronger local rhythm than the halls alone.",
+["https://www.instagram.com/reel/DR1bwb3D4b3/","https://www.instagram.com/reel/DSeCptpk7pW/"])
+add("zenkoji-hall","Nagano","Zenko-ji hall and the okaidan",36.6614,138.1878,"exact",
+"The main temple, including the dark passage under the altar.",
+"45–90 minutes.","The passage has a small fee.",
+"The underground walk is the distinctive part.",
+["https://www.instagram.com/reel/DXbfZx_gKLW/","https://www.instagram.com/reel/DVn3GoZk9xi/","https://www.instagram.com/reel/DUvL7nUkqEk/"])
+add("zenkoji-shukubo","Nagano","Zenko-ji temple lodging",36.6608,138.1872,"exact",
+"A night in a temple lodging, with morning prayers and vegetarian meals.",
+"Overnight.","Higher than an ordinary hotel.",
+"Book ahead. The verified stay is Fuchinobo.",
+["https://www.instagram.com/reel/DTfYUbhkxbW/","https://www.instagram.com/reel/DUM2prpgd-g/"])
+add("shinshu-soba","Nagano","Shinshu soba",36.648,138.194,"example",
+"The local buckwheat noodle, served all over Nagano city and the nearby towns.",
+"30–60 minutes.","Often ¥800–1,500.",
+"An everyday food of the region. The pin is central Nagano. One Reel is specifically Togakushi soba-making.",
+["https://www.instagram.com/reel/DYzlZ_mvnYw/","https://www.instagram.com/reel/DXeTHxwT5fy/"])
+add("nozawa","Nagano","Nozawa Onsen",36.922,138.441,"exact",
+"An onsen village with public baths and a strong local bathing habit.",
+"Overnight is the right length.","A stay or a day-use fee.",
+"More village-like than a large resort.",
+["https://www.instagram.com/reel/DYMwypIxyrl/","https://www.instagram.com/reel/DNxNFzt5NhX/","https://www.instagram.com/reel/DMCe-ECyr93/"])
+add("matsumoto-castle","Nagano","Matsumoto Castle",36.2381,137.9689,"exact",
+"An original castle with a preserved keep.",
+"1–2 hours.","Admission applies.",
+"Combine it with Nakamachi and Nawate for a fuller visit.",
+["https://www.instagram.com/reel/DU9N7rSDVQ2/","https://www.instagram.com/reel/DUDKmXQko8-/","https://www.instagram.com/reel/DTZU_Crj8Wy/"])
+add("nakamachi","Nagano","Matsumoto Nakamachi and Nawate",36.234,137.971,"exact",
+"Merchant streets and the frog street beside the castle.",
+"1–2 hours.","Free to walk.",
+"Often more atmospheric than the castle interior alone. Only one recent Reel showed the street itself.",
+["https://www.instagram.com/reel/DRdpLfjibIp/"])
+add("karuizawa","Nagano","Karuizawa",36.348,138.597,"exact",
+"A resort town of shops, cafes, and easy access to scenery.",
+"Half a day to a full day.","Free to walk.",
+"More commercial than the onsen villages. The pin is Kumoba Pond. Only one Reel sits inside the recent window.",
+["https://www.instagram.com/reel/DJ0mloqToO2/"])
+
+# Miyagi
+add("matsushima","Miyagi","Matsushima Bay",38.368,141.064,"exact",
+"A bay of pine-covered islands, seen from coastal paths and from boats.",
+"Half a day to a full day. About 40 minutes by train from Sendai.","Paths free. Cruises extra.",
+"Quieter in the evening after day visitors leave.",
+["https://www.instagram.com/reel/DWBlnMJEgjx/","https://www.instagram.com/reel/DQ_jB9Hk3uA/","https://www.instagram.com/reel/DQ1L_lqkdvD/"])
+add("akiu","Miyagi","Akiu Onsen valley and the falls",38.274,140.588,"exact",
+"An onsen valley with waterfalls, including Akiu Great Falls, and the Rairaikyo gorge.",
+"Half a day, or overnight.","Falls paths free. Onsen and stays extra.",
+"A base that combines a moderate walk and a bath. The pin is the great falls.",
+["https://www.instagram.com/reel/DYedKNRh3rj/","https://www.instagram.com/reel/DYb1APATcZF/","https://www.instagram.com/reel/DQOfWFZEvYL/"])
+add("kinkasan","Miyagi","Kinkasan",38.297,141.568,"exact",
+"An island off the Oshika Peninsula with free-roaming deer in a more natural setting.",
+"A full day, including the ferry.","Ferry fare.",
+"Further than Matsushima. Give it its own day.",
+["https://www.instagram.com/reel/DdcydobyRuP/","https://www.instagram.com/reel/DYtGaSmT08B/"])
+add("tashirojima","Miyagi","Tashirojima",38.300,141.417,"exact",
+"An island known for free-roaming cats. They are not a managed exhibit.",
+"A full day, with the ferry from Ishinomaki.","Ferry fare.",
+"Follow the local feeding rules. The transit is longer than for central Miyagi.",
+["https://www.instagram.com/reel/DUbGQHICfS1/","https://www.instagram.com/reel/DT72OqlCV4P/","https://www.instagram.com/reel/DS4pk60gZrY/"])
+add("urato","Miyagi","Urato Islands",38.333,141.128,"exact",
+"Islands near Matsushima with a quieter coast than the main viewpoints.",
+"Half a day to a full day.","Ferry.",
+"Less visited than the primary Matsushima stops. The pin is Katsurashima.",
+["https://www.instagram.com/reel/DXyBIGnPDEh/","https://www.instagram.com/reel/DVssjuOE0wn/"])
+add("sendai-walks","Miyagi","Sendai parks and the Hirose River",38.265,140.872,"exact",
+"Short city walks, especially the zelkova trees of Jozenji-dori and the Hirose riverbank.",
+"30–90 minutes.","Free.",
+"Green space without leaving the city. The pin is Jozenji-dori.",
+["https://www.instagram.com/reel/DYeJHCRxa1S/","https://www.instagram.com/reel/DWvmMZ7JgfO/","https://www.instagram.com/reel/DVku0RgkfGv/"])
+add("asaichi","Miyagi","Sendai Asaichi",38.261,140.882,"exact",
+"A morning market for produce, pickles, and prepared food, a few minutes from Sendai Station.",
+"A morning visit.","Free to enter.",
+"Go early. It is a market, not a tourist food hall.",
+["https://www.instagram.com/reel/DREpOA6jx_h/","https://www.instagram.com/reel/DQQ50_fkmQh/","https://www.instagram.com/reel/DMyx36rTZB-/"])
+add("sendai-arcades","Miyagi","Ichibancho and Clis Road",38.260,140.870,"exact",
+"Covered shopping streets of everyday shops and casual food.",
+"45–90 minutes.","Free to walk.",
+"Practical local commerce. The pin is the Ichibancho arcade.",
+["https://www.instagram.com/reel/DUnXwpUk_Id/","https://www.instagram.com/reel/DRHAQIAjySt/"])
+add("sendai-sento","Miyagi","Sendai neighbourhood sento",38.262,140.869,"example",
+"Ordinary public baths in residential Sendai.",
+"45–90 minutes.","Usually ¥500–800.",
+"Only one Reel showed a neighbourhood bath. The others were large super-sento. The pin is the Kokubuncho bath in that Reel.",
+["https://www.instagram.com/reel/DUxv3DlEuyE/"])
+add("gyutan","Miyagi","Gyutan",38.260,140.881,"example",
+"Sendai’s thick-cut grilled beef tongue, often as a set with barley rice and oxtail soup.",
+"45–90 minutes.","A set often ¥1,500–3,000.",
+"Several long-running shops. The pin is the station area, where several of them sit.",
+["https://www.instagram.com/reel/Dgrk1QvSHRI/","https://www.instagram.com/reel/DXWYifVEbQL/","https://www.instagram.com/reel/DWLr1A6EkL-/"])
+add("zunda","Miyagi","Zunda mochi",38.260,140.871,"example",
+"Sweetened green-soybean paste on mochi, or in other sweets. A local flavour you can eat while walking.",
+"A short stop.","Usually a few hundred yen.",
+"Easy inside the shopping arcades. The pin is Ichibancho.",
+["https://www.instagram.com/reel/DV0TEvWAFpl/","https://www.instagram.com/reel/DQJRkl4kkRa/","https://www.instagram.com/reel/DNxg4kH4hgv/"])
+add("matsushima-oysters","Miyagi","Matsushima oysters",38.372,141.060,"exact",
+"Seasonal oysters, roughly October to March, at waterfront grilling huts.",
+"Flexible.","Varies by hut.",
+"A coastal food of the season. The pin is the shore near Matsushima-Kaigan.",
+["https://www.instagram.com/reel/DXT6OaLDTkv/","https://www.instagram.com/reel/DPWDn6VDKpF/","https://www.instagram.com/reel/DP8rv6jERpa/"])
+add("tanabata","Miyagi","Sendai Tanabata decorations",38.261,140.870,"exact",
+"Large hanging decorations across the shopping streets during the August festival.",
+"Flexible while you are in the city.","Free to view.",
+"Only if the dates overlap. The pin is the arcade where the streamers hang.",
+["https://www.instagram.com/reel/DNLlr87Tr8R/","https://www.instagram.com/reel/DNH_Ke7y5a5/","https://www.instagram.com/reel/DM-czXdyN0-/"])
+add("akiu-craft","Miyagi","Akiu Traditional Craft Village",38.278,140.640,"exact",
+"A cluster of makers of kokeshi, pottery, wood, washi, and dyed cloth. Some hands-on sessions.",
+"1–2 hours.","Free to browse. Workshops extra.",
+"Easy to combine with the Akiu valley. No Reel named this village in the search.",
+[])
+add("sakunami","Miyagi","Sakunami Onsen",38.318,140.648,"exact",
+"An onsen area with rock baths and inns, by train and a short shuttle from Sendai.",
+"Half a day or overnight.","Day-use or a stay.",
+"An alternative bath valley to Akiu.",
+["https://www.instagram.com/reel/Dd_i3Zyznr8/","https://www.instagram.com/reel/DV8IQDCj6qi/","https://www.instagram.com/reel/DL4oUt8zrDr/"])
+add("nono-sendai","Miyagi","Onyado Nono Sendai",38.2605,140.8825,"exact",
+"A central Sendai hotel with a large natural-spring bath and a more traditional room feel.",
+"Overnight.","Mid to upper range for the city.",
+"A practical mix of a city hotel and an onsen. Only one Reel is inside the recent window.",
+["https://www.instagram.com/reel/DO5qgvWCVZG/"])
+
+ids = [item["id"] for item in P]
+if len(ids) != len(set(ids)):
+    raise SystemExit("duplicate ids")
+out = Path(__file__).with_name("places.js")
+out.write_text("window.PLACES = " + json.dumps(P, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+print(len(P), "places")
