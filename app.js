@@ -116,7 +116,13 @@
     experienceQuery: "",
     // Selected place & itinerary
     selectedId: null,
-    plan: loadPlan()
+    plan: loadPlan(),
+    // My Plan sub-view: "selected" (Shortlist + days) | "itineraries" (shared options)
+    planSection: "selected",
+    itineraries: [],
+    itineraryRequest: null,
+    itinerariesUpdatedAt: null,
+    itineraryOption: 0
   };
 
   function loadPlan() {
@@ -140,6 +146,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.plan));
     } catch (_) {}
+    broadcastLocalPlan();
   }
 
   // ==================== PLAN HELPERS ====================
@@ -175,6 +182,7 @@
     }
     savePlan();
     updateAll();
+    syncSendAssignment(placeId);
   }
 
   function moveInDay(dayNum, placeId, delta) {
@@ -186,6 +194,7 @@
     [arr[idx], arr[nextIdx]] = [arr[nextIdx], arr[idx]];
     savePlan();
     updateAll();
+    syncSendDayOrder(dayNum);
   }
 
   function getPlanStats() {
@@ -497,6 +506,7 @@
     }
     savePlan();
     updateAll();
+    syncSendAssignment(placeId);
   }
 
   function removeWithUndo(placeId, afterRemove) {
@@ -506,6 +516,7 @@
     removePlaceFromPlan(placeId);
     savePlan();
     updateAll();
+    syncSend({ op: "remove", placeId: placeId });
     if (afterRemove) afterRemove();
     showToast("Removed from " + assignmentLabel(asgn), {
       label: "Undo",
@@ -1364,7 +1375,16 @@
     });
 
     el.planContent.innerHTML = "";
+    el.planContent.appendChild(buildPlanSectionBar());
 
+    if (state.planSection === "itineraries") {
+      renderItineraries();
+      return;
+    }
+    renderSelectedPlan(stats);
+  }
+
+  function renderSelectedPlan(stats) {
     const statsEl = document.createElement("div");
     statsEl.className = "plan-stats";
     statsEl.innerHTML =
@@ -1562,6 +1582,7 @@
       state.plan.dayCount++;
       savePlan();
       renderPlan();
+      syncSend({ op: "setDayCount", dayCount: state.plan.dayCount });
       showToast("Added Day " + state.plan.dayCount + " to day picker");
     });
     addDayWrap.appendChild(addDayBtn);
@@ -2605,7 +2626,8 @@
       reelIndex: reelOpen ? reelViewer.index : 0,
       reelPlaceId: reelOpen && reelViewer.place ? reelViewer.place.id : null,
       area: state.area,
-      town: state.town
+      town: state.town,
+      planSection: state.planSection === "itineraries" ? "itineraries" : "selected"
     };
   }
 
@@ -2673,6 +2695,12 @@
       const expChanged = (state.experienceDrill || null) !== (snap.experienceDrill || null);
       state.experienceDrill = snap.experienceDrill || null;
       state.experienceAreaFilter = snap.experienceAreaFilter || "all";
+
+      const wantSection = snap.planSection === "itineraries" ? "itineraries" : "selected";
+      if (state.planSection !== wantSection) {
+        state.planSection = wantSection;
+        renderPlan();
+      }
 
       const area = snap.area || "all";
       const town = snap.town || "all";
@@ -2828,8 +2856,894 @@
     syncOverlayOpenClass();
   }
 
+  // ==================== SHARED SYNC (Google Drive via Apps Script) ====================
+  // The shared state lives in japan-trip-state.json in the "Japan Trip Map" Drive
+  // folder, reached through the Apps Script Web App URL in sync-config.js.
+  // Shared plan shape: { placeId: { type: "shortlist" | "day", day?, index? } }.
+  const SYNC_CFG = window.JAPAN_TRIP_SYNC || {};
+  const SYNC_ENDPOINT = typeof SYNC_CFG.endpoint === "string" ? SYNC_CFG.endpoint.trim() : "";
+  const SYNC_POLL_MS = 8000;
+  const SYNC_MIGRATED_KEY = "japan_trip_sync_migrated_v1";
+  const ITIN_CACHE_KEY = "japan_trip_itineraries_v1";
+  const sync = {
+    enabled: !!SYNC_ENDPOINT,
+    status: SYNC_ENDPOINT ? "connecting" : "local",
+    version: null,
+    inFlight: 0,
+    queue: Promise.resolve(),
+    pulling: false,
+    pullAgain: false,
+    timer: null,
+    channel: null
+  };
+
+  function isPlainObject(v) {
+    return !!v && typeof v === "object" && !Array.isArray(v);
+  }
+
+  function safePlaceId(id) {
+    return typeof id === "string" && id.length > 0 && id !== "__proto__" && id !== "constructor" && id !== "prototype";
+  }
+
+  function cleanAssignment(a) {
+    if (!isPlainObject(a)) return null;
+    const idx = Number(a.index);
+    const hasIdx = a.index !== undefined && a.index !== null && Number.isFinite(idx);
+    if (a.type === "shortlist") {
+      const out = { type: "shortlist" };
+      if (hasIdx) out.index = idx;
+      return out;
+    }
+    if (a.type === "day") {
+      const day = Math.floor(Number(a.day));
+      if (!(day >= 1)) return null;
+      const out = { type: "day", day: day };
+      if (hasIdx) out.index = idx;
+      return out;
+    }
+    return null;
+  }
+
+  // Local plan ({ dayCount, shortlist, days }) -> shared map with positions.
+  function localPlanToShared(plan) {
+    const out = {};
+    (plan.shortlist || []).forEach((id, i) => {
+      if (safePlaceId(id)) out[id] = { type: "shortlist", index: i };
+    });
+    Object.keys(plan.days || {}).forEach((dayKey) => {
+      const ids = Array.isArray(plan.days[dayKey]) ? plan.days[dayKey] : [];
+      const day = Number(dayKey);
+      ids.forEach((id, i) => {
+        if (safePlaceId(id) && day >= 1) out[id] = { type: "day", day: day, index: i };
+      });
+    });
+    return out;
+  }
+
+  // Shared map (or the older local shape) -> local plan.
+  function sharedPlanToLocal(shared, dayCountHint) {
+    const plan = { dayCount: Math.max(14, Number(dayCountHint) || 14), shortlist: [], days: {} };
+    if (!isPlainObject(shared)) return plan;
+    if (Array.isArray(shared.shortlist) || isPlainObject(shared.days)) {
+      plan.dayCount = Math.max(plan.dayCount, Number(shared.dayCount) || 14);
+      plan.shortlist = Array.isArray(shared.shortlist) ? shared.shortlist.filter(safePlaceId) : [];
+      if (isPlainObject(shared.days)) {
+        Object.keys(shared.days).forEach((k) => {
+          if (Array.isArray(shared.days[k]) && shared.days[k].length) plan.days[k] = shared.days[k].filter(safePlaceId);
+        });
+      }
+      return plan;
+    }
+    const shortlist = [];
+    const days = {};
+    let seq = 0;
+    Object.keys(shared).forEach((id) => {
+      if (!safePlaceId(id)) return;
+      const a = cleanAssignment(shared[id]);
+      if (!a) return;
+      const order = a.index !== undefined ? a.index : 1e6 + seq;
+      seq++;
+      if (a.type === "shortlist") shortlist.push({ id, order });
+      else {
+        const key = String(a.day);
+        (days[key] = days[key] || []).push({ id, order });
+      }
+    });
+    const byOrder = (x, y) => x.order - y.order;
+    plan.shortlist = shortlist.sort(byOrder).map((x) => x.id);
+    Object.keys(days).forEach((k) => {
+      plan.days[k] = days[k].sort(byOrder).map((x) => x.id);
+      if (Number(k) > plan.dayCount) plan.dayCount = Number(k);
+    });
+    return plan;
+  }
+
+  function sharedPlanIsEmpty(shared) {
+    if (!isPlainObject(shared)) return true;
+    if (Array.isArray(shared.shortlist) || isPlainObject(shared.days)) {
+      return sharedPlanToLocal(shared).shortlist.length === 0 &&
+        Object.keys(sharedPlanToLocal(shared).days).length === 0;
+    }
+    return Object.keys(shared).filter((id) => cleanAssignment(shared[id])).length === 0;
+  }
+
+  function localPlanHasPlaces(plan) {
+    if (!plan) return false;
+    if ((plan.shortlist || []).length) return true;
+    return Object.values(plan.days || {}).some((ids) => Array.isArray(ids) && ids.length);
+  }
+
+  function readStoredLocalPlan() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return isPlainObject(parsed) ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function assignmentForSync(placeId) {
+    const a = getPlaceAssignment(placeId);
+    if (a.type === "shortlist") return { type: "shortlist", index: state.plan.shortlist.indexOf(placeId) };
+    if (a.type === "day") {
+      const ids = state.plan.days[String(a.day)] || [];
+      return { type: "day", day: a.day, index: Math.max(0, ids.indexOf(placeId)) };
+    }
+    return null;
+  }
+
+  function syncSendAssignment(placeId) {
+    const assignment = assignmentForSync(placeId);
+    if (!assignment) return;
+    syncSend({ op: "assign", placeId: placeId, assignment: assignment });
+  }
+
+  function syncSendDayOrder(dayNum) {
+    const ids = state.plan.days[String(dayNum)] || [];
+    ids.forEach((id, i) => {
+      syncSend({ op: "assign", placeId: id, assignment: { type: "day", day: Number(dayNum), index: i } });
+    });
+  }
+
+  // Queue writes so they reach Drive in the order the user made them.
+  function syncSend(op) {
+    if (!sync.enabled) return;
+    sync.inFlight++;
+    updateSyncPill();
+    sync.queue = sync.queue
+      .then(() => syncPost(op))
+      .then((remote) => {
+        sync.inFlight = Math.max(0, sync.inFlight - 1);
+        if (remote && remote.ok === false) throw new Error(remote.error || "Sync write failed");
+        if (remote && isPlainObject(remote)) applyRemoteState(remote, { fromWrite: true });
+        setSyncStatus("live");
+      })
+      .catch((err) => {
+        sync.inFlight = Math.max(0, sync.inFlight - 1);
+        console.warn("Shared sync write failed:", err);
+        setSyncStatus("error");
+      });
+  }
+
+  async function syncPost(op) {
+    const res = await fetch(SYNC_ENDPOINT, {
+      method: "POST",
+      // text/plain keeps this a CORS "simple request" (no preflight).
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(op),
+      redirect: "follow"
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  async function syncGet() {
+    const sep = SYNC_ENDPOINT.includes("?") ? "&" : "?";
+    const res = await fetch(SYNC_ENDPOINT + sep + "_=" + Date.now(), {
+      method: "GET",
+      redirect: "follow",
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!isPlainObject(data) || data.ok === false) throw new Error((data && data.error) || "Bad sync response");
+    return data;
+  }
+
+  async function syncPull(reason) {
+    if (!sync.enabled) return;
+    if (document.visibilityState !== "visible" && reason !== "initial") return;
+    // Don't let a stale read race an optimistic local change.
+    if (sync.inFlight > 0) return;
+    if (sync.pulling) {
+      sync.pullAgain = true;
+      return;
+    }
+    sync.pulling = true;
+    try {
+      const remote = await syncGet();
+      if (sync.inFlight === 0) {
+        applyRemoteState(remote, { initial: reason === "initial" });
+        setSyncStatus("live");
+      }
+    } catch (err) {
+      console.warn("Shared sync read failed:", err);
+      setSyncStatus("error");
+    } finally {
+      sync.pulling = false;
+      if (sync.pullAgain) {
+        sync.pullAgain = false;
+        setTimeout(() => syncPull("again"), 250);
+      }
+    }
+  }
+
+  function setSyncStatus(next) {
+    if (!sync.enabled) next = "local";
+    if (sync.status === next) return;
+    sync.status = next;
+    updateSyncPill();
+  }
+
+  function syncPillLabel() {
+    if (!sync.enabled) return "Local only · connect Drive sync to share across devices";
+    if (sync.status === "connecting") return "Connecting to shared plan…";
+    if (sync.status === "error") return "Sync issue · showing last saved copy";
+    if (sync.inFlight > 0) return "Syncing…";
+    return "Synced · Live";
+  }
+
+  function updateSyncPill() {
+    document.querySelectorAll(".sync-pill").forEach((pill) => {
+      const mode = !sync.enabled ? "local" : sync.status === "error" ? "error" : sync.status === "connecting" ? "connecting" : sync.inFlight > 0 ? "syncing" : "live";
+      pill.dataset.mode = mode;
+      const text = pill.querySelector(".sync-pill-text");
+      if (text) text.textContent = syncPillLabel();
+      if (SYNC_CFG.driveFolderUrl && !sync.enabled) pill.title = "Shared Drive folder: " + SYNC_CFG.driveFolderUrl;
+    });
+  }
+
+  function buildSyncPill() {
+    const pill = document.createElement("div");
+    pill.className = "sync-pill";
+    pill.setAttribute("role", "status");
+    pill.innerHTML = '<span class="sync-dot" aria-hidden="true"></span><span class="sync-pill-text"></span>';
+    pill.querySelector(".sync-pill-text").textContent = syncPillLabel();
+    pill.dataset.mode = !sync.enabled ? "local" : sync.status;
+    return pill;
+  }
+
+  function planSignature(plan) {
+    return JSON.stringify({ s: plan.shortlist, d: plan.days, c: plan.dayCount });
+  }
+
+  // Apply a shared state snapshot without disturbing an open detail card or reel.
+  function applyRemoteState(remote, opts) {
+    opts = opts || {};
+    const version = Number(remote.version);
+    const hasVersion = Number.isFinite(version);
+    // Ignore a read that started before a newer write landed. Compare updatedAt
+    // too, so a state file restored/replaced with a lower version still applies.
+    if (hasVersion && sync.version !== null && version < sync.version && !opts.fromWrite) {
+      const remoteAt = Date.parse(remote.updatedAt || "");
+      const knownAt = Date.parse(sync.updatedAt || "");
+      if (!(Number.isFinite(remoteAt) && Number.isFinite(knownAt) && remoteAt > knownAt)) return;
+    }
+
+    let changedPlan = false;
+    const beforeAssignment = state.selectedId ? JSON.stringify(getPlaceAssignment(state.selectedId)) : null;
+
+    if (isPlainObject(remote.plan) || Array.isArray(remote.plan)) {
+      const nextPlan = sharedPlanToLocal(remote.plan, remote.dayCount || state.plan.dayCount);
+      if (remote.dayCount) nextPlan.dayCount = Math.max(nextPlan.dayCount, Number(remote.dayCount) || 14);
+      else nextPlan.dayCount = Math.max(nextPlan.dayCount, Number(state.plan.dayCount) || 14);
+      if (planSignature(nextPlan) !== planSignature(state.plan)) {
+        state.plan = nextPlan;
+        changedPlan = true;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.plan)); } catch (_) {}
+      }
+    }
+
+    let changedItin = false;
+    if (Array.isArray(remote.itineraries)) {
+      const sig = JSON.stringify([remote.itineraries, remote.itineraryRequest || null, remote.itinerariesUpdatedAt || null]);
+      const cur = JSON.stringify([state.itineraries, state.itineraryRequest || null, state.itinerariesUpdatedAt || null]);
+      if (sig !== cur) {
+        state.itineraries = remote.itineraries;
+        state.itineraryRequest = remote.itineraryRequest || null;
+        state.itinerariesUpdatedAt = remote.itinerariesUpdatedAt || null;
+        if (state.itineraryOption >= state.itineraries.length) state.itineraryOption = 0;
+        changedItin = true;
+        cacheItineraries();
+      }
+    }
+
+    if (hasVersion) sync.version = version;
+    if (remote.updatedAt) sync.updatedAt = remote.updatedAt;
+
+    if (changedPlan) refreshAfterPlanSync(beforeAssignment);
+    else if (changedItin) renderPlan();
+  }
+
+  function refreshAfterPlanSync(beforeAssignment) {
+    const planScroll = el.planContent ? el.planContent.scrollTop : 0;
+    updateAll();
+    if (el.planContent) el.planContent.scrollTop = planScroll;
+    // Keep an open experience card in sync if that place's assignment changed.
+    if (isDetailSheetOpen() && state.selectedId && !isReelViewerOpen()) {
+      const after = JSON.stringify(getPlaceAssignment(state.selectedId));
+      if (after !== beforeAssignment) {
+        const top = el.detailScroll.scrollTop;
+        openPlaceDetail(state.selectedId, false);
+        el.detailScroll.scrollTop = top;
+      }
+    }
+  }
+
+  function cacheItineraries() {
+    try {
+      localStorage.setItem(ITIN_CACHE_KEY, JSON.stringify({
+        itineraries: state.itineraries,
+        itineraryRequest: state.itineraryRequest,
+        itinerariesUpdatedAt: state.itinerariesUpdatedAt
+      }));
+    } catch (_) {}
+  }
+
+  function loadCachedItineraries() {
+    try {
+      const raw = localStorage.getItem(ITIN_CACHE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.itineraries)) {
+        state.itineraries = parsed.itineraries;
+        state.itineraryRequest = parsed.itineraryRequest || null;
+        state.itinerariesUpdatedAt = parsed.itinerariesUpdatedAt || null;
+      }
+    } catch (_) {}
+  }
+
+  async function loadStaticItineraries() {
+    try {
+      const res = await fetch("./itineraries.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : data && Array.isArray(data.itineraries) ? data.itineraries : null;
+      if (!list) return;
+      state.itineraries = list;
+      if (data && data.itineraryRequest) state.itineraryRequest = data.itineraryRequest;
+      renderPlan();
+    } catch (_) {
+      // No static itineraries file: keep whatever is cached.
+    }
+  }
+
+  // Same-browser tabs: instant sync through BroadcastChannel + storage events.
+  function broadcastLocalPlan() {
+    if (!sync.channel) return;
+    try {
+      sync.channel.postMessage({ type: "plan", plan: state.plan });
+    } catch (_) {}
+  }
+
+  function adoptLocalPlanFromOtherTab(plan) {
+    if (!isPlainObject(plan)) return;
+    const next = {
+      dayCount: Math.max(14, Number(plan.dayCount) || 14),
+      shortlist: Array.isArray(plan.shortlist) ? plan.shortlist : [],
+      days: isPlainObject(plan.days) ? plan.days : {}
+    };
+    if (planSignature(next) === planSignature(state.plan)) return;
+    const before = state.selectedId ? JSON.stringify(getPlaceAssignment(state.selectedId)) : null;
+    state.plan = next;
+    refreshAfterPlanSync(before);
+  }
+
+  function initSameBrowserSync() {
+    try {
+      if ("BroadcastChannel" in window) {
+        sync.channel = new BroadcastChannel("japan-trip-map-sync");
+        sync.channel.addEventListener("message", (e) => {
+          const msg = e.data || {};
+          if (msg.type === "plan") adoptLocalPlanFromOtherTab(msg.plan);
+          else if (msg.type === "itineraries" && !sync.enabled) {
+            state.itineraries = Array.isArray(msg.itineraries) ? msg.itineraries : state.itineraries;
+            state.itineraryRequest = msg.itineraryRequest || null;
+            renderPlan();
+          } else if (msg.type === "pull" && sync.enabled) {
+            syncPull("broadcast");
+          }
+        });
+      }
+    } catch (_) {
+      sync.channel = null;
+    }
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try { adoptLocalPlanFromOtherTab(JSON.parse(e.newValue)); } catch (_) {}
+      } else if (e.key === ITIN_CACHE_KEY && e.newValue && !sync.enabled) {
+        loadCachedItineraries();
+        renderPlan();
+      }
+    });
+  }
+
+  function maybeMigrateLocalPlan(remote, localBefore) {
+    let migrated = false;
+    try { migrated = localStorage.getItem(SYNC_MIGRATED_KEY) === "1"; } catch (_) {}
+    if (migrated) return;
+    try { localStorage.setItem(SYNC_MIGRATED_KEY, "1"); } catch (_) {}
+    const local = localBefore || readStoredLocalPlan();
+    if (!sharedPlanIsEmpty(remote.plan) || !localPlanHasPlaces(local)) return;
+    // First connect: carry this browser's existing picks into the empty shared plan.
+    const normalized = {
+      shortlist: Array.isArray(local.shortlist) ? local.shortlist : [],
+      days: isPlainObject(local.days) ? local.days : {}
+    };
+    state.plan = {
+      dayCount: Math.max(14, Number(local.dayCount) || 14),
+      shortlist: normalized.shortlist.slice(),
+      days: JSON.parse(JSON.stringify(normalized.days))
+    };
+    refreshAfterPlanSync(null);
+    syncSend({ op: "bulkMerge", plan: localPlanToShared(normalized), dayCount: state.plan.dayCount });
+  }
+
+  function initSharedSync() {
+    loadCachedItineraries();
+    initSameBrowserSync();
+
+    if (!sync.enabled) {
+      loadStaticItineraries();
+      return;
+    }
+
+    (async () => {
+      try {
+        const remote = await syncGet();
+        const version = Number(remote.version);
+        const localBefore = readStoredLocalPlan();
+        applyRemoteState(remote, { initial: true });
+        if (Number.isFinite(version)) sync.version = version;
+        setSyncStatus("live");
+        maybeMigrateLocalPlan(remote, localBefore);
+      } catch (err) {
+        console.warn("Shared sync initial load failed:", err);
+        setSyncStatus("error");
+      }
+    })();
+
+    sync.timer = setInterval(() => {
+      if (document.visibilityState === "visible") syncPull("poll");
+    }, SYNC_POLL_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncPull("visible");
+    });
+    window.addEventListener("focus", () => syncPull("focus"));
+    window.addEventListener("online", () => syncPull("online"));
+  }
+
+  // ==================== MY PLAN: SELECTED / ITINERARIES ====================
+  const itinUi = { noteOpen: false, noteDraft: "", sending: false };
+
+  function setPlanSection(section, pushHistory) {
+    const next = section === "itineraries" ? "itineraries" : "selected";
+    if (state.planSection === next) return;
+    state.planSection = next;
+    renderPlan();
+    if (el.planContent) el.planContent.scrollTop = 0;
+    if (pushHistory !== false) navPush("planSection");
+  }
+
+  function buildPlanSectionBar() {
+    const wrap = document.createElement("div");
+    wrap.className = "plan-section-bar";
+
+    const seg = document.createElement("div");
+    seg.className = "segmented plan-section-toggle";
+    seg.setAttribute("role", "tablist");
+    seg.setAttribute("aria-label", "My Plan sections");
+
+    const selectedCount = getPlanStats().total;
+    const itinCount = Array.isArray(state.itineraries) ? state.itineraries.length : 0;
+    [
+      ["selected", "Selected", selectedCount],
+      ["itineraries", "Itineraries", itinCount]
+    ].forEach(([key, label, count]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.dataset.planSection = key;
+      btn.setAttribute("aria-selected", state.planSection === key ? "true" : "false");
+      btn.setAttribute("aria-pressed", state.planSection === key ? "true" : "false");
+      btn.innerHTML = escapeHtml(label) + ' <span class="plan-section-count">' + count + "</span>";
+      btn.addEventListener("click", () => setPlanSection(key));
+      seg.appendChild(btn);
+    });
+
+    wrap.appendChild(seg);
+    wrap.appendChild(buildSyncPill());
+    return wrap;
+  }
+
+  function formatWhen(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    try {
+      return d.toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      }) + " IST";
+    } catch (_) {
+      return d.toISOString();
+    }
+  }
+
+  function textOf(v) {
+    if (v === null || v === undefined) return "";
+    if (typeof v === "string" || typeof v === "number") return String(v);
+    if (Array.isArray(v)) return v.map(textOf).filter(Boolean).join(" · ");
+    if (isPlainObject(v)) {
+      return Object.values(v).map(textOf).filter(Boolean).join(" · ");
+    }
+    return "";
+  }
+
+  function findPlaceLoose(ref) {
+    if (!ref) return null;
+    if (typeof ref === "object") {
+      if (ref.id && placeById.has(ref.id)) return placeById.get(ref.id);
+      if (ref.placeId && placeById.has(ref.placeId)) return placeById.get(ref.placeId);
+      ref = ref.name || ref.title || "";
+    }
+    const str = String(ref).trim();
+    if (!str) return null;
+    if (placeById.has(str)) return placeById.get(str);
+    const lower = str.toLowerCase();
+    return PLACES.find((p) => String(p.name).toLowerCase() === lower) || null;
+  }
+
+  function stopLabel(ref, place) {
+    if (place) return place.name;
+    if (ref && typeof ref === "object") return ref.name || ref.title || ref.id || ref.placeId || "Stop";
+    return String(ref || "Stop");
+  }
+
+  function renderItineraries() {
+    const root = document.createElement("div");
+    root.className = "itin-view";
+
+    root.appendChild(buildItineraryRequestBar());
+
+    const list = Array.isArray(state.itineraries) ? state.itineraries.filter(isPlainObject) : [];
+    if (!list.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state itin-empty";
+      empty.innerHTML =
+        '<div class="itin-empty-mark" aria-hidden="true">旅</div>' +
+        "<h3>No itineraries yet</h3>" +
+        "<p>Pick your favourite experiences across any device, then request an itinerary—2–3 complete 12–13 day options with best dates, flights, stays, and what to skip will appear here for everyone.</p>";
+      root.appendChild(empty);
+      el.planContent.appendChild(root);
+      return;
+    }
+
+    if (state.itineraryOption >= list.length) state.itineraryOption = 0;
+
+    if (list.length > 1) {
+      const switcher = document.createElement("div");
+      switcher.className = "itin-switcher";
+      switcher.setAttribute("role", "tablist");
+      switcher.setAttribute("aria-label", "Itinerary options");
+      list.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "itin-switch-btn";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", i === state.itineraryOption ? "true" : "false");
+        b.dataset.itinOption = String(i);
+        b.innerHTML = "<span>Option " + (i + 1) + "</span>" +
+          (opt.shortLabel || opt.theme ? "<small>" + escapeHtml(textOf(opt.shortLabel || opt.theme)) + "</small>" : "");
+        b.addEventListener("click", () => {
+          state.itineraryOption = i;
+          renderPlan();
+        });
+        switcher.appendChild(b);
+      });
+      root.appendChild(switcher);
+    }
+
+    root.appendChild(buildItineraryOption(list[state.itineraryOption], state.itineraryOption));
+    el.planContent.appendChild(root);
+  }
+
+  function buildItineraryRequestBar() {
+    const bar = document.createElement("div");
+    bar.className = "itin-request";
+
+    const req = state.itineraryRequest;
+    const pending = req && req.status !== "fulfilled";
+
+    const top = document.createElement("div");
+    top.className = "itin-request-top";
+    const info = document.createElement("div");
+    info.className = "itin-request-info";
+    if (pending) {
+      info.innerHTML = '<strong>Itinerary requested</strong><span>' +
+        escapeHtml(formatWhen(req.requestedAt) || "") +
+        (req.selectedCount !== undefined ? " · " + Number(req.selectedCount) + " selected" : "") +
+        "</span>" + (req.note ? '<em class="itin-request-note">“' + escapeHtml(req.note) + "”</em>" : "");
+    } else {
+      info.innerHTML = "<strong>Shared 12–13 day itineraries</strong><span>Built from everyone's selected experiences</span>";
+    }
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-primary itin-request-btn";
+    btn.id = "itin-request-btn";
+    btn.textContent = pending ? "Update request" : (state.itineraries.length ? "Refresh Itineraries" : "Request Itineraries");
+    btn.setAttribute("aria-expanded", itinUi.noteOpen ? "true" : "false");
+    btn.addEventListener("click", () => {
+      itinUi.noteOpen = !itinUi.noteOpen;
+      renderPlan();
+      if (itinUi.noteOpen) {
+        const ta = document.getElementById("itin-note");
+        if (ta) ta.focus({ preventScroll: true });
+      }
+    });
+    top.append(info, btn);
+    bar.appendChild(top);
+
+    if (itinUi.noteOpen) {
+      const box = document.createElement("div");
+      box.className = "itin-note-box";
+      box.innerHTML =
+        '<label for="itin-note">Anything to keep in mind? <span>(optional)</span></label>' +
+        '<textarea id="itin-note" rows="3" maxlength="600" placeholder="e.g. hotel budget, relaxed pace, must-haves…"></textarea>' +
+        '<div class="itin-note-actions">' +
+        '<button type="button" class="btn-outline" id="itin-note-cancel">Cancel</button>' +
+        '<button type="button" class="btn-primary" id="itin-note-send">Save request</button>' +
+        "</div>";
+      const ta = box.querySelector("textarea");
+      ta.value = itinUi.noteDraft || (pending && req.note) || "";
+      ta.addEventListener("input", () => { itinUi.noteDraft = ta.value; });
+      box.querySelector("#itin-note-cancel").addEventListener("click", () => {
+        itinUi.noteOpen = false;
+        itinUi.noteDraft = "";
+        renderPlan();
+      });
+      box.querySelector("#itin-note-send").addEventListener("click", () => submitItineraryRequest(ta.value.trim()));
+      bar.appendChild(box);
+    }
+
+    const confirm = document.createElement("p");
+    confirm.className = "itin-request-confirm";
+    confirm.id = "itin-request-confirm";
+    confirm.hidden = !itinUi.confirmed;
+    confirm.textContent = itinUi.confirmed || "";
+    bar.appendChild(confirm);
+    return bar;
+  }
+
+  function submitItineraryRequest(note) {
+    const requestedAt = new Date().toISOString();
+    state.itineraryRequest = {
+      requestedAt: requestedAt,
+      note: note || "",
+      selectedCount: getPlanStats().total,
+      status: "pending"
+    };
+    itinUi.noteOpen = false;
+    itinUi.noteDraft = "";
+    itinUi.confirmed = sync.enabled
+      ? "Saved to your shared plan—message Travel to generate 2–3 fresh 12–13 day options."
+      : "Request saved on this device—message Travel to generate 2–3 fresh 12–13 day options. Connect Drive sync to share it with everyone.";
+    cacheItineraries();
+    if (sync.enabled) {
+      syncSend({ op: "requestItinerary", note: note || "", requestedAt: requestedAt });
+    } else if (sync.channel) {
+      try {
+        sync.channel.postMessage({ type: "itineraries", itineraries: state.itineraries, itineraryRequest: state.itineraryRequest });
+      } catch (_) {}
+    }
+    renderPlan();
+  }
+
+  function flightLegHtml(label, leg) {
+    if (!leg) return "";
+    if (typeof leg === "string") {
+      return '<div class="itin-flight-leg"><div class="itin-flight-label">' + escapeHtml(label) + "</div><div>" + escapeHtml(leg) + "</div></div>";
+    }
+    const route = textOf(leg.route || [leg.from, leg.to].filter(Boolean).join(" → "));
+    const meta = [leg.airline, leg.flightNo || leg.flight, leg.stops !== undefined && leg.stops !== "" ? (Number(leg.stops) === 0 ? "Non-stop" : leg.stops + " stop") : "", leg.duration]
+      .map(textOf).filter(Boolean).join(" · ");
+    const times = [leg.date, leg.depart && leg.arrive ? leg.depart + " → " + leg.arrive : (leg.depart || leg.arrive || leg.time)]
+      .map(textOf).filter(Boolean).join(" · ");
+    const fare = textOf(leg.fareInr || leg.fare || leg.price);
+    return '<div class="itin-flight-leg">' +
+      '<div class="itin-flight-label">' + escapeHtml(label) + "</div>" +
+      (route ? '<div class="itin-flight-route">' + escapeHtml(route) + "</div>" : "") +
+      (meta ? '<div class="itin-flight-meta">' + escapeHtml(meta) + "</div>" : "") +
+      (times ? '<div class="itin-flight-meta">' + escapeHtml(times) + "</div>" : "") +
+      (fare ? '<div class="itin-flight-fare">' + escapeHtml(fare) + "</div>" : "") +
+      (leg.note ? '<div class="itin-flight-meta">' + escapeHtml(textOf(leg.note)) + "</div>" : "") +
+      "</div>";
+  }
+
+  function buildItineraryOption(opt, idx) {
+    const card = document.createElement("article");
+    card.className = "itin-option";
+    card.dataset.itinId = opt.id || "option-" + (idx + 1);
+
+    const duration = opt.durationDays || opt.duration;
+    const facts = [
+      ["Dates", textOf(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "))],
+      ["Duration", duration ? (/day/i.test(String(duration)) ? String(duration) : duration + " days") : ""],
+      ["Best for", textOf(opt.bestFor)],
+      ["Est. budget", textOf(opt.budgetInr || opt.budget || opt.estimatedBudgetInr)]
+    ].filter((f) => f[1]);
+
+    const head = document.createElement("header");
+    head.className = "itin-option-head";
+    head.innerHTML =
+      '<div class="itin-option-kicker">Option ' + (idx + 1) + (opt.theme ? " · " + escapeHtml(textOf(opt.theme)) : "") + "</div>" +
+      '<h2 class="itin-option-title">' + escapeHtml(textOf(opt.title) || "Itinerary option " + (idx + 1)) + "</h2>" +
+      (opt.subtitle ? '<p class="itin-option-sub">' + escapeHtml(textOf(opt.subtitle)) + "</p>" : "") +
+      (facts.length
+        ? '<dl class="itin-facts">' + facts.map((f) =>
+            '<div class="itin-fact"><dt>' + escapeHtml(f[0]) + "</dt><dd>" + escapeHtml(f[1]) + "</dd></div>").join("") + "</dl>"
+        : "");
+    card.appendChild(head);
+
+    // Flights
+    const flights = opt.flights || opt.bestFlights;
+    if (flights) {
+      const sec = document.createElement("section");
+      sec.className = "itin-block itin-flights";
+      let inner = '<h3 class="itin-block-title">Best flights</h3>';
+      if (Array.isArray(flights)) {
+        inner += '<div class="itin-flight-grid">' + flights.map((f, i) => flightLegHtml(textOf(f && f.label) || "Flight " + (i + 1), f)).join("") + "</div>";
+      } else if (typeof flights === "object") {
+        inner += '<div class="itin-flight-grid">' +
+          flightLegHtml("Outbound", flights.outbound || flights.out) +
+          flightLegHtml("Return", flights.return || flights.inbound || flights.back) +
+          "</div>";
+        if (flights.note || flights.bookingNote) inner += '<p class="itin-note">' + escapeHtml(textOf(flights.note || flights.bookingNote)) + "</p>";
+        if (flights.totalFareInr) inner += '<p class="itin-note">Approx total: ' + escapeHtml(textOf(flights.totalFareInr)) + "</p>";
+      } else {
+        inner += '<p class="itin-note">' + escapeHtml(String(flights)) + "</p>";
+      }
+      sec.innerHTML = inner;
+      card.appendChild(sec);
+    }
+
+    // Stays
+    const stays = opt.stays || opt.recommendedStays;
+    if (Array.isArray(stays) && stays.length) {
+      const sec = document.createElement("section");
+      sec.className = "itin-block itin-stays";
+      sec.innerHTML = '<h3 class="itin-block-title">Recommended stays</h3>' +
+        '<ul class="itin-stay-list">' + stays.map((s) => {
+          if (!isPlainObject(s)) return "<li>" + escapeHtml(textOf(s)) + "</li>";
+          const nights = s.nights !== undefined ? s.nights + (Number(s.nights) === 1 ? " night" : " nights") : "";
+          const rate = textOf(s.nightlyRateInr || s.nightlyRate || s.rate);
+          return '<li class="itin-stay">' +
+            '<div class="itin-stay-city">' + escapeHtml(textOf(s.city)) + (nights ? '<span>' + escapeHtml(nights) + "</span>" : "") + "</div>" +
+            '<div class="itin-stay-main">' +
+            (s.suggestion || s.hotel || s.name ? '<div class="itin-stay-name">' + escapeHtml(textOf(s.suggestion || s.hotel || s.name)) + "</div>" : "") +
+            (s.neighbourhood || s.neighborhood || s.area ? '<div class="itin-stay-area">' + escapeHtml(textOf(s.neighbourhood || s.neighborhood || s.area)) + "</div>" : "") +
+            (s.note ? '<div class="itin-stay-area">' + escapeHtml(textOf(s.note)) + "</div>" : "") +
+            "</div>" +
+            (rate ? '<div class="itin-stay-rate">' + escapeHtml(rate) + "<small>/ night</small></div>" : "") +
+            "</li>";
+        }).join("") + "</ul>";
+      card.appendChild(sec);
+    }
+
+    // Day by day
+    const days = opt.days || opt.dayByDay || opt.plan;
+    if (Array.isArray(days) && days.length) {
+      const sec = document.createElement("section");
+      sec.className = "itin-block itin-days";
+      sec.innerHTML = '<h3 class="itin-block-title">Day-by-day plan</h3>';
+      days.forEach((d, i) => {
+        const day = isPlainObject(d) ? d : { summary: textOf(d) };
+        const row = document.createElement("div");
+        row.className = "itin-day";
+        const slots = [
+          ["Morning", day.morning],
+          ["Afternoon", day.afternoon],
+          ["Evening", day.evening]
+        ].filter((s) => textOf(s[1]));
+        row.innerHTML =
+          '<div class="itin-day-num"><span>Day</span><strong>' + escapeHtml(String(day.day || i + 1)) + "</strong></div>" +
+          '<div class="itin-day-body">' +
+          '<div class="itin-day-head">' +
+          (day.city ? '<span class="itin-day-city">' + escapeHtml(textOf(day.city)) + "</span>" : "") +
+          (day.date ? '<span class="itin-day-date">' + escapeHtml(textOf(day.date)) + "</span>" : "") +
+          "</div>" +
+          (day.title ? '<div class="itin-day-title">' + escapeHtml(textOf(day.title)) + "</div>" : "") +
+          (day.summary ? '<p class="itin-day-summary">' + escapeHtml(textOf(day.summary)) + "</p>" : "") +
+          slots.map((s) => '<p class="itin-day-slot"><span>' + s[0] + "</span>" + escapeHtml(textOf(s[1])) + "</p>").join("") +
+          "</div>";
+        const stops = day.stops || day.places || day.placeIds;
+        if (Array.isArray(stops) && stops.length) {
+          const chips = document.createElement("div");
+          chips.className = "itin-stops";
+          stops.forEach((ref) => {
+            const place = findPlaceLoose(ref);
+            const chip = document.createElement(place ? "button" : "span");
+            chip.className = "itin-stop-chip" + (place ? " is-link" : "");
+            chip.textContent = stopLabel(ref, place);
+            if (place) {
+              chip.type = "button";
+              chip.dataset.placeId = place.id;
+              chip.addEventListener("click", () => openPlaceDetail(place.id, false));
+            }
+            chips.appendChild(chip);
+          });
+          row.querySelector(".itin-day-body").appendChild(chips);
+        }
+        sec.appendChild(row);
+      });
+      card.appendChild(sec);
+    }
+
+    // What must be skipped
+    const skipped = opt.skipped || opt.skip || opt.whatToSkip;
+    const skipList = Array.isArray(skipped) ? skipped : isPlainObject(skipped) && Array.isArray(skipped.items) ? skipped.items : [];
+    if (skipList.length || (typeof skipped === "string" && skipped)) {
+      const sec = document.createElement("section");
+      sec.className = "itin-block itin-skip";
+      let html = '<h3 class="itin-block-title">What must be skipped &amp; why</h3>';
+      if (isPlainObject(skipped) && skipped.summary) html += '<p class="itin-note">' + escapeHtml(textOf(skipped.summary)) + "</p>";
+      if (skipList.length) {
+        html += '<ul class="itin-skip-list">' + skipList.map((item) => {
+          if (!isPlainObject(item)) {
+            const p = findPlaceLoose(item);
+            return "<li><strong>" + escapeHtml(stopLabel(item, p)) + "</strong></li>";
+          }
+          const p = findPlaceLoose(item.placeId || item.id || item.name);
+          const name = item.name || (p ? p.name : item.placeId || item.id) || "Experience";
+          const reason = textOf(item.reason || item.why);
+          const pid = p ? ' data-place-id="' + escapeHtml(p.id) + '"' : "";
+          return "<li><strong" + (p ? ' class="itin-skip-link"' + pid + ' role="button" tabindex="0"' : "") + ">" + escapeHtml(textOf(name)) + "</strong>" +
+            (reason ? "<span>" + escapeHtml(reason) + "</span>" : "") + "</li>";
+        }).join("") + "</ul>";
+      } else {
+        html += '<p class="itin-note">' + escapeHtml(String(skipped)) + "</p>";
+      }
+      sec.innerHTML = html;
+      sec.querySelectorAll(".itin-skip-link").forEach((n) => {
+        const open = () => openPlaceDetail(n.dataset.placeId, false);
+        n.addEventListener("click", open);
+        n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+      });
+      card.appendChild(sec);
+    }
+
+    const foot = document.createElement("footer");
+    foot.className = "itin-foot";
+    const builtFrom = opt.builtFromCount !== undefined ? opt.builtFromCount : opt.selectedCount;
+    const updated = opt.updatedAt || state.itinerariesUpdatedAt;
+    foot.textContent = [
+      updated ? "Updated " + formatWhen(updated) : "",
+      builtFrom !== undefined && builtFrom !== null ? "Built from " + builtFrom + " selected experience" + (Number(builtFrom) === 1 ? "" : "s") : ""
+    ].filter(Boolean).join(" · ");
+    if (foot.textContent) card.appendChild(foot);
+
+    return card;
+  }
+
   // ==================== BOOT ====================
   syncMapSearch();
+  initSharedSync();
   updateAll();
   applyLayout();
   fitMapToPlaces(PLACES);
