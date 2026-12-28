@@ -1688,6 +1688,7 @@
       });
     });
 
+    resetSheetDragStyles();
     el.filterSheet.classList.remove("is-open");
     el.detailSheet.classList.add("is-open");
     el.backdrop.classList.add("is-open");
@@ -1706,6 +1707,7 @@
   }
 
   function closeSheets() {
+    resetSheetDragStyles();
     el.detailSheet.classList.remove("is-open");
     el.filterSheet.classList.remove("is-open");
     el.backdrop.classList.remove("is-open");
@@ -1720,6 +1722,7 @@
 
   // ==================== FILTER SHEET (MAP) ====================
   function openFilterSheet() {
+    resetSheetDragStyles();
     renderFilterSheetBody();
     el.detailSheet.classList.remove("is-open");
     el.filterSheet.classList.add("is-open");
@@ -2019,6 +2022,212 @@
   el.mapFilterBtn.addEventListener("click", openFilterSheet);
   el.filterClose.addEventListener("click", closeSheets);
   el.detailClose.addEventListener("click", closeSheets);
+  // ==================== SHEET DRAG TO CLOSE ====================
+  // Downward drags on a bottom sheet follow the finger and dismiss past a
+  // threshold; otherwise the sheet springs back. Listeners are non-passive so
+  // a downward drag at the top of the sheet can cancel Chrome's pull-to-refresh.
+  const SHEET_DRAG = {
+    lockPx: 6,          // movement before we decide the gesture direction
+    closePx: 90,        // dragged further than this -> dismiss
+    flickPx: 35,        // minimum travel for a flick to dismiss
+    flickVelocity: 0.45 // px/ms downward
+  };
+  let sheetDrag = null;
+  let sheetCloseTimer = null;
+  let suppressClickUntil = 0;
+
+  function sheetScrollFor(sheet) {
+    return sheet === el.filterSheet ? el.filterScroll : el.detailScroll;
+  }
+
+  function clearSheetDragStyles(sheet) {
+    sheet.classList.remove("is-dragging");
+    sheet.style.transform = "";
+    sheet.style.transition = "";
+  }
+
+  function resetSheetDragStyles() {
+    if (sheetCloseTimer) {
+      clearTimeout(sheetCloseTimer);
+      sheetCloseTimer = null;
+    }
+    clearSheetDragStyles(el.detailSheet);
+    clearSheetDragStyles(el.filterSheet);
+    el.backdrop.style.opacity = "";
+    el.backdrop.style.transition = "";
+  }
+
+  function setSheetDragOffset(sheet, dy) {
+    sheet.style.transform = "translate3d(0, " + dy + "px, 0)";
+    const h = sheet.offsetHeight || window.innerHeight;
+    const fade = Math.max(0, 1 - dy / Math.max(240, h * 0.8));
+    el.backdrop.style.transition = "none";
+    el.backdrop.style.opacity = String(fade);
+  }
+
+  function springSheetBack(sheet) {
+    sheet.classList.remove("is-dragging");
+    sheet.style.transition = "";
+    sheet.style.transform = "";
+    el.backdrop.style.transition = "";
+    el.backdrop.style.opacity = "";
+  }
+
+  function dismissSheetByDrag(sheet, dy) {
+    sheet.classList.remove("is-dragging");
+    sheet.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+    sheet.style.transform = "translate3d(0, " + (sheet.offsetHeight + 24) + "px, 0)";
+    el.backdrop.style.transition = "opacity 0.22s ease";
+    el.backdrop.style.opacity = "0";
+    suppressClickUntil = Date.now() + 400;
+    if (sheetCloseTimer) clearTimeout(sheetCloseTimer);
+    sheetCloseTimer = setTimeout(() => {
+      sheetCloseTimer = null;
+      closeSheets();
+    }, 200);
+  }
+
+  function beginSheetGesture(sheet, x, y, target, kind) {
+    if (isDesktop()) return;
+    if (!sheet.classList.contains("is-open")) return;
+    if (sheetCloseTimer) resetSheetDragStyles();
+    const onClose = !!(target && target.closest && target.closest(".sheet-close"));
+    const onHandle = !onClose && !!(target && target.closest && target.closest(".sheet-handle-bar"));
+    sheetDrag = {
+      sheet,
+      kind,
+      onHandle,
+      ignore: onClose,
+      startX: x,
+      startY: y,
+      samples: [{ y, t: performance.now() }],
+      dy: 0,
+      mode: "pending", // pending | drag | native
+      moved: false
+    };
+  }
+
+  // Returns true when the caller should preventDefault on this move.
+  function moveSheetGesture(x, y, cancelable) {
+    const g = sheetDrag;
+    if (!g || g.ignore) return false;
+    const dx = x - g.startX;
+    const dy = y - g.startY;
+    g.samples.push({ y, t: performance.now() });
+    if (g.samples.length > 12) g.samples.shift();
+
+    if (g.mode === "pending") {
+      if (Math.abs(dx) < SHEET_DRAG.lockPx && Math.abs(dy) < SHEET_DRAG.lockPx) return false;
+      const vertical = Math.abs(dy) > Math.abs(dx);
+      if (!vertical) {
+        g.mode = "native"; // horizontal swipe (e.g. Reels strip) stays native
+        return false;
+      }
+      if (g.onHandle) {
+        if (dy > 0) {
+          g.mode = "drag";
+        } else {
+          g.mode = "native";
+          return false;
+        }
+      } else {
+        const scrollEl = sheetScrollFor(g.sheet);
+        if (dy > 0 && scrollEl.scrollTop <= 0) {
+          g.mode = "drag";
+        } else {
+          g.mode = "native"; // scrolling up, or content already scrolled
+          return false;
+        }
+      }
+      g.sheet.classList.add("is-dragging");
+    }
+
+    if (g.mode !== "drag") return false;
+    g.dy = Math.max(0, dy);
+    g.moved = g.moved || g.dy > SHEET_DRAG.lockPx;
+    setSheetDragOffset(g.sheet, g.dy);
+    return cancelable;
+  }
+
+  function endSheetGesture(cancelled) {
+    const g = sheetDrag;
+    sheetDrag = null;
+    if (!g || g.ignore) return;
+    if (g.mode !== "drag") return;
+    if (g.moved) suppressClickUntil = Date.now() + 350;
+    // Downward velocity over roughly the last 100ms of the gesture.
+    const samples = g.samples;
+    const last = samples[samples.length - 1];
+    let ref = samples[0];
+    for (let i = samples.length - 1; i >= 0; i--) {
+      ref = samples[i];
+      if (last.t - samples[i].t >= 100) break;
+    }
+    const span = last.t - ref.t;
+    const idle = performance.now() - last.t;
+    const velocity = idle > 80 || span <= 0 ? 0 : (last.y - ref.y) / span; // paused before lifting = no flick
+    const shouldClose = !cancelled && (
+      g.dy > SHEET_DRAG.closePx ||
+      (velocity > SHEET_DRAG.flickVelocity && g.dy > SHEET_DRAG.flickPx)
+    );
+    if (shouldClose) dismissSheetByDrag(g.sheet, g.dy);
+    else springSheetBack(g.sheet);
+  }
+
+  function attachSheetDrag(sheet) {
+    sheet.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) {
+        sheetDrag = null;
+        return;
+      }
+      const t = e.touches[0];
+      beginSheetGesture(sheet, t.clientX, t.clientY, e.target, "touch");
+    }, { passive: true });
+
+    sheet.addEventListener("touchmove", (e) => {
+      if (!sheetDrag || sheetDrag.kind !== "touch" || sheetDrag.sheet !== sheet) return;
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (moveSheetGesture(t.clientX, t.clientY, e.cancelable) && e.cancelable) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    sheet.addEventListener("touchend", () => endSheetGesture(false), { passive: true });
+    sheet.addEventListener("touchcancel", () => endSheetGesture(true), { passive: true });
+
+    // Mouse / pen drag on the handle (touch is handled above).
+    const handle = sheet.querySelector(".sheet-handle-bar");
+    handle.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || e.button !== 0) return;
+      beginSheetGesture(sheet, e.clientX, e.clientY, e.target, "pointer");
+      if (sheetDrag && !sheetDrag.ignore) {
+        try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+    });
+    handle.addEventListener("pointermove", (e) => {
+      if (!sheetDrag || sheetDrag.kind !== "pointer" || sheetDrag.sheet !== sheet) return;
+      if (moveSheetGesture(e.clientX, e.clientY, e.cancelable) && e.cancelable) e.preventDefault();
+    });
+    const endPointer = (e) => {
+      if (!sheetDrag || sheetDrag.kind !== "pointer" || sheetDrag.sheet !== sheet) return;
+      endSheetGesture(e.type === "pointercancel");
+    };
+    handle.addEventListener("pointerup", endPointer);
+    handle.addEventListener("pointercancel", endPointer);
+  }
+
+  attachSheetDrag(el.detailSheet);
+  attachSheetDrag(el.filterSheet);
+
+  document.addEventListener("click", (e) => {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+
   el.backdrop.addEventListener("click", closeSheets);
   el.filterReset.addEventListener("click", resetMapFilters);
   el.filterApply.addEventListener("click", () => {
