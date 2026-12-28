@@ -1111,6 +1111,33 @@ missing = [item["id"] for item in P if item["id"] not in TAGS]
 extra = sorted(set(TAGS) - set(ids))
 if missing or extra:
     raise SystemExit(f"tag mismatch missing={missing} extra={extra}")
+# Planner-depth enrichments. Text fields (headline, brief, time, cost, tips) can
+# be overridden, and a hero photo or a reel removal can be set. Coordinates,
+# pins, towns, and types always come from above, and reels can only be removed,
+# never added, so no reel is ever invented here.
+ENRICH_FIELDS = ("headline", "brief", "time", "cost", "tips")
+ENRICH_KEYS = ENRICH_FIELDS + ("hero", "reels_remove")
+enrich_path = Path(__file__).with_name("place_enrichments.json")
+ENRICHMENTS = json.loads(enrich_path.read_text(encoding="utf-8")) if enrich_path.exists() else {}
+unknown = sorted(set(ENRICHMENTS) - set(ids))
+if unknown:
+    raise SystemExit(f"enrichment ids not in places: {unknown}")
+for item in P:
+    for field, value in ENRICHMENTS.get(item["id"], {}).items():
+        if field not in ENRICH_KEYS:
+            raise SystemExit(f"bad enrichment for {item['id']}: {field}")
+        if field == "reels_remove":
+            missing_reels = [u for u in value if u not in item["reels"]]
+            if missing_reels:
+                raise SystemExit(f"reel to remove not found for {item['id']}: {missing_reels}")
+            item["reels"] = [u for u in item["reels"] if u not in value]
+            continue
+        if not isinstance(value, str) or not value.strip():
+            raise SystemExit(f"bad enrichment for {item['id']}: {field}")
+        if field == "hero" and not (Path(__file__).parent / value).exists():
+            raise SystemExit(f"hero image missing for {item['id']}: {value}")
+        item[field] = value
+
 for item in P:
     town, kinds = TAGS[item["id"]]
     bad = [kind for kind in kinds if kind not in KINDS]

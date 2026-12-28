@@ -230,6 +230,8 @@
   }
 
   function getPrimaryThumb(place) {
+    // A Wikimedia Commons hero photo fills in for places with no reel thumbnail.
+    if (place.hero) return place.hero;
     if (!place.reels || !place.reels.length) return null;
     for (const r of place.reels) {
       const code = reelCode(r);
@@ -288,10 +290,29 @@
     return "https://www.google.com/maps/search/?api=1&query=" + query;
   }
 
+  // Headline helpers: the experience headline is the primary title, and the
+  // real place name (plus town/zone) is the secondary line.
+  function placeTitle(place) {
+    return place.headline || place.name;
+  }
+
+  function placeSubtitle(place) {
+    const loc = place.town && place.town !== place.zone
+      ? place.town + " · " + place.zone
+      : place.zone;
+    if (!place.headline || place.headline === place.name) return loc;
+    const name = (place.name || "").toLowerCase();
+    const town = (place.town || "").toLowerCase();
+    // Drop the location when the place name already says it (e.g. "Niijima").
+    if (!loc || name === loc.toLowerCase() || (town && name === town)) return place.name;
+    return place.name + " · " + loc;
+  }
+
   function matchesQuery(place, queryStr) {
     const q = (queryStr || "").trim().toLowerCase();
     if (!q) return true;
     const hay = [
+      place.headline,
       place.name,
       place.brief,
       place.town,
@@ -500,7 +521,7 @@
   for (const place of PLACES) {
     const marker = L.marker([place.lat, place.lng], {
       icon: buildMarkerIcon(place),
-      title: place.name
+      title: placeTitle(place)
     });
     marker.on("click", () => openPlaceDetail(place.id, true));
     markers.set(place.id, marker);
@@ -636,7 +657,7 @@
       thumbDiv.className = "card-thumb";
       const img = document.createElement("img");
       img.src = thumbUrl;
-      img.alt = place.name;
+      img.alt = placeTitle(place);
       img.loading = "lazy";
       thumbDiv.appendChild(img);
     } else {
@@ -652,7 +673,7 @@
 
     const title = document.createElement("h3");
     title.className = "card-title";
-    title.textContent = place.name;
+    title.textContent = placeTitle(place);
 
     const meta = document.createElement("div");
     meta.className = "card-meta";
@@ -660,9 +681,7 @@
     dot.className = "zone-dot";
     dot.style.background = COLORS[place.zone] || "#5b564e";
     const loc = document.createElement("span");
-    loc.textContent = place.town && place.town !== place.zone
-      ? place.town + " · " + place.zone
-      : place.zone;
+    loc.textContent = placeSubtitle(place);
     meta.append(dot, loc);
 
     const brief = document.createElement("p");
@@ -1272,8 +1291,8 @@
         main.type = "button";
         main.className = "day-item-main";
         main.innerHTML =
-          '<div class="day-item-name">' + escapeHtml(place.name) + "</div>" +
-          '<div class="day-item-meta">' + escapeHtml((place.town || place.zone) + (place.time ? " · " + place.time.split(/\.\s+/)[0] : "")) + "</div>";
+          '<div class="day-item-name">' + escapeHtml(placeTitle(place)) + "</div>" +
+          '<div class="day-item-meta">' + escapeHtml(placeSubtitle(place) + (place.time ? " · " + place.time.split(/\.\s+/)[0] : "")) + "</div>";
         main.addEventListener("click", () => openPlaceDetail(place.id, true));
 
         const actions = document.createElement("div");
@@ -1351,8 +1370,8 @@
         main.type = "button";
         main.className = "day-item-main";
         main.innerHTML =
-          '<div class="day-item-name">' + escapeHtml(place.name) + "</div>" +
-          '<div class="day-item-meta">' + escapeHtml(place.town || place.zone) + "</div>";
+          '<div class="day-item-name">' + escapeHtml(placeTitle(place)) + "</div>" +
+          '<div class="day-item-meta">' + escapeHtml(placeSubtitle(place)) + "</div>";
         main.addEventListener("click", () => openPlaceDetail(place.id, true));
 
         const moveSel = document.createElement("select");
@@ -1408,7 +1427,7 @@
     }
 
     const heroHtml = thumbUrl
-      ? '<div class="detail-hero"><img src="' + thumbUrl + '" alt="' + escapeHtml(place.name) + '"><div class="detail-hero-scrim">' +
+      ? '<div class="detail-hero"><img src="' + thumbUrl + '" alt="' + escapeHtml(placeTitle(place)) + '"><div class="detail-hero-scrim">' +
         '<span class="hero-badge"><span class="zone-dot" style="background:' + (COLORS[place.zone] || "#fff") + '"></span>' + escapeHtml(place.zone) + "</span>" +
         (place.pin === "example" ? '<span class="hero-badge hero-badge--example">Example pin</span>' : '<span class="hero-badge">Exact pin</span>') +
         "</div></div>"
@@ -1447,7 +1466,9 @@
       ? '<div class="detail-section"><h3>Nearby on this map</h3><div class="nearby-list">' +
         nearby.map(({ place: np, km }) =>
           '<button type="button" class="nearby-item" data-nearby-id="' + escapeHtml(np.id) + '">' +
-          '<div><div class="nearby-name">' + escapeHtml(np.name) + '</div><div class="nearby-meta">' + escapeHtml((np.town || np.zone) + " · " + (np.types || []).slice(0, 2).join(", ")) + "</div></div>" +
+          '<div><div class="nearby-name">' + escapeHtml(placeTitle(np)) + '</div>' +
+          (np.headline && np.headline !== np.name ? '<div class="nearby-place">' + escapeHtml(np.name) + '</div>' : "") +
+          '<div class="nearby-meta">' + escapeHtml((np.town || np.zone) + " · " + (np.types || []).slice(0, 2).join(", ")) + "</div></div>" +
           '<span class="nearby-dist">' + formatDist(km) + "</span></button>"
         ).join("") +
         "</div></div>"
@@ -1455,7 +1476,8 @@
 
     el.detailScroll.innerHTML =
       heroHtml +
-      '<h2 class="detail-title">' + escapeHtml(place.name) + "</h2>" +
+      '<h2 class="detail-title">' + escapeHtml(placeTitle(place)) + "</h2>" +
+      (place.headline && place.headline !== place.name ? '<div class="detail-place">' + escapeHtml(place.name) + "</div>" : "") +
       '<div class="detail-subtitle">' +
       "<span>" + escapeHtml(place.town && place.town !== place.zone ? place.town + ", " + place.zone : place.zone) + "</span>" +
       (tagsHtml ? "<span>·</span>" + tagsHtml : "") +
