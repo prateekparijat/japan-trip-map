@@ -3921,23 +3921,52 @@ window.PLACES = [
     "lat": 36.2576,
     "lng": 136.9062,
     "pin": "exact",
-    "brief": "See the thatched-village landscape of Shirakawa-go, with steep gassho-zukuri farmhouses, and Gokayama in the same valley.",
-    "time": "2–3 hours on site, plus the bus from Takayama or Kanazawa.",
-    "cost": "Free to walk. The viewpoint shuttle is ¥300 one way for adults. Gassho houses are ¥300–400 a person, and the folk park is ¥800.",
-    "tips": "Best as a day trip from Takayama or Kanazawa. Book the highway bus ahead in busy seasons. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
+    "brief": "Walk through Ogimachi, the heart of Shirakawa-go, among steep thatched gassho-zukuri farmhouses set between rice fields and forest in the Japanese Alps, step inside a centuries-old farmhouse, and look down on the whole village from the Shiroyama viewpoint. It is a UNESCO World Heritage village, listed with nearby Gokayama.",
+    "time": "2–3 hours on site, plus the bus: about 50 minutes from Takayama or about 1 h 15 min from Kanazawa.",
+    "cost": "Free to walk. Highway bus ¥2,900 one way from Takayama or Kanazawa (from December 2026). The viewpoint shuttle is ¥300 one way for adults. Gassho houses are ¥300–400 a person, and the folk park is ¥800.",
+    "tips": "Best as a day trip from Takayama or Kanazawa, or with a night in a gassho-zukuri farmhouse. From 1 December 2026 every Kanazawa bus needs a reservation, and some Takayama runs do too, so book ahead. The last buses back leave at about 17:30. Residents still live here: do not enter homes or fields, and no drones. The viewpoint shuttle is ¥300 each way, or walk up in about 15–20 minutes. The pin is Ogimachi.",
     "reels": [
       "https://www.instagram.com/reel/DYozlnStOG7/",
-      "https://www.instagram.com/reel/DUSDQUaEuvS/"
+      "https://www.instagram.com/reel/DUSDQUaEuvS/",
+      "https://www.youtube.com/watch?v=eEUMwDwUkWM",
+      "https://www.youtube.com/watch?v=usMHfzbYD1s"
     ],
-    "headline": "See steep thatched farmhouses in a mountain village",
+    "headline": "Walk among steep thatched farmhouses in a UNESCO mountain village",
     "hero": "thumbs/hero-shirakawa-go.jpg",
     "spring_tag": "Cool / Lingering Snow",
-    "spring_note": "Shirakawa-go can still have snow in late March, melting into April, and the village is chilly. Spring is quieter than the winter light-up season. Bring warm layers and shoes with grip.",
+    "spring_note": "Late March is snowmelt season in Shirakawa-go, with snow-dusted peaks behind the dark thatched roofs and snow still lying in patches around the village, melting into April. Paths can be slushy or muddy, so wear waterproof shoes with grip. Days are crisp, often around 2–12°C. It is far quieter than the winter light-up season, and the Shiroyama viewpoint is open. Cherry blossoms come later here, usually in April.",
     "town": "Shirakawa-go",
     "types": [
       "Culture",
       "Nature",
       "Sights"
+    ]
+  },
+  {
+    "id": "shima-onsen",
+    "zone": "Gunma",
+    "name": "Shima Onsen",
+    "lat": 36.6864,
+    "lng": 138.7738,
+    "pin": "exact",
+    "brief": "Wander a retro mountain hot-spring town in Gunma, cross the vermilion bridge in front of the wooden Sekizenkan ryokan, often linked to Spirited Away, and soak in old bathhouses fed by mountain springs. Upstream, the Shima River and Lake Okushima glow a vivid cobalt \"Shima Blue\".",
+    "time": "Overnight is best, with an evening and morning soak. A long day trip from Tokyo is possible: limited express from Ueno or Takasaki to Nakanojo, then a local bus of about 30 minutes. Lake Okushima is about 40 minutes by bus from Nakanojo.",
+    "cost": "Walking the town and the riverside is free. Sekizenkan's Genroku-no-yu day bath is adult ¥1,500 (10:00–17:30, last entry 17:00), including a face towel. Ryokan stays extra.",
+    "tips": "Sekizenkan's main building and its red bridge over the river are the classic photo. Day visitors can bathe in the historic Genroku-no-yu, an Important Cultural Property, but not in the guest-only baths. The link to Spirited Away is widely repeated but not officially confirmed by Studio Ghibli. For Lake Okushima, check the bus times, as services up the valley are limited. The pin is Sekizenkan.",
+    "reels": [
+      "https://www.youtube.com/watch?v=nzhVyFZwVCk",
+      "https://www.youtube.com/watch?v=BGJKRYsUIfQ"
+    ],
+    "headline": "Soak in a retro onsen town by the Spirited Away red bridge",
+    "hero": "thumbs/hero-shima-onsen.jpg",
+    "spring_tag": "Cool / Lingering Snow",
+    "spring_note": "Shima Onsen sits at about 700 m, so late March and early April bring crisp mountain air, possible snow on the higher ridges, and steam rising from outdoor rotenburo baths. Spring snowmelt makes the cobalt \"Shima Blue\" of the Shima River and Lake Okushima especially vivid. It is a quieter shoulder season before Golden Week, and cherry blossoms usually arrive later, around mid to late April. Bring warm layers.",
+    "town": "Shima Onsen",
+    "types": [
+      "Stays",
+      "Local life",
+      "Nature",
+      "Culture"
     ]
   },
   {

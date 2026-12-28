@@ -74,3 +74,9 @@ These 21 headline photos were added for places that lost all of their reel thumb
 | usj | [Universal Studios Japan entrance.jpg](https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan_entrance.jpg) | Csiiiyu | CC BY-SA 4.0 |
 | yokogawa | [Yokogawa Station South Exit 2025 02 26.jpg](https://commons.wikimedia.org/wiki/File:Yokogawa_Station_South_Exit_2025_02_26.jpg) | Ricekun | CC BY 4.0 |
 | yudanaka | [Yudanaka Onsen01n4272.jpg](https://commons.wikimedia.org/wiki/File:Yudanaka_Onsen01n4272.jpg) | 663highland | CC BY 2.5 |
+
+## Added with Shima Onsen
+
+| Place | File | Author | License |
+| --- | --- | --- | --- |
+| shima-onsen | [積善館本館 中之条 2013 (9994399714).jpg](https://commons.wikimedia.org/wiki/File:%E7%A9%8D%E5%96%84%E9%A4%A8%E6%9C%AC%E9%A4%A8_%E4%B8%AD%E4%B9%8B%E6%9D%A1_2013_(9994399714).jpg) | Kentaro Ohno | CC BY 2.0 |
