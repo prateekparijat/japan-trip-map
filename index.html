@@ -3,750 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Japan trip map</title>
-  <meta name="description" content="A shareable map of Japan trip options, with time, cost, tips, and Instagram Reels where a public caption matched the place.">
-  <meta property="og:title" content="Japan trip map">
-  <meta property="og:description" content="Travel options on a map of Japan. Open a zone or a single place from the link.">
+  <title>Japan Trip Map — Itinerary Planner</title>
+  <meta name="description" content="A mobile-first interactive map and day-by-day itinerary planner for Japan, with time, cost, traveler tips, and Instagram Reels.">
+  <meta property="og:title" content="Japan Trip Map — Itinerary Planner">
+  <meta property="og:description" content="Explore 180 Japan spots on a map and organize your day-by-day itinerary.">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c84b31'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23faf8f4'/%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@380;520;640&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c1915;
-      --muted: #5e574e;
-      --line: #e4ddd2;
-      --paper: #f6f1e8;
-      --card: #fffdf8;
-      --tokyo: #c45c26;
-      --osaka: #1f6f6a;
-      --hiroshima: #8c3a4b;
-      --nagano: #3d6b3a;
-      --miyagi: #2f5278;
-      --kyoto: #7a3e5c;
-      --nara: #a67c2d;
-      --fuji: #2a5f8a;
-      --nikko: #3d6b54;
-      --tochigi: #8a6232;
-      --kamakura: #c4784a;
-      --gifu: #6b7a3a;
-      --wakayama: #2f6b5a;
-      --hyogo: #5c4a7a;
-      --naoshima: #a84858;
-      --okinawa: #1f8a94;
-      --hokkaido: #4a6488;
-      --fukuoka: #8c4a32;
-      --shiga: #5a7a55;
-      --shadow: 0 16px 40px rgba(40, 28, 16, 0.12);
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
-    body {
-      font-family: Outfit, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
-    }
-    #map { position: absolute; inset: 0; }
-    .leaflet-container { background: #d7e3ea; font-family: Outfit, sans-serif; }
-    .panel {
-      position: absolute;
-      z-index: 500;
-      top: 14px;
-      left: 14px;
-      bottom: 14px;
-      width: min(400px, calc(100vw - 28px));
-      display: flex;
-      flex-direction: column;
-      background: rgba(255, 253, 248, 0.96);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .handle {
-      display: none;
-      width: 100%;
-      border: 0;
-      background: transparent;
-      padding: 8px 0 2px;
-      cursor: pointer;
-    }
-    .handle span {
-      display: block;
-      width: 42px;
-      height: 5px;
-      margin: 0 auto;
-      border-radius: 999px;
-      background: #d5cdc2;
-    }
-    header { padding: 16px 16px 10px; }
-    h1 {
-      font-family: Fraunces, serif;
-      font-size: 28px;
-      line-height: 1;
-      margin: 0 0 6px;
-      font-weight: 560;
-    }
-    .sub { margin: 0; color: var(--muted); font-size: 13.5px; }
-    .search {
-      margin: 12px 16px 0;
-      width: calc(100% - 32px);
-      border: 1px solid var(--line);
-      background: white;
-      border-radius: 999px;
-      padding: 10px 14px;
-      font: inherit;
-      font-size: 15px;
-    }
-    .zones {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      padding: 10px 16px 8px;
-    }
-    .zones button, .share, .back {
-      border: 1px solid var(--line);
-      background: white;
-      border-radius: 999px;
-      padding: 6px 10px;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .zones button[aria-pressed="true"] { color: white; border-color: transparent; }
-    .zones button[data-zone="all"][aria-pressed="true"] { background: var(--ink); }
-    .zones button[data-zone="Tokyo"][aria-pressed="true"] { background: var(--tokyo); }
-    .zones button[data-zone="Osaka"][aria-pressed="true"] { background: var(--osaka); }
-    .zones button[data-zone="Hiroshima"][aria-pressed="true"] { background: var(--hiroshima); }
-    .zones button[data-zone="Nagano"][aria-pressed="true"] { background: var(--nagano); }
-    .zones button[data-zone="Miyagi"][aria-pressed="true"] { background: var(--miyagi); }
-    .zones button[data-zone="Kyoto"][aria-pressed="true"] { background: var(--kyoto); }
-    .zones button[data-zone="Nara"][aria-pressed="true"] { background: var(--nara); }
-    .zones button[data-zone="Fuji"][aria-pressed="true"] { background: var(--fuji); }
-    .zones button[data-zone="Nikko"][aria-pressed="true"] { background: var(--nikko); }
-    .zones button[data-zone="Tochigi"][aria-pressed="true"] { background: var(--tochigi); }
-    .zones button[data-zone="Kamakura"][aria-pressed="true"] { background: var(--kamakura); }
-    .zones button[data-zone="Gifu"][aria-pressed="true"] { background: var(--gifu); }
-    .zones button[data-zone="Wakayama"][aria-pressed="true"] { background: var(--wakayama); }
-    .zones button[data-zone="Hyogo"][aria-pressed="true"] { background: var(--hyogo); }
-    .zones button[data-zone="Naoshima"][aria-pressed="true"] { background: var(--naoshima); }
-    .zones button[data-zone="Okinawa"][aria-pressed="true"] { background: var(--okinawa); }
-    .zones button[data-zone="Hokkaido"][aria-pressed="true"] { background: var(--hokkaido); }
-    .zones button[data-zone="Fukuoka"][aria-pressed="true"] { background: var(--fukuoka); }
-    .zones button[data-zone="Shiga"][aria-pressed="true"] { background: var(--shiga); }
-    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 16px 0; }
-    .modes button {
-      border: 1px solid var(--line);
-      background: white;
-      border-radius: 999px;
-      padding: 8px 12px;
-      font: inherit;
-      font-size: 15px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .modes button[aria-pressed="true"] { background: var(--ink); color: white; border-color: transparent; }
-    .filters { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 0; }
-    .filters select[hidden] { display: none; }
-    .filters select {
-      width: 100%;
-      border: 1px solid var(--line);
-      background: white;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font: inherit;
-      font-size: 16px;
-      color: var(--ink);
-    }
-    .area-note { margin: 0; color: var(--muted); font-size: 13px; }
-    .area-note button {
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      text-decoration: underline;
-      cursor: pointer;
-      padding: 0;
-    }
-    .type-head {
-      margin: 12px 8px 2px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .count { padding: 8px 16px; color: var(--muted); font-size: 12px; }
-    .list, .detail { flex: 1; min-height: 0; }
-    .list { overflow: auto; padding: 0 8px 12px; }
-    .place-btn {
-      width: 100%;
-      text-align: left;
-      border: 0;
-      background: transparent;
-      border-radius: 12px;
-      padding: 10px 8px;
-      cursor: pointer;
-      display: grid;
-      grid-template-columns: 10px 1fr;
-      gap: 10px;
-      align-items: start;
-    }
-    .place-btn:hover, .place-btn[aria-current="true"] { background: #efe7da; }
-    .place-btn { min-height: 48px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
-    .place-btn strong { display: block; font-size: 15px; font-weight: 560; }
-    .place-btn span { color: var(--muted); font-size: 12.5px; }
-    .detail { display: none; overflow: auto; padding: 4px 16px 18px; -webkit-overflow-scrolling: touch; }
-    .panel.show-detail .list, .panel.show-detail .count { display: none; }
-    .panel.show-detail .detail { display: block; }
-    .detail h2 {
-      font-family: Fraunces, serif;
-      font-size: 28px;
-      line-height: 1.1;
-      margin: 8px 0 6px;
-      font-weight: 560;
-    }
-    .meta { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
-    .detail h3 {
-      margin: 14px 0 4px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .detail p { margin: 0; font-size: 15px; line-height: 1.45; }
-    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .gallery a { display: block; }
-    .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #efe7da; }
-    .reels { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .reels a { color: #1d4e89; display: flex; flex-direction: column; gap: 4px; font-size: 13px; text-decoration: none; }
-    .reels img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #efe7da; }
-    .note { margin-top: 12px; color: var(--muted); font-size: 12.5px; }
-    .row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
-    .pin {
-      width: 18px; height: 18px; border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      border: 2px solid white;
-      box-shadow: 0 1px 4px rgba(0,0,0,.35);
-    }
-    .leaflet-popup-content { margin: 10px 12px; font-size: 14px; }
-    .leaflet-popup-content strong { font-family: Fraunces, serif; }
-    @media (max-width: 760px) {
-      .handle { display: block; }
-      .panel {
-        top: auto;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        width: 100%;
-        height: 50dvh;
-        border-radius: 20px 20px 0 0;
-        padding-bottom: env(safe-area-inset-bottom);
-      }
-      .panel.show-detail { height: 86dvh; }
-      .panel.sheet-peek {
-        height: calc(112px + env(safe-area-inset-bottom));
-      }
-      .panel.sheet-peek .search,
-      .panel.sheet-peek .modes,
-      .panel.sheet-peek .filters,
-      .panel.sheet-peek .list,
-      .panel.sheet-peek .detail,
-      .panel.sheet-peek .sub { display: none; }
-      .panel.sheet-peek header { padding-top: 0; padding-bottom: 8px; }
-      .panel.sheet-peek h1 { font-size: 20px; margin: 0; }
-      .panel.show-detail header,
-      .panel.show-detail .search,
-      .panel.show-detail .modes,
-      .panel.show-detail .filters,
-      .panel.show-detail .count { display: none; }
-      header { padding: 2px 16px 6px; }
-      h1 { font-size: 22px; }
-      .sub { display: none; }
-      .search {
-        font-size: 16px;
-        margin-top: 6px;
-        padding: 12px 14px;
-      }
-      .share, .back {
-        flex: 0 0 auto;
-        min-height: 40px;
-        padding: 8px 14px;
-        font-size: 15px;
-      }
-      .leaflet-bottom { bottom: var(--sheet-h, 50dvh); }
-      .leaflet-control-attribution { max-width: calc(100vw - 24px); font-size: 10px; white-space: normal; }
-      .leaflet-top.leaflet-right { top: calc(10px + env(safe-area-inset-top)); }
-      .detail .row { position: sticky; top: 0; background: rgba(255, 253, 248, 0.96); padding: 8px 0; z-index: 1; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="map"></div>
-  <aside class="panel" id="panel">
-    <button class="handle" id="peek" type="button" aria-label="Show or hide the place list"><span></span></button>
-    <header>
-      <h1>Japan trip map</h1>
-      <p class="sub">Switch between the map and experience types. Seven areas, then the towns inside the one you pick.</p>
-    </header>
-    <input class="search" id="q" type="search" placeholder="Search a place, food, or neighbourhood" aria-label="Search places">
-    <div class="modes">
-      <button type="button" id="mode-map" aria-pressed="true">Map</button>
-      <button type="button" id="mode-types" aria-pressed="false">Types</button>
-    </div>
-    <div class="filters">
-      <select id="zone" aria-label="Area"></select>
-      <select id="town" aria-label="Town" hidden></select>
-      <select id="kind" aria-label="Experience type"></select>
-    </div>
-    <div class="count" id="count"></div>
-    <div class="list" id="list"></div>
-    <article class="detail" id="detail" hidden></article>
-  </aside>
+  <div class="app">
+    <!-- ==================== MAP STAGE ==================== -->
+    <main class="map-stage" aria-label="Interactive map of Japan">
+      <div id="map"></div>
+
+      <!-- Floating Top Controls -->
+      <div class="map-top-bar">
+        <div class="search-row">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input id="map-search" type="search" placeholder="Search places, food, towns…" aria-label="Search places">
+            <button type="button" class="search-clear" id="map-search-clear" aria-label="Clear search" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+          <button type="button" class="filter-trigger" id="map-filter-btn" aria-label="Open filters">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
+            <span class="filter-badge" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="area-pills" id="map-area-pills" role="group" aria-label="Filter by region"></div>
+
+        <div class="day-focus-banner" id="day-focus-banner" hidden>
+          <span id="day-focus-text">Day 1</span>
+          <button type="button" class="day-focus-clear" id="day-focus-clear">Show all</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Left Count Pill -->
+      <div class="map-count-pill" id="map-count-pill" aria-live="polite">180 places</div>
+
+      <!-- Bottom-Right Floating Actions -->
+      <div class="map-fabs">
+        <button type="button" class="map-fab" id="fab-plan-toggle" aria-label="Toggle My Plan pins">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>My Plan</span>
+        </button>
+        <button type="button" class="map-fab map-fab--icon" id="fab-fit" aria-label="Fit map to visible places" title="Fit map to visible places">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== EXPLORE PANE ==================== -->
+    <section class="view-pane" id="explore-pane" aria-label="Explore places" hidden>
+      <div class="desktop-sidebar-tabs" role="tablist">
+        <button type="button" class="desktop-tab-btn" data-desktop-tab="explore" role="tab" aria-selected="true">Explore</button>
+        <button type="button" class="desktop-tab-btn" data-desktop-tab="plan" role="tab" aria-selected="false">
+          <span>My Plan</span>
+          <span class="filter-badge" id="desktop-plan-badge" hidden>0</span>
+        </button>
+      </div>
+
+      <header class="view-header">
+        <div class="view-header-top">
+          <h1 class="view-title">Japan Trip</h1>
+          <span class="view-subtitle" id="explore-count">180 places</span>
+        </div>
+        <div class="explore-controls">
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input id="explore-search" type="search" placeholder="Search places, food, towns…" aria-label="Search places in list">
+              <button type="button" class="search-clear" id="explore-search-clear" aria-label="Clear search" hidden>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+            <button type="button" class="filter-trigger" id="explore-filter-btn" aria-label="Open filters">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
+              <span class="filter-badge" hidden>0</span>
+            </button>
+          </div>
+          <div class="area-pills" id="explore-area-pills" role="group" aria-label="Filter by region"></div>
+          <div class="explore-toolbar">
+            <span class="view-subtitle">Group by</span>
+            <div class="segmented" role="group" aria-label="Group places by">
+              <button type="button" id="group-area" aria-pressed="true">Area</button>
+              <button type="button" id="group-type" aria-pressed="false">Type</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="view-scroll" id="explore-list"></div>
+    </section>
+
+    <!-- ==================== MY PLAN PANE ==================== -->
+    <section class="view-pane" id="plan-pane" aria-label="My itinerary plan" hidden>
+      <div class="desktop-sidebar-tabs" role="tablist">
+        <button type="button" class="desktop-tab-btn" data-desktop-tab="explore" role="tab" aria-selected="false">Explore</button>
+        <button type="button" class="desktop-tab-btn" data-desktop-tab="plan" role="tab" aria-selected="true">My Plan</button>
+      </div>
+
+      <header class="view-header">
+        <div class="view-header-top">
+          <h1 class="view-title">My Plan</h1>
+          <div class="plan-actions-row">
+            <button type="button" class="btn-outline" id="plan-copy-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy</span>
+            </button>
+            <button type="button" class="btn-outline" id="plan-export-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span>JSON</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="view-scroll" id="plan-content"></div>
+    </section>
+
+    <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+    <nav class="bottom-nav" role="tablist" aria-label="Main navigation">
+      <button type="button" class="nav-tab" data-tab="map" role="tab" aria-selected="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+        <span>Map</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="explore" role="tab" aria-selected="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span>Explore</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="plan" role="tab" aria-selected="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>My Plan</span>
+        <span class="nav-badge" id="nav-plan-badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <!-- ==================== SHEET BACKDROP ==================== -->
+    <div class="sheet-backdrop" id="sheet-backdrop"></div>
+
+    <!-- ==================== PLACE DETAIL SHEET ==================== -->
+    <aside class="bottom-sheet" id="detail-sheet" role="dialog" aria-modal="true" aria-label="Place details">
+      <div class="sheet-handle-bar">
+        <span class="sheet-handle"></span>
+        <button type="button" class="sheet-close" id="detail-close" aria-label="Close place details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="sheet-scroll" id="detail-scroll"></div>
+    </aside>
+
+    <!-- ==================== FILTER SHEET ==================== -->
+    <aside class="bottom-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Filter places">
+      <div class="sheet-handle-bar">
+        <span class="sheet-handle"></span>
+        <button type="button" class="sheet-close" id="filter-close" aria-label="Close filters">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="sheet-scroll" id="filter-scroll"></div>
+      <div class="filter-footer">
+        <button type="button" class="btn-outline" id="filter-reset">Reset</button>
+        <button type="button" class="btn-primary" id="filter-apply">Show places</button>
+      </div>
+    </aside>
+
+    <!-- ==================== TOAST ==================== -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
-  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script src="places.js"></script>
-  <script src="photos.js"></script>
-  <script>
-    const ZONES = ["Tokyo", "Osaka", "Kyoto", "Nara", "Hyogo", "Hiroshima", "Wakayama", "Naoshima", "Nagano", "Gifu", "Fuji", "Nikko", "Kamakura", "Tochigi", "Miyagi", "Hokkaido", "Okinawa", "Fukuoka", "Shiga"];
-    const COLORS = {
-      Tokyo: "#c45c26", Osaka: "#1f6f6a", Hiroshima: "#8c3a4b", Nagano: "#3d6b3a", Miyagi: "#2f5278",
-      Kyoto: "#7a3e5c", Nara: "#a67c2d", Fuji: "#2a5f8a", Nikko: "#3d6b54", Tochigi: "#8a6232",
-      Kamakura: "#c4784a", Gifu: "#6b7a3a", Wakayama: "#2f6b5a", Hyogo: "#5c4a7a", Naoshima: "#a84858",
-      Okinawa: "#1f8a94", Hokkaido: "#4a6488", Fukuoka: "#8c4a32", Shiga: "#5a7a55"
-    };
-    const AREAS = [
-      { id: "tokyo", label: "Tokyo and nearby", zones: ["Tokyo", "Kamakura", "Nikko", "Tochigi", "Fuji"] },
-      { id: "kyoto", label: "Kyoto", zones: ["Kyoto"] },
-      { id: "osaka", label: "Osaka and nearby", zones: ["Osaka", "Nara", "Hyogo", "Wakayama"] },
-      { id: "hiroshima", label: "Hiroshima and nearby", zones: ["Hiroshima", "Naoshima"] },
-      { id: "nagano", label: "Nagano and nearby", zones: ["Nagano", "Gifu"] },
-      { id: "miyagi", label: "Miyagi", zones: ["Miyagi"] },
-      { id: "other", label: "Other", zones: ["Hokkaido", "Okinawa", "Fukuoka", "Shiga"] },
-    ];
-    const KINDS = ["Nature", "Animals", "Culture", "Local life", "Food", "Stays", "Shopping", "Getting around", "Sights"];
-    const places = window.PLACES;
-    let mode = "map";
-    let zone = "all";
-    let town = "all";
-    let kind = "all";
-    let selected = null;
-
-    const map = L.map("map", { zoomControl: false, maxZoom: 18, minZoom: 4 }).setView([36.4, 138.2], 6);
-    L.control.zoom({ position: "topright" }).addTo(map);
-    try {
-      L.maplibreGL({
-        style: "https://tiles.openfreemap.org/styles/positron",
-        attributionControl: {
-          customAttribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-        }
-      }).addTo(map);
-    } catch (err) {
-      console.error(err);
-    }
-
-    const cluster = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 42,
-      spiderfyOnMaxZoom: true
-    });
-    const markers = new Map();
-    for (const place of places) {
-      const icon = L.divIcon({
-        className: "",
-        html: `<div class="pin" style="background:${COLORS[place.zone] || "#5e574e"}"></div>`,
-        iconSize: [18, 18],
-        iconAnchor: [9, 16]
-      });
-      const marker = L.marker([place.lat, place.lng], { icon, title: place.name });
-      marker.bindPopup(`<strong>${place.name}</strong><br>${place.zone}`);
-      marker.on("click", () => openPlace(place.id, false));
-      markers.set(place.id, marker);
-      cluster.addLayer(marker);
-    }
-    map.addLayer(cluster);
-
-    const listEl = document.getElementById("list");
-    const detailEl = document.getElementById("detail");
-    const panel = document.getElementById("panel");
-    const q = document.getElementById("q");
-    const peekBtn = document.getElementById("peek");
-    const zoneSelect = document.getElementById("zone");
-    const townSelect = document.getElementById("town");
-    const kindSelect = document.getElementById("kind");
-    const modeMap = document.getElementById("mode-map");
-    const modeTypes = document.getElementById("mode-types");
-    fillFilters();
-    modeMap.addEventListener("click", () => setMode("map"));
-    modeTypes.addEventListener("click", () => setMode("types"));
-    zoneSelect.addEventListener("change", () => {
-      zone = zoneSelect.value;
-      town = "all";
-      fillTowns();
-      closeDetail();
-      setFilterHash();
-      renderList();
-      fitVisible();
-    });
-    townSelect.addEventListener("change", () => {
-      town = townSelect.value;
-      closeDetail();
-      setFilterHash();
-      renderList();
-      fitVisible();
-    });
-    kindSelect.addEventListener("change", () => {
-      kind = kindSelect.value;
-      closeDetail();
-      renderList();
-      fitVisible();
-    });
-    q.addEventListener("input", renderList);
-    peekBtn.addEventListener("click", () => {
-      panel.classList.toggle("sheet-peek");
-      applySheet();
-    });
-
-    function mobile() {
-      return window.matchMedia("(max-width: 760px)").matches;
-    }
-
-    function sheetHeight() {
-      if (!mobile()) return 0;
-      if (panel.classList.contains("sheet-peek")) return 112;
-      if (panel.classList.contains("show-detail")) return Math.round(window.innerHeight * 0.86);
-      return Math.round(window.innerHeight * 0.5);
-    }
-
-    function applySheet() {
-      document.documentElement.style.setProperty("--sheet-h", sheetHeight() + "px");
-      setTimeout(() => map.invalidateSize(), 60);
-    }
-
-    function mapPad() {
-      if (!mobile()) return { paddingTopLeft: [430, 24], paddingBottomRight: [24, 40] };
-      return { paddingTopLeft: [16, 72], paddingBottomRight: [16, sheetHeight() + 72] };
-    }
-
-    function focusPlace(latlng) {
-      const zoom = Math.max(map.getZoom(), 13);
-      if (!mobile()) {
-        map.flyTo(latlng, zoom, { duration: 0.45 });
-        return;
-      }
-      const point = map.project(latlng, zoom);
-      point.y += sheetHeight() / 2;
-      map.flyTo(map.unproject(point, zoom), zoom, { duration: 0.45 });
-    }
-
-    function townKey(place) {
-      return place.town || "__none__";
-    }
-
-    function areaById(id) {
-      return AREAS.find((area) => area.id === id) || null;
-    }
-
-    function areaForZone(name) {
-      return AREAS.find((area) => area.zones.includes(name)) || null;
-    }
-
-    function fillFilters() {
-      zoneSelect.innerHTML = "";
-      for (const [value, label] of [["all", "All areas"], ...AREAS.map((area) => [area.id, area.label])]) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = label;
-        zoneSelect.appendChild(option);
-      }
-      kindSelect.innerHTML = "";
-      for (const [value, label] of [["all", "All types"], ...KINDS.map((name) => [name, name])]) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = label;
-        kindSelect.appendChild(option);
-      }
-      fillTowns();
-    }
-
-    function fillTowns() {
-      const allowed = areaById(zone);
-      const names = [...new Set(places.filter((place) => allowed && allowed.zones.includes(place.zone)).map(townKey))];
-      names.sort((a, b) => a.localeCompare(b));
-      const show = zone !== "all" && names.length > 1;
-      townSelect.hidden = !show;
-      townSelect.innerHTML = "";
-      if (!show) {
-        town = "all";
-        return;
-      }
-      if (!names.includes(town)) town = "all";
-      for (const [value, label] of [["all", "All towns"], ...names.map((name) => [name, name === "__none__" ? "Not one town" : name])]) {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = label;
-        townSelect.appendChild(option);
-      }
-      townSelect.value = town;
-    }
-
-    function setFilterHash() {
-      let hash = "";
-      if (zone !== "all") {
-        hash = "#area/" + zone;
-        if (town !== "all") hash += "/" + encodeURIComponent(town === "__none__" ? "_" : town);
-      }
-      history.replaceState(null, "", location.pathname + location.search + hash);
-    }
-
-    function placeLine(place) {
-      const bits = [place.town || "Not one town", (place.types || []).join(", ")];
-      if (place.pin === "example") bits.push("example pin");
-      return bits.join(" · ");
-    }
-
-    function matches(place) {
-      const allowed = areaById(zone);
-      if (allowed && !allowed.zones.includes(place.zone)) return false;
-      if (town !== "all" && townKey(place) !== town) return false;
-      if (mode === "map" && kind !== "all" && !(place.types || []).includes(kind)) return false;
-      const query = q.value.trim().toLowerCase();
-      if (!query) return true;
-      return (place.name + " " + place.brief + " " + place.town + " " + (place.types || []).join(" ")).toLowerCase().includes(query);
-    }
-
-    function visible() {
-      return places.filter(matches);
-    }
-
-    function placeButton(place) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "place-btn";
-      button.setAttribute("aria-current", selected === place.id ? "true" : "false");
-      button.innerHTML = `<i class="dot" style="background:${COLORS[place.zone] || "#5e574e"}"></i><div><strong></strong><span></span></div>`;
-      button.querySelector("strong").textContent = place.name;
-      button.querySelector("span").textContent = placeLine(place);
-      button.addEventListener("click", () => openPlace(place.id, true));
-      return button;
-    }
-
-    function renderList() {
-      const rows = visible();
-      kindSelect.hidden = mode !== "map";
-      modeMap.setAttribute("aria-pressed", mode === "map" ? "true" : "false");
-      modeTypes.setAttribute("aria-pressed", mode === "types" ? "true" : "false");
-      document.getElementById("count").textContent = `${rows.length} places`;
-      listEl.innerHTML = "";
-      if (mode === "types") {
-        for (const name of KINDS) {
-          const group = rows.filter((place) => (place.types || []).includes(name));
-          if (!group.length) continue;
-          const heading = document.createElement("h3");
-          heading.className = "type-head";
-          heading.textContent = name + " · " + group.length;
-          listEl.appendChild(heading);
-          for (const place of group) listEl.appendChild(placeButton(place));
-        }
-      } else {
-        for (const place of rows) listEl.appendChild(placeButton(place));
-      }
-      const shown = new Set(rows.map((place) => place.id));
-      cluster.clearLayers();
-      for (const place of places) {
-        if (shown.has(place.id)) cluster.addLayer(markers.get(place.id));
-      }
-    }
-
-    function fitVisible() {
-      const rows = visible();
-      if (!rows.length) return;
-      const bounds = L.latLngBounds(rows.map((place) => [place.lat, place.lng]));
-      map.fitBounds(bounds.pad(0.25), Object.assign({ animate: true }, mapPad()));
-    }
-
-    function setMode(next) {
-      mode = next;
-      closeDetail();
-      renderList();
-    }
-
-    function closeDetail() {
-      selected = null;
-      panel.classList.remove("show-detail", "sheet-peek");
-      detailEl.hidden = true;
-      applySheet();
-    }
-
-    function openPlace(id, fromList) {
-      const place = places.find((item) => item.id === id);
-      if (!place) return;
-      selected = id;
-      const url = location.origin + location.pathname + "#" + id;
-      history.replaceState(null, "", url);
-      detailEl.hidden = false;
-      panel.classList.remove("sheet-peek");
-      panel.classList.add("show-detail");
-      applySheet();
-      detailEl.innerHTML = "";
-      const back = document.createElement("button");
-      back.className = "back";
-      back.type = "button";
-      back.textContent = "All places";
-      back.addEventListener("click", () => {
-        closeDetail();
-        setFilterHash();
-        renderList();
-      });
-      const share = document.createElement("button");
-      share.className = "share";
-      share.type = "button";
-      share.textContent = "Copy link";
-      share.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(url);
-        share.textContent = "Link copied";
-        setTimeout(() => { share.textContent = "Copy link"; }, 1600);
-      });
-      const row = document.createElement("div");
-      row.className = "row";
-      row.append(back, share);
-      const title = document.createElement("h2");
-      title.textContent = place.name;
-      const meta = document.createElement("div");
-      meta.className = "meta";
-      meta.textContent = placeLine(place);
-      detailEl.append(row, title, meta);
-      addBlock("What it is", place.brief);
-      addPhotos(place);
-      addBlock("Time", place.time);
-      addBlock("Cost", place.cost);
-      addBlock("Traveler notes", place.tips);
-      const heading = document.createElement("h3");
-      heading.textContent = "Instagram Reels";
-      detailEl.append(heading);
-      if (!place.reels.length) {
-        const gap = document.createElement("p");
-        gap.textContent = "No Reel is linked for this place.";
-        detailEl.append(gap);
-      } else {
-        const list = document.createElement("ol");
-        list.className = "reels";
-        place.reels.forEach((reel, index) => {
-          const item = document.createElement("li");
-          const link = document.createElement("a");
-          link.href = reel;
-          link.target = "_blank";
-          link.rel = "noreferrer";
-          const code = (reel.split("/reel/")[1] || "").replace(/\/$/, "");
-          const img = document.createElement("img");
-          img.alt = "";
-          img.src = "thumbs/" + code + ".jpg";
-          img.addEventListener("error", () => img.remove());
-          const label = document.createElement("span");
-          label.textContent = "Reel " + (index + 1);
-          link.append(img, label);
-          item.append(link);
-          list.append(item);
-        });
-        detailEl.append(list);
-      }
-      const note = document.createElement("p");
-      note.className = "note";
-      note.textContent = "Reels were matched from public captions. The video itself was not watched. Share this page with the link above; it opens on this place.";
-      detailEl.append(note);
-      renderList();
-      const marker = markers.get(id);
-      focusPlace([place.lat, place.lng]);
-      setTimeout(() => marker.openPopup(), 520);
-      if (fromList) detailEl.scrollTop = 0;
-    }
-
-    function addPhotos(place) {
-      const photos = (window.PHOTOS && window.PHOTOS[place.id]) || [];
-      if (!photos.length) return;
-      const heading = document.createElement("h3");
-      heading.textContent = "Photos";
-      const grid = document.createElement("div");
-      grid.className = "gallery";
-      photos.forEach((photo) => {
-        const link = document.createElement("a");
-        link.href = photo.page;
-        link.target = "_blank";
-        link.rel = "noreferrer";
-        const img = document.createElement("img");
-        img.src = photo.file;
-        img.alt = "";
-        link.append(img);
-        grid.append(link);
-      });
-      const credit = document.createElement("p");
-      credit.className = "note";
-      credit.textContent = photos.map((photo) => (photo.author || "Wikimedia Commons") + " (" + photo.license + ")").join(" · ");
-      detailEl.append(heading, grid, credit);
-    }
-
-    function addBlock(label, text) {
-      const heading = document.createElement("h3");
-      heading.textContent = label;
-      const paragraph = document.createElement("p");
-      paragraph.textContent = text;
-      detailEl.append(heading, paragraph);
-    }
-
-    function applyArea(nextZone, nextTown) {
-      zone = nextZone;
-      zoneSelect.value = nextZone;
-      town = nextTown;
-      fillTowns();
-      closeDetail();
-      renderList();
-      fitVisible();
-    }
-
-    function readHash() {
-      const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
-      const townFrom = (parts) => {
-        if (parts.length < 2) return "all";
-        const raw = parts.slice(1).join("/");
-        return raw === "_" ? "__none__" : raw;
-      };
-      if (hash.startsWith("town/")) {
-        const name = hash.slice(5);
-        const place = places.find((item) => item.town === name);
-        const area = place && areaForZone(place.zone);
-        if (area) applyArea(area.id, townKey(place));
-        return;
-      }
-      if (hash.startsWith("area/")) {
-        const parts = hash.slice(5).split("/");
-        if (!areaById(parts[0])) return;
-        applyArea(parts[0], townFrom(parts));
-        return;
-      }
-      if (hash.startsWith("zone/")) {
-        const parts = hash.slice(5).split("/");
-        const name = ZONES.find((item) => item.toLowerCase() === parts[0]);
-        const area = name && areaForZone(name);
-        if (!area) return;
-        applyArea(area.id, townFrom(parts));
-        return;
-      }
-      if (places.some((place) => place.id === hash)) openPlace(hash, false);
-    }
-
-    renderList();
-    applySheet();
-    map.fitBounds(L.latLngBounds(places.map((place) => [place.lat, place.lng])).pad(0.15), mapPad());
-    readHash();
-    window.addEventListener("hashchange", readHash);
-    window.addEventListener("resize", applySheet);
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

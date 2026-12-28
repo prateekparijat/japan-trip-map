@@ -1,0 +1,1453 @@
+/* Japan Trip Map — Mobile-First Itinerary Planner */
+(function () {
+  "use strict";
+
+  const PLACES = window.PLACES || [];
+  const AVAILABLE_THUMBS = new Set(["C4ik0LXr7Sb","C8ZDxWTKkRJ","DDba6kMydB-","DFBUX40I6pr","DFHEd0QKSgI","DJ0mloqToO2","DJlpzq_Kgis","DK6Pgb-MvjF","DK7Pu_dvFX_","DKCK_W2zvDF","DKRueXHpUBV","DKi_yLozaIb","DL0uXWhzi6i","DL4oUt8zrDr","DL7LchcP-Ba","DL7maOxRblZ","DL9sjPjzexW","DLIufSmxQI-","DLS2eCDzMra","DLUWdG7t12z","DLzXfS8T88y","DM-czXdyN0-","DMCe-ECyr93","DMDJFFHyAJe","DMO1hQKq6yk","DMPkoObvZJe","DMWl_fPSoEO","DMXbdu1BnHF","DMhIaG2Tg2a","DMwaZfCz-iU","DN20eDz5h1J","DN6ihzDk4Df","DN9sLjrk36g","DNH_Ke7y5a5","DNKJFIJvvV8","DNLlr87Tr8R","DNRVallzk6P","DNZav41z9dd","DNpVmq3p-Jy","DNpuOuuS3D8","DNsiH6lQta8","DNxNFzt5NhX","DNxg4kH4hgv","DO5qgvWCVZG","DOBDDnMAafW","DONozbVj0ZH","DOcxE6VgT42","DOfIF6Xjd-C","DOfqeBdgRiK","DOhis3bjzvF","DOi0-CcEwDn","DOk7rgwEt_e","DOlJwa1ge9O","DOnXI-lgego","DP47QfzkvTC","DP55Cstk-te","DP8rv6jERpa","DPDVlknjti_","DPLn8AbDJhn","DPNXonrkrNM","DPWDn6VDKpF","DPk-A4Uklmt","DQ1L_lqkdvD","DQ3ANL8Ejfv","DQ6vRHsEW5q","DQ9VlReiZOF","DQB-Eo-k8im","DQJPdAsE1MH","DQJRkl4kkRa","DQNu5f4kuNR","DQOfWFZEvYL","DQQ50_fkmQh","DQWOF_nEsJK","DQ_cEDjCXUE","DQ_jB9Hk3uA","DQiR0oBEn75","DQnEBPCk8Bf","DQrB5KVj737","DQrO8WYD1FI","DR1bwb3D4b3","DR3UB0JFO5H","DR4UOz8E8iE","DREpOA6jx_h","DRHAQIAjySt","DRMJsZZE5kn","DRPFTtMkhGM","DRS5WsqEwYh","DRTXtpcFKsk","DRUh3hsD1IU","DRVs2Jcj9b0","DRdpLfjibIp","DRg09yXD2Rz","DRmTSWYEVY8","DS00x1dEsA6","DS2MHIYksxR","DS4ZD7Lj8fO","DS4pk60gZrY","DS6YdHSkrQS","DS8gQwhEyeL","DSCW6iKknof","DSDHR1rkoOH","DSEMvGmEyui","DSEZLZ2ki_a","DSFqaDCEi-3","DSGUKL6j1mf","DSHhDdvExfT","DSJcSW_E1ka","DSKM_7MERML","DSKOJbvE-pV","DSNJwECCWwb","DSW88g6iaJs","DSZWp5xEl3w","DSdsuFMksSb","DSeCptpk7pW","DSmhxKqErFA","DSq90jYEksi","DSv43S6Eu9O","DSw5L3LD24c","DT-rSuACCTr","DT2jXTxEmEg","DT2nPrOk5oG","DT36Z4sgsgP","DT72OqlCV4P","DT7GpcdkWjt","DT97zUpCW1n","DT9T45QAYmK","DTAFD_vE2rj","DTAQmpqkQr-","DTIE2PeEitw","DTIQJkmEYKf","DTJ3mWhkxe_","DTKEPLGkWck","DTNP9sAEoOf","DTQg8iQE8w_","DTZU_Crj8Wy","DTaBIEHiS5H","DTfYUbhkxbW","DTg2JbyEoX0","DToRptok9ee","DTrYRcHiWzB","DTrp-DJkluR","DTysAs3kshT","DTz33W3j6J2","DU2XzIMieXy","DU8Ol44kjm5","DUAiLleEYhS","DUDKmXQko8-","DUDSy2GAUc9","DULAQI6kfKy","DUM2prpgd-g","DUSWVCjEYQm","DUULOilEsIN","DUZM5-kE881","DUbGQHICfS1","DUhRObVgZ5a","DUnXwpUk_Id","DUnbJnKEmNo","DUpu0ZdE8Ym","DUvL7nUkqEk","DUxv3DlEuyE","DV-T1dcAe51","DV0TEvWAFpl","DV0gv6vAYeR","DV5P41aOxrm","DV5m13ME0nS","DV8IQDCj6qi","DVADu9BEjFx","DVAPVQMknj3","DVGhDpyk3mo","DVIxxy6D_2c","DVJYfAxjbJi","DVM3nkkEvgC","DVQWrDhE0WR","DVS7pCcE2DK","DVUae3LEmvF","DVUboc7kflV","DVVsowgkQvC","DVXXBSBErSt","DVYHKqRAAou","DVYmDDAj0gk","DVZWd38jy-6","DVbMsAPk3VX","DVfcJ3OEmzn","DVgSFv7kZpA","DVhYJABEt_Y","DVihqVwj2LU","DVku0RgkfGv","DVlK4Dkki8X","DVlMoh9yps1","DVlb3hgkvkq","DVn3GoZk9xi","DVnNnOZE2s8","DVssjuOE0wn","DVuYJiZCeol","DW54Z-EisG4","DW8XjCjiU6a","DWBlnMJEgjx","DWD0z0zDiI8","DWDHW8clast","DWEacXLEgPe","DWEcubBiSZ_","DWFxpJFgXoS","DWIx6PSkuL7","DWKta82kUF8","DWLe7YCk67X","DWLr1A6EkL-","DWP838eAcgb","DWQtsfVktmg","DWTG239ksVN","DWTUbxzE8BH","DWTUmoxEsxB","DWTn5yTE-WT","DWU7KS8E4IH","DWV1T2fikBr","DWYvb7QjRMN","DWceN3wEwP8","DWdkFKzD24F","DWfUhtKCvry","DWkrjffErWe","DWm827zAV4n","DWyNEeJE4RF","DX-jdklhjkl","DX6O8RlzThn","DX6Vm-WhNBN","DXEpuzGjwK-","DXKrMn-k7ZG","DXLR_lXkS3q","DXRi46VDwAv","DXT6OaLDTkv","DXT7shbEmpT","DXWYifVEbQL","DXbfZx_gKLW","DXd37THDtYj","DXeTHxwT5fy","DXgfQRSzxj-","DXlw4EmCUZJ","DXmEAB2E3ud","DXoUGaMv_QN","DXq9ao-DiQ7","DXq_ckPkRaD","DXx05h1git6","DXyBIGnPDEh","DXyf59oKlrh","DY0_PnRmx5O","DY4DGIwzfAX","DY4R_eUvU-2","DYD73NhJhhF","DYJ28tOgfRk","DYJyoP6sp3r","DYLrpPQSBkP","DYMZkxxzkQL","DYMwypIxyrl","DYO5iyjyv-1","DYRfc3MSeZM","DYRyo9ZvfJT","DYUGny1zXEP","DYVV1fHzyfU","DYb1APATcZF","DYcBEHUvvZI","DYeJHCRxa1S","DYedKNRh3rj","DYhPvXsyjPl","DYi5q8TBb3-","DYjhXG4SBbi","DYmHy2TRFXp","DYrZOxThmdX","DYrcBUmlZ-Y","DYtGaSmT08B","DYwGWMLKhk7","DYyzInlSH_p","DYzlZ_mvnYw","DZ01kFBThE1","DZ9br-azbM5","DZACWIOTc18","DZASOr8vEfF","DZRhQWWTTja","DZV30zRyneI","DZW8t0ETBSf","DZj7Ty8JnGA","DZsAdRrJ_Mf","DZtvPvsxvNA","DZzK-ABPT_Y","Da24oc9TpqC","Da4TrNaPTnS","DaCcz1nydBf","DaPHFABJ3mB","Dab3KVeRO-2","Dacq-DUhv-H","DapwMs8PLpn","DazJgpkvXq3","Db-onUTBdmE","DbDBY97SyCg","DbIS1UNzdGA","DbLVDQzgW-5","DbNSMNXTOQU","DbR2A11FJmq","DbV-UT2tnuM","Dbc5MywhsZo","DbssegjTnuU","Dbwa3BWTFZ5","DbxmVTfiH9D","DcLFFWGT002","DcnE-TDRQNd","DcvZb9lERQp","DcvaKV8J85L","Dd2zH2qRpU4","Dd3ip9APXF0","Dd8YqdnBlDZ","DdDrDnJT7SO","DdFsSEfRuHc","DdG1u1hSR_l","DdNnJc-TXQr","DdVYM5Ik107","Dd_i3Zyznr8","Dddy57mzKya","Ddyu6G1JH2D","De08OvZETK_","De0U9l1lVEB","De1QULbzRdZ","De1zIWKPlDB","De9TNXXgnDJ","DeCUUqyS9PC","DeIef96Srm0","DeIjgk4hIAt","DeJxhoOPk92","DeLOnxTTlRw","DeWzo_dN5h1","DeboxyNsmY9","DeeOmQyjV3r","DeeX6DvzYZv","DeecT9dASqd","DeojZg1oqrq","DepCuKGTcvn","DeqYMfsyPdx","Dey-gQCPP_o","Df9muUJuZ0r","DfA_f1fDztz","DfB9AfEMYxV","DfBawYSAhfZ","DfEMfChIshB","DfHg4TRxNcC","DfIE4GORrEP","DfNp7s5xlbm","DfZSpAommez","Df_HhZWRj6o","DfjwNL2jLnX","Dfqx-VPRLZR","DftUIF5p_3N","DfwptvXSLtm","Dfybw4VypI4","DfzNne5zVRe","Dg0C60xziUm","Dg8BBpftjDv","DgTf-FABpom","DggUsyETj5-","DgkVRmbNLyM","Dgm42AjN6c7","DgmWlLftFPf","DgorzvfJXmP","DgpChYSMOAh","DgqxjT_hJUm","Dgrk1QvSHRI","DhZ36eptshS"]);
+
+  const ZONES = [
+    "Tokyo", "Osaka", "Kyoto", "Nara", "Hyogo", "Hiroshima", "Wakayama",
+    "Naoshima", "Nagano", "Gifu", "Fuji", "Nikko", "Kamakura", "Tochigi",
+    "Miyagi", "Hokkaido", "Okinawa", "Fukuoka", "Shiga"
+  ];
+
+  const COLORS = {
+    Tokyo: "#c84b31",
+    Osaka: "#1f6f6a",
+    Kyoto: "#7d3c5c",
+    Nara: "#a67c2d",
+    Hyogo: "#5c4a7a",
+    Hiroshima: "#943a4b",
+    Wakayama: "#2f6b5a",
+    Naoshima: "#a84858",
+    Nagano: "#3d6b3a",
+    Gifu: "#6b7a3a",
+    Fuji: "#2b5f8a",
+    Nikko: "#3d6b54",
+    Kamakura: "#c4784a",
+    Tochigi: "#8a6232",
+    Miyagi: "#2f5278",
+    Hokkaido: "#4a6488",
+    Okinawa: "#1f8a94",
+    Fukuoka: "#8c4a32",
+    Shiga: "#5a7a55"
+  };
+
+  const AREAS = [
+    { id: "tokyo", label: "Tokyo+", fullLabel: "Tokyo & nearby", color: "#c84b31", zones: ["Tokyo", "Kamakura", "Nikko", "Tochigi", "Fuji"] },
+    { id: "kyoto", label: "Kyoto", fullLabel: "Kyoto", color: "#7d3c5c", zones: ["Kyoto"] },
+    { id: "osaka", label: "Osaka+", fullLabel: "Osaka & nearby", color: "#1f6f6a", zones: ["Osaka", "Nara", "Hyogo", "Wakayama"] },
+    { id: "hiroshima", label: "Hiroshima+", fullLabel: "Hiroshima & nearby", color: "#943a4b", zones: ["Hiroshima", "Naoshima"] },
+    { id: "nagano", label: "Nagano+", fullLabel: "Nagano & nearby", color: "#3d6b3a", zones: ["Nagano", "Gifu"] },
+    { id: "miyagi", label: "Miyagi", fullLabel: "Miyagi", color: "#2f5278", zones: ["Miyagi"] },
+    { id: "other", label: "Other", fullLabel: "Hokkaido, Okinawa & more", color: "#4a6488", zones: ["Hokkaido", "Okinawa", "Fukuoka", "Shiga"] }
+  ];
+
+  const KINDS = [
+    "Culture", "Food", "Nature", "Local life", "Sights",
+    "Shopping", "Stays", "Animals", "Getting around"
+  ];
+
+  const STORAGE_KEY = "japan_trip_plan_v1";
+
+  // ==================== STATE ====================
+  const state = {
+    tab: "map",            // "map" | "explore" | "plan"
+    desktopTab: "explore", // "explore" | "plan"
+    area: "all",
+    town: "all",
+    kind: "all",
+    pinFilter: "all",      // "all" | "exact" | "example"
+    planFilter: "all",     // "all" | "planned" | "shortlist" | "unplanned"
+    query: "",
+    groupBy: "area",       // "area" | "type"
+    dayFocus: null,        // null | "shortlist" | number (1..N)
+    selectedId: null,
+    plan: loadPlan()
+  };
+
+  function loadPlan() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          return {
+            dayCount: Math.max(14, Number(parsed.dayCount) || 14),
+            shortlist: Array.isArray(parsed.shortlist) ? parsed.shortlist : [],
+            days: parsed.days && typeof parsed.days === "object" ? parsed.days : {}
+          };
+        }
+      }
+    } catch (_) {}
+    return { dayCount: 14, shortlist: [], days: {} };
+  }
+
+  function savePlan() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.plan));
+    } catch (_) {}
+  }
+
+  // ==================== PLAN HELPERS ====================
+  function getPlaceAssignment(placeId) {
+    for (const [dayKey, ids] of Object.entries(state.plan.days)) {
+      if (Array.isArray(ids) && ids.includes(placeId)) {
+        return { type: "day", day: Number(dayKey), index: ids.indexOf(placeId) };
+      }
+    }
+    if (state.plan.shortlist.includes(placeId)) {
+      return { type: "shortlist" };
+    }
+    return { type: "none" };
+  }
+
+  function removePlaceFromPlan(placeId) {
+    state.plan.shortlist = state.plan.shortlist.filter((id) => id !== placeId);
+    for (const dayKey of Object.keys(state.plan.days)) {
+      state.plan.days[dayKey] = (state.plan.days[dayKey] || []).filter((id) => id !== placeId);
+      if (!state.plan.days[dayKey].length) delete state.plan.days[dayKey];
+    }
+  }
+
+  function assignPlace(placeId, target) {
+    removePlaceFromPlan(placeId);
+    if (target === "shortlist") {
+      state.plan.shortlist.push(placeId);
+    } else if (target && target.startsWith("day:")) {
+      const dayNum = Number(target.slice(4));
+      if (!state.plan.days[dayNum]) state.plan.days[dayNum] = [];
+      state.plan.days[dayNum].push(placeId);
+      if (dayNum > state.plan.dayCount) state.plan.dayCount = dayNum;
+    }
+    savePlan();
+    updateAll();
+  }
+
+  function moveInDay(dayNum, placeId, delta) {
+    const arr = state.plan.days[dayNum];
+    if (!arr) return;
+    const idx = arr.indexOf(placeId);
+    const nextIdx = idx + delta;
+    if (idx < 0 || nextIdx < 0 || nextIdx >= arr.length) return;
+    [arr[idx], arr[nextIdx]] = [arr[nextIdx], arr[idx]];
+    savePlan();
+    updateAll();
+  }
+
+  function getPlanStats() {
+    let dayPlaces = 0;
+    let activeDays = 0;
+    for (const ids of Object.values(state.plan.days)) {
+      if (Array.isArray(ids) && ids.length) {
+        activeDays++;
+        dayPlaces += ids.length;
+      }
+    }
+    const shortlist = state.plan.shortlist.length;
+    return { dayPlaces, shortlist, activeDays, total: dayPlaces + shortlist };
+  }
+
+  // ==================== DATA HELPERS ====================
+  const placeById = new Map(PLACES.map((p) => [p.id, p]));
+
+  function areaById(id) {
+    return AREAS.find((a) => a.id === id) || null;
+  }
+
+  function areaForZone(zoneName) {
+    return AREAS.find((a) => a.zones.includes(zoneName)) || AREAS[AREAS.length - 1];
+  }
+
+  function townKey(place) {
+    return place.town || "__none__";
+  }
+
+  function reelCode(url) {
+    const m = String(url || "").match(/\/reel\/([^/?#]+)/);
+    return m ? m[1] : "";
+  }
+
+  function getPrimaryThumb(place) {
+    if (!place.reels || !place.reels.length) return null;
+    for (const r of place.reels) {
+      const code = reelCode(r);
+      if (code && AVAILABLE_THUMBS.has(code)) {
+        return "thumbs/" + code + ".jpg";
+      }
+    }
+    return null;
+  }
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const toRad = (d) => (d * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a =
+      Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatDist(km) {
+    if (km < 1) return Math.round(km * 1000) + " m";
+    if (km < 10) return km.toFixed(1) + " km";
+    return Math.round(km) + " km";
+  }
+
+  function getNearbyPlaces(place, limit) {
+    return PLACES.filter((other) => other.id !== place.id)
+      .map((other) => ({
+        place: other,
+        km: haversineKm(place.lat, place.lng, other.lat, other.lng)
+      }))
+      .sort((a, b) => a.km - b.km)
+      .slice(0, limit);
+  }
+
+  function googleMapsUrl(place) {
+    const query = place.pin === "exact"
+      ? place.lat + "," + place.lng
+      : encodeURIComponent(place.name + ", " + (place.town || place.zone) + ", Japan");
+    return "https://www.google.com/maps/search/?api=1&query=" + query;
+  }
+
+  function activeFilterCount() {
+    let n = 0;
+    if (state.kind !== "all") n++;
+    if (state.town !== "all") n++;
+    if (state.pinFilter !== "all") n++;
+    if (state.planFilter !== "all") n++;
+    return n;
+  }
+
+  function matchesFilters(place) {
+    if (state.dayFocus !== null) {
+      if (state.dayFocus === "shortlist") {
+        return state.plan.shortlist.includes(place.id);
+      }
+      const ids = state.plan.days[state.dayFocus] || [];
+      return ids.includes(place.id);
+    }
+
+    if (state.area !== "all") {
+      const a = areaById(state.area);
+      if (a && !a.zones.includes(place.zone)) return false;
+    }
+    if (state.town !== "all" && townKey(place) !== state.town) return false;
+    if (state.kind !== "all" && !(place.types || []).includes(state.kind)) return false;
+    if (state.pinFilter !== "all" && place.pin !== state.pinFilter) return false;
+
+    if (state.planFilter !== "all") {
+      const asgn = getPlaceAssignment(place.id);
+      if (state.planFilter === "planned" && asgn.type === "none") return false;
+      if (state.planFilter === "shortlist" && asgn.type !== "shortlist") return false;
+      if (state.planFilter === "unplanned" && asgn.type !== "none") return false;
+    }
+
+    const q = state.query.trim().toLowerCase();
+    if (q) {
+      const hay = [
+        place.name,
+        place.brief,
+        place.town,
+        place.zone,
+        place.tips,
+        (place.types || []).join(" ")
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function getFilteredPlaces() {
+    if (typeof state.dayFocus === "number") {
+      const ids = state.plan.days[state.dayFocus] || [];
+      return ids.map((id) => placeById.get(id)).filter(Boolean);
+    }
+    return PLACES.filter(matchesFilters);
+  }
+
+  function isDesktop() {
+    return window.matchMedia("(min-width: 900px)").matches;
+  }
+
+  // ==================== DOM REFS ====================
+  const el = {
+    mapSearch: document.getElementById("map-search"),
+    mapSearchClear: document.getElementById("map-search-clear"),
+    exploreSearch: document.getElementById("explore-search"),
+    exploreSearchClear: document.getElementById("explore-search-clear"),
+    mapFilterBtn: document.getElementById("map-filter-btn"),
+    exploreFilterBtn: document.getElementById("explore-filter-btn"),
+    mapAreaPills: document.getElementById("map-area-pills"),
+    exploreAreaPills: document.getElementById("explore-area-pills"),
+    dayFocusBanner: document.getElementById("day-focus-banner"),
+    dayFocusText: document.getElementById("day-focus-text"),
+    dayFocusClear: document.getElementById("day-focus-clear"),
+    mapCountPill: document.getElementById("map-count-pill"),
+    fabFit: document.getElementById("fab-fit"),
+    fabPlanToggle: document.getElementById("fab-plan-toggle"),
+    explorePane: document.getElementById("explore-pane"),
+    planPane: document.getElementById("plan-pane"),
+    exploreList: document.getElementById("explore-list"),
+    exploreCount: document.getElementById("explore-count"),
+    groupAreaBtn: document.getElementById("group-area"),
+    groupTypeBtn: document.getElementById("group-type"),
+    planContent: document.getElementById("plan-content"),
+    planCopyBtn: document.getElementById("plan-copy-btn"),
+    planExportBtn: document.getElementById("plan-export-btn"),
+    navTabs: document.querySelectorAll(".nav-tab"),
+    navPlanBadge: document.getElementById("nav-plan-badge"),
+    desktopTabs: document.querySelectorAll(".desktop-tab-btn"),
+    desktopPlanBadge: document.getElementById("desktop-plan-badge"),
+    backdrop: document.getElementById("sheet-backdrop"),
+    detailSheet: document.getElementById("detail-sheet"),
+    detailScroll: document.getElementById("detail-scroll"),
+    detailClose: document.getElementById("detail-close"),
+    filterSheet: document.getElementById("filter-sheet"),
+    filterScroll: document.getElementById("filter-scroll"),
+    filterClose: document.getElementById("filter-close"),
+    filterReset: document.getElementById("filter-reset"),
+    filterApply: document.getElementById("filter-apply"),
+    toast: document.getElementById("toast")
+  };
+
+  // ==================== TOAST ====================
+  let toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.toast.classList.remove("is-visible");
+    }, 2200);
+  }
+
+  // ==================== MAP INIT ====================
+  const map = L.map("map", {
+    zoomControl: false,
+    maxZoom: 18,
+    minZoom: 4
+  }).setView([36.2, 138.0], 6);
+
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  const clusterGroup = L.markerClusterGroup({
+    showCoverageOnHover: false,
+    maxClusterRadius: 42,
+    spiderfyOnMaxZoom: true,
+    iconCreateFunction: function (cluster) {
+      const count = cluster.getChildCount();
+      let cls = "custom-cluster";
+      let size = 34;
+      if (count >= 25) {
+        cls += " custom-cluster--lg";
+        size = 42;
+      } else if (count >= 10) {
+        cls += " custom-cluster--md";
+        size = 38;
+      }
+      return L.divIcon({
+        html: "<span>" + count + "</span>",
+        className: cls,
+        iconSize: [size, size]
+      });
+    }
+  });
+  map.addLayer(clusterGroup);
+
+  const dayRouteLayer = L.layerGroup().addTo(map);
+  const markers = new Map();
+
+  function buildMarkerIcon(place, dayOrderIndex) {
+    const color = COLORS[place.zone] || "#5b564e";
+    const isSelected = state.selectedId === place.id;
+
+    if (typeof dayOrderIndex === "number") {
+      return L.divIcon({
+        className: "",
+        html: '<div class="map-pin map-pin--day-order' + (isSelected ? " map-pin--selected" : "") + '">' + (dayOrderIndex + 1) + "</div>",
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+      });
+    }
+
+    const asgn = getPlaceAssignment(place.id);
+    if (asgn.type === "day") {
+      return L.divIcon({
+        className: "",
+        html: '<div class="map-pin map-pin--planned' + (isSelected ? " map-pin--selected" : "") + '" style="background:' + color + '">D' + asgn.day + "</div>",
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+    }
+    if (asgn.type === "shortlist") {
+      return L.divIcon({
+        className: "",
+        html: '<div class="map-pin map-pin--planned' + (isSelected ? " map-pin--selected" : "") + '" style="background:' + color + '"><span class="map-pin-star">&#9733;</span></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+    }
+
+    return L.divIcon({
+      className: "",
+      html: '<div class="map-pin' + (isSelected ? " map-pin--selected" : "") + '" style="background:' + color + '"></div>',
+      iconSize: [24, 24],
+      iconAnchor: [12, 12]
+    });
+  }
+
+  for (const place of PLACES) {
+    const marker = L.marker([place.lat, place.lng], {
+      icon: buildMarkerIcon(place),
+      title: place.name
+    });
+    marker.on("click", () => openPlaceDetail(place.id, true));
+    markers.set(place.id, marker);
+  }
+
+  function mapPadding() {
+    if (isDesktop()) {
+      return { paddingTopLeft: [24, 110], paddingBottomRight: [24, 60] };
+    }
+    return { paddingTopLeft: [16, 126], paddingBottomRight: [16, 110] };
+  }
+
+  function fitMapToPlaces(list) {
+    if (!list.length) return;
+    if (list.length === 1) {
+      map.flyTo([list[0].lat, list[0].lng], 14, { duration: 0.45 });
+      return;
+    }
+    const bounds = L.latLngBounds(list.map((p) => [p.lat, p.lng]));
+    map.fitBounds(bounds.pad(0.18), Object.assign({ animate: true, maxZoom: 14 }, mapPadding()));
+  }
+
+  function renderMap() {
+    const list = getFilteredPlaces();
+    clusterGroup.clearLayers();
+    dayRouteLayer.clearLayers();
+
+    if (typeof state.dayFocus === "number") {
+      // Unclustered numbered markers + dashed route polyline
+      const latlngs = [];
+      list.forEach((place, idx) => {
+        const m = markers.get(place.id);
+        m.setIcon(buildMarkerIcon(place, idx));
+        dayRouteLayer.addLayer(m);
+        latlngs.push([place.lat, place.lng]);
+      });
+      if (latlngs.length > 1) {
+        L.polyline(latlngs, {
+          color: "#2b4570",
+          weight: 3,
+          opacity: 0.72,
+          dashArray: "7 7"
+        }).addTo(dayRouteLayer);
+      }
+      el.dayFocusBanner.hidden = false;
+      el.dayFocusText.textContent = "Day " + state.dayFocus + " · " + list.length + (list.length === 1 ? " stop" : " stops");
+    } else if (state.dayFocus === "shortlist") {
+      list.forEach((place) => {
+        const m = markers.get(place.id);
+        m.setIcon(buildMarkerIcon(place));
+        clusterGroup.addLayer(m);
+      });
+      el.dayFocusBanner.hidden = false;
+      el.dayFocusText.textContent = "Shortlist · " + list.length + (list.length === 1 ? " place" : " places");
+    } else {
+      list.forEach((place) => {
+        const m = markers.get(place.id);
+        m.setIcon(buildMarkerIcon(place));
+        clusterGroup.addLayer(m);
+      });
+      el.dayFocusBanner.hidden = true;
+    }
+
+    el.mapCountPill.textContent = list.length + (list.length === 1 ? " place" : " places");
+    el.fabPlanToggle.classList.toggle("is-active", state.planFilter === "planned" && state.dayFocus === null);
+  }
+
+  // ==================== AREA PILLS ====================
+  function renderAreaPills(container) {
+    container.innerHTML = "";
+    const counts = { all: PLACES.length };
+    for (const a of AREAS) {
+      counts[a.id] = PLACES.filter((p) => a.zones.includes(p.zone)).length;
+    }
+
+    const items = [{ id: "all", label: "All Japan", color: null }, ...AREAS];
+    for (const item of items) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "area-pill";
+      btn.setAttribute("aria-pressed", state.area === item.id && state.dayFocus === null ? "true" : "false");
+
+      if (item.color) {
+        const dot = document.createElement("span");
+        dot.className = "pill-dot";
+        dot.style.background = item.color;
+        btn.appendChild(dot);
+      }
+      const lbl = document.createElement("span");
+      lbl.textContent = item.label;
+      const cnt = document.createElement("span");
+      cnt.className = "pill-count";
+      cnt.textContent = counts[item.id];
+      btn.append(lbl, cnt);
+
+      btn.addEventListener("click", () => {
+        state.dayFocus = null;
+        state.area = item.id;
+        state.town = "all";
+        updateFilterHash();
+        updateAll();
+        fitMapToPlaces(getFilteredPlaces());
+      });
+      container.appendChild(btn);
+    }
+  }
+
+  // ==================== FILTER BUTTON BADGES ====================
+  function updateFilterButtons() {
+    const count = activeFilterCount();
+    for (const btn of [el.mapFilterBtn, el.exploreFilterBtn]) {
+      btn.classList.toggle("has-filters", count > 0);
+      const badge = btn.querySelector(".filter-badge");
+      if (count > 0) {
+        badge.hidden = false;
+        badge.textContent = String(count);
+      } else {
+        badge.hidden = true;
+      }
+    }
+  }
+
+  // ==================== EXPLORE LIST ====================
+  function createPlaceCard(place) {
+    const card = document.createElement("div");
+    card.className = "place-card" + (state.selectedId === place.id ? " is-selected" : "");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+
+    // Thumbnail
+    const thumbUrl = getPrimaryThumb(place);
+    const thumbDiv = document.createElement("div");
+    if (thumbUrl) {
+      thumbDiv.className = "card-thumb";
+      const img = document.createElement("img");
+      img.src = thumbUrl;
+      img.alt = place.name;
+      img.loading = "lazy";
+      thumbDiv.appendChild(img);
+    } else {
+      thumbDiv.className = "card-thumb card-thumb--fallback";
+      thumbDiv.style.background = COLORS[place.zone] || "#5b564e";
+      thumbDiv.innerHTML =
+        '<span class="fallback-zone">' + escapeHtml(place.zone) + "</span>" +
+        '<span class="fallback-type">' + escapeHtml((place.types && place.types[0]) || "Spot") + "</span>";
+    }
+
+    // Body
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const title = document.createElement("h3");
+    title.className = "card-title";
+    title.textContent = place.name;
+
+    const meta = document.createElement("div");
+    meta.className = "card-meta";
+    const dot = document.createElement("span");
+    dot.className = "zone-dot";
+    dot.style.background = COLORS[place.zone] || "#5b564e";
+    const loc = document.createElement("span");
+    loc.textContent = place.town && place.town !== place.zone
+      ? place.town + " · " + place.zone
+      : place.zone;
+    meta.append(dot, loc);
+
+    const brief = document.createElement("p");
+    brief.className = "card-brief";
+    brief.textContent = place.brief || "";
+
+    const footer = document.createElement("div");
+    footer.className = "card-footer";
+
+    const tags = document.createElement("div");
+    tags.className = "card-tags";
+    for (const t of (place.types || []).slice(0, 2)) {
+      const chip = document.createElement("span");
+      chip.className = "tag-chip";
+      chip.textContent = t;
+      tags.appendChild(chip);
+    }
+    if (place.pin === "example") {
+      const ex = document.createElement("span");
+      ex.className = "tag-chip tag-chip--example";
+      ex.textContent = "Example";
+      tags.appendChild(ex);
+    }
+
+    const planBtn = document.createElement("button");
+    planBtn.type = "button";
+    const asgn = getPlaceAssignment(place.id);
+    if (asgn.type === "day") {
+      planBtn.className = "card-plan-btn is-day";
+      planBtn.textContent = "Day " + asgn.day;
+    } else if (asgn.type === "shortlist") {
+      planBtn.className = "card-plan-btn is-shortlist";
+      planBtn.innerHTML = "&#9733; Saved";
+    } else {
+      planBtn.className = "card-plan-btn";
+      planBtn.textContent = "+ Save";
+    }
+
+    planBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const cur = getPlaceAssignment(place.id);
+      if (cur.type === "none") {
+        assignPlace(place.id, "shortlist");
+        showToast("Saved to Shortlist");
+      } else {
+        openPlaceDetail(place.id, false);
+      }
+    });
+
+    footer.append(tags, planBtn);
+    body.append(title, meta, brief, footer);
+    card.append(thumbDiv, body);
+
+    card.addEventListener("click", () => openPlaceDetail(place.id, true));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openPlaceDetail(place.id, true);
+      }
+    });
+
+    return card;
+  }
+
+  function renderExplore() {
+    const list = getFilteredPlaces();
+    el.exploreCount.textContent = list.length + (list.length === 1 ? " place" : " places");
+    el.groupAreaBtn.setAttribute("aria-pressed", state.groupBy === "area" ? "true" : "false");
+    el.groupTypeBtn.setAttribute("aria-pressed", state.groupBy === "type" ? "true" : "false");
+
+    el.exploreList.innerHTML = "";
+    if (!list.length) {
+      el.exploreList.innerHTML =
+        '<div class="empty-state"><h3>No matching places</h3><p>Try clearing a filter or broadening your search.</p>' +
+        '<button type="button" class="btn-primary" id="empty-reset-btn">Reset filters</button></div>';
+      const btn = document.getElementById("empty-reset-btn");
+      if (btn) btn.addEventListener("click", resetFilters);
+      return;
+    }
+
+    if (state.groupBy === "type") {
+      for (const kind of KINDS) {
+        const group = list.filter((p) => (p.types || []).includes(kind));
+        if (!group.length) continue;
+        const h = document.createElement("div");
+        h.className = "group-heading";
+        h.innerHTML = "<span>" + escapeHtml(kind) + "</span><span>" + group.length + "</span>";
+        el.exploreList.appendChild(h);
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+        for (const p of group) grid.appendChild(createPlaceCard(p));
+        el.exploreList.appendChild(grid);
+      }
+    } else {
+      for (const area of AREAS) {
+        const group = list.filter((p) => area.zones.includes(p.zone));
+        if (!group.length) continue;
+        const h = document.createElement("div");
+        h.className = "group-heading";
+        h.innerHTML = "<span>" + escapeHtml(area.fullLabel) + "</span><span>" + group.length + "</span>";
+        el.exploreList.appendChild(h);
+        const grid = document.createElement("div");
+        grid.className = "cards-grid";
+        for (const p of group) grid.appendChild(createPlaceCard(p));
+        el.exploreList.appendChild(grid);
+      }
+    }
+  }
+
+  // ==================== MY PLAN VIEW ====================
+  function createDaySelectOptions(currentValue) {
+    let html = '<option value="none"' + (currentValue === "none" ? " selected" : "") + ">Remove</option>";
+    html += '<option value="shortlist"' + (currentValue === "shortlist" ? " selected" : "") + ">Shortlist</option>";
+    for (let d = 1; d <= state.plan.dayCount; d++) {
+      const val = "day:" + d;
+      html += '<option value="' + val + '"' + (currentValue === val ? " selected" : "") + ">Day " + d + "</option>";
+    }
+    return html;
+  }
+
+  function renderPlan() {
+    const stats = getPlanStats();
+
+    // Update badges
+    for (const badge of [el.navPlanBadge, el.desktopPlanBadge]) {
+      if (stats.total > 0) {
+        badge.hidden = false;
+        badge.textContent = String(stats.total);
+      } else {
+        badge.hidden = true;
+      }
+    }
+
+    el.planContent.innerHTML = "";
+
+    // Stats strip
+    const statsEl = document.createElement("div");
+    statsEl.className = "plan-stats";
+    statsEl.innerHTML =
+      '<div class="stat-tile"><div class="stat-num">' + stats.dayPlaces + '</div><div class="stat-label">Scheduled</div></div>' +
+      '<div class="stat-tile"><div class="stat-num">' + stats.shortlist + '</div><div class="stat-label">Shortlist</div></div>' +
+      '<div class="stat-tile"><div class="stat-num">' + stats.activeDays + '</div><div class="stat-label">Active Days</div></div>';
+    el.planContent.appendChild(statsEl);
+
+    if (stats.total === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML =
+        "<h3>Your itinerary is empty</h3>" +
+        "<p>Tap any pin on the Map or card in Explore to save spots to your Shortlist or assign them to Day 1–14.</p>" +
+        '<button type="button" class="btn-primary" id="start-exploring-btn">Explore 180 places</button>';
+      el.planContent.appendChild(empty);
+      document.getElementById("start-exploring-btn").addEventListener("click", () => {
+        setTab("explore");
+      });
+      return;
+    }
+
+    // Active Days
+    const dayNumbers = Object.keys(state.plan.days)
+      .map(Number)
+      .filter((d) => (state.plan.days[d] || []).length > 0)
+      .sort((a, b) => a - b);
+
+    for (const dayNum of dayNumbers) {
+      const ids = state.plan.days[dayNum];
+      const dayPlaces = ids.map((id) => placeById.get(id)).filter(Boolean);
+      const zones = [...new Set(dayPlaces.map((p) => p.zone))];
+
+      const card = document.createElement("section");
+      card.className = "day-card";
+
+      const header = document.createElement("div");
+      header.className = "day-card-header";
+      header.innerHTML =
+        '<div><h3 class="day-card-title">Day ' + dayNum + "</h3>" +
+        '<div class="day-card-sub">' + escapeHtml(zones.join(", ")) + " · " + dayPlaces.length + (dayPlaces.length === 1 ? " stop" : " stops") + "</div></div>";
+
+      const mapBtn = document.createElement("button");
+      mapBtn.type = "button";
+      mapBtn.className = "day-map-btn";
+      mapBtn.innerHTML =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>' +
+        "<span>Map</span>";
+      mapBtn.addEventListener("click", () => {
+        state.dayFocus = dayNum;
+        if (!isDesktop()) setTab("map");
+        updateAll();
+        fitMapToPlaces(getFilteredPlaces());
+      });
+      header.appendChild(mapBtn);
+
+      const itemsWrap = document.createElement("div");
+      itemsWrap.className = "day-items";
+
+      dayPlaces.forEach((place, idx) => {
+        const row = document.createElement("div");
+        row.className = "day-item";
+
+        const num = document.createElement("span");
+        num.className = "day-order-num";
+        num.textContent = String(idx + 1);
+
+        const main = document.createElement("button");
+        main.type = "button";
+        main.className = "day-item-main";
+        main.innerHTML =
+          '<div class="day-item-name">' + escapeHtml(place.name) + "</div>" +
+          '<div class="day-item-meta">' + escapeHtml((place.town || place.zone) + (place.time ? " · " + place.time.split(/\.\s+/)[0] : "")) + "</div>";
+        main.addEventListener("click", () => openPlaceDetail(place.id, true));
+
+        const actions = document.createElement("div");
+        actions.className = "day-item-actions";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button";
+        upBtn.className = "icon-btn-sm";
+        upBtn.setAttribute("aria-label", "Move up");
+        upBtn.disabled = idx === 0;
+        upBtn.innerHTML = "&#8593;";
+        upBtn.addEventListener("click", () => moveInDay(dayNum, place.id, -1));
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button";
+        downBtn.className = "icon-btn-sm";
+        downBtn.setAttribute("aria-label", "Move down");
+        downBtn.disabled = idx === dayPlaces.length - 1;
+        downBtn.innerHTML = "&#8595;";
+        downBtn.addEventListener("click", () => moveInDay(dayNum, place.id, 1));
+
+        const moveSel = document.createElement("select");
+        moveSel.className = "day-move-select";
+        moveSel.setAttribute("aria-label", "Move " + place.name);
+        moveSel.innerHTML = createDaySelectOptions("day:" + dayNum);
+        moveSel.addEventListener("change", () => {
+          assignPlace(place.id, moveSel.value);
+          showToast(moveSel.value === "none" ? "Removed from plan" : "Moved " + place.name);
+        });
+
+        actions.append(upBtn, downBtn, moveSel);
+        row.append(num, main, actions);
+        itemsWrap.appendChild(row);
+      });
+
+      card.append(header, itemsWrap);
+      el.planContent.appendChild(card);
+    }
+
+    // Shortlist section
+    if (state.plan.shortlist.length > 0) {
+      const slPlaces = state.plan.shortlist.map((id) => placeById.get(id)).filter(Boolean);
+      const card = document.createElement("section");
+      card.className = "day-card";
+
+      const header = document.createElement("div");
+      header.className = "day-card-header";
+      header.innerHTML =
+        '<div><h3 class="day-card-title">&#9733; Shortlist</h3>' +
+        '<div class="day-card-sub">' + slPlaces.length + (slPlaces.length === 1 ? " unassigned place" : " unassigned places") + "</div></div>";
+
+      const mapBtn = document.createElement("button");
+      mapBtn.type = "button";
+      mapBtn.className = "day-map-btn";
+      mapBtn.textContent = "Show on Map";
+      mapBtn.addEventListener("click", () => {
+        state.dayFocus = "shortlist";
+        if (!isDesktop()) setTab("map");
+        updateAll();
+        fitMapToPlaces(getFilteredPlaces());
+      });
+      header.appendChild(mapBtn);
+
+      const itemsWrap = document.createElement("div");
+      itemsWrap.className = "day-items";
+
+      for (const place of slPlaces) {
+        const row = document.createElement("div");
+        row.className = "day-item";
+
+        const dot = document.createElement("span");
+        dot.className = "zone-dot";
+        dot.style.background = COLORS[place.zone] || "#5b564e";
+
+        const main = document.createElement("button");
+        main.type = "button";
+        main.className = "day-item-main";
+        main.innerHTML =
+          '<div class="day-item-name">' + escapeHtml(place.name) + "</div>" +
+          '<div class="day-item-meta">' + escapeHtml(place.town || place.zone) + "</div>";
+        main.addEventListener("click", () => openPlaceDetail(place.id, true));
+
+        const moveSel = document.createElement("select");
+        moveSel.className = "day-move-select";
+        moveSel.setAttribute("aria-label", "Assign " + place.name + " to a day");
+        moveSel.innerHTML = createDaySelectOptions("shortlist");
+        moveSel.addEventListener("change", () => {
+          assignPlace(place.id, moveSel.value);
+          showToast(moveSel.value === "none" ? "Removed from Shortlist" : "Updated plan");
+        });
+
+        row.append(dot, main, moveSel);
+        itemsWrap.appendChild(row);
+      }
+
+      card.append(header, itemsWrap);
+      el.planContent.appendChild(card);
+    }
+
+    // Add Day button
+    const addDayWrap = document.createElement("div");
+    addDayWrap.style.cssText = "display:flex;justify-content:center;padding-top:6px;";
+    const addDayBtn = document.createElement("button");
+    addDayBtn.type = "button";
+    addDayBtn.className = "btn-outline";
+    addDayBtn.textContent = "+ Add Day " + (state.plan.dayCount + 1);
+    addDayBtn.addEventListener("click", () => {
+      state.plan.dayCount++;
+      savePlan();
+      renderPlan();
+      showToast("Added Day " + state.plan.dayCount + " to day picker");
+    });
+    addDayWrap.appendChild(addDayBtn);
+    el.planContent.appendChild(addDayWrap);
+  }
+
+  // ==================== PLACE DETAIL SHEET ====================
+  function openPlaceDetail(id, panMap) {
+    const place = placeById.get(id);
+    if (!place) return;
+    state.selectedId = id;
+    history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(id));
+
+    const thumbUrl = getPrimaryThumb(place);
+    const asgn = getPlaceAssignment(place.id);
+    const asgnVal = asgn.type === "day" ? "day:" + asgn.day : asgn.type === "shortlist" ? "shortlist" : "none";
+    const selectClass = asgn.type === "day" ? "" : asgn.type === "shortlist" ? " is-shortlist" : " is-unassigned";
+
+    let dayOptions = '<option value="none"' + (asgnVal === "none" ? " selected" : "") + ">+ Add to My Plan</option>";
+    dayOptions += '<option value="shortlist"' + (asgnVal === "shortlist" ? " selected" : "") + ">&#9733; Shortlist</option>";
+    for (let d = 1; d <= state.plan.dayCount; d++) {
+      const val = "day:" + d;
+      dayOptions += '<option value="' + val + '"' + (asgnVal === val ? " selected" : "") + ">Day " + d + "</option>";
+    }
+
+    const heroHtml = thumbUrl
+      ? '<div class="detail-hero"><img src="' + thumbUrl + '" alt="' + escapeHtml(place.name) + '"><div class="detail-hero-scrim">' +
+        '<span class="hero-badge"><span class="zone-dot" style="background:' + (COLORS[place.zone] || "#fff") + '"></span>' + escapeHtml(place.zone) + "</span>" +
+        (place.pin === "example" ? '<span class="hero-badge hero-badge--example">Example pin</span>' : '<span class="hero-badge">Exact pin</span>') +
+        "</div></div>"
+      : '<div class="detail-hero detail-hero--editorial" style="background:linear-gradient(135deg,' + (COLORS[place.zone] || "#2b4570") + ', #1a1917)">' +
+        '<span class="hero-badge">' + escapeHtml(place.zone) + "</span>" +
+        (place.pin === "example" ? '<span class="hero-badge hero-badge--example">Example pin</span>' : '<span class="hero-badge">Exact pin</span>') +
+        "</div>";
+
+    const tagsHtml = (place.types || [])
+      .map((t) => '<span class="tag-chip">' + escapeHtml(t) + "</span>")
+      .join("");
+
+    // Reels strip (only use <img> when thumb exists in AVAILABLE_THUMBS — zero 404s)
+    let reelsHtml = "";
+    if (place.reels && place.reels.length) {
+      const cards = place.reels.map((url, idx) => {
+        const code = reelCode(url);
+        const hasThumb = code && AVAILABLE_THUMBS.has(code);
+        return (
+          '<a class="reel-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<div class="reel-thumb">' +
+          (hasThumb
+            ? '<img src="thumbs/' + code + '.jpg" alt="Instagram Reel ' + (idx + 1) + '" loading="lazy">'
+            : '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"></rect><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>') +
+          '<span class="reel-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>' +
+          '</div><div class="reel-label">Reel ' + (idx + 1) + "</div></a>"
+        );
+      }).join("");
+      reelsHtml =
+        '<div class="detail-section"><h3>Instagram Reels</h3><div class="reels-strip">' +
+        cards +
+        '</div><p class="footnote">Reels were matched from public captions; videos were not watched.</p></div>';
+    }
+
+    // Nearby places
+    const nearby = getNearbyPlaces(place, 3);
+    const nearbyHtml = nearby.length
+      ? '<div class="detail-section"><h3>Nearby on this map</h3><div class="nearby-list">' +
+        nearby.map(({ place: np, km }) =>
+          '<button type="button" class="nearby-item" data-nearby-id="' + escapeHtml(np.id) + '">' +
+          '<div><div class="nearby-name">' + escapeHtml(np.name) + '</div><div class="nearby-meta">' + escapeHtml((np.town || np.zone) + " · " + (np.types || []).slice(0, 2).join(", ")) + "</div></div>" +
+          '<span class="nearby-dist">' + formatDist(km) + "</span></button>"
+        ).join("") +
+        "</div></div>"
+      : "";
+
+    el.detailScroll.innerHTML =
+      heroHtml +
+      '<h2 class="detail-title">' + escapeHtml(place.name) + "</h2>" +
+      '<div class="detail-subtitle">' +
+      "<span>" + escapeHtml(place.town && place.town !== place.zone ? place.town + ", " + place.zone : place.zone) + "</span>" +
+      (tagsHtml ? "<span>·</span>" + tagsHtml : "") +
+      "</div>" +
+      '<div class="detail-actions">' +
+      '<div class="day-assign-wrap">' +
+      '<select class="day-assign-select' + selectClass + '" id="detail-day-select" aria-label="Assign to trip day">' + dayOptions + "</select>" +
+      '<svg class="day-assign-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="' + (asgn.type === "none" ? "#2b4570" : "#ffffff") + '" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>' +
+      "</div>" +
+      '<a class="action-pill" href="' + googleMapsUrl(place) + '" target="_blank" rel="noopener noreferrer">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>' +
+      "<span>Maps</span></a>" +
+      '<button type="button" class="action-pill" id="detail-share-btn" aria-label="Copy share link">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>' +
+      "</button>" +
+      "</div>" +
+      '<div class="info-tiles">' +
+      '<div class="info-tile"><div class="info-tile-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Time</div><div class="info-tile-value">' + escapeHtml(place.time || "Flexible") + "</div></div>" +
+      '<div class="info-tile"><div class="info-tile-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M6 6l6 6 6-6M7 14h10M7 18h10"></path></svg>Cost</div><div class="info-tile-value">' + escapeHtml(place.cost || "Varies") + "</div></div>" +
+      "</div>" +
+      (place.brief ? '<div class="detail-section"><h3>What it is</h3><p>' + escapeHtml(place.brief) + "</p></div>" : "") +
+      (place.tips ? '<div class="tips-box"><h3>Traveler Notes</h3><p>' + escapeHtml(place.tips) + "</p></div>" : "") +
+      reelsHtml +
+      nearbyHtml;
+
+    el.detailScroll.scrollTop = 0;
+
+    // Bind detail sheet controls
+    const daySel = document.getElementById("detail-day-select");
+    daySel.addEventListener("change", () => {
+      const val = daySel.value;
+      assignPlace(place.id, val);
+      const label = val === "none" ? "Removed from plan" : val === "shortlist" ? "Saved to Shortlist" : "Added to Day " + val.slice(4);
+      showToast(label);
+      openPlaceDetail(place.id, false);
+    });
+
+    document.getElementById("detail-share-btn").addEventListener("click", async () => {
+      const shareUrl = location.origin + location.pathname + "#" + encodeURIComponent(place.id);
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Link copied");
+      } catch (_) {
+        showToast("Link ready in address bar");
+      }
+    });
+
+    el.detailScroll.querySelectorAll("[data-nearby-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openPlaceDetail(btn.getAttribute("data-nearby-id"), true);
+      });
+    });
+
+    // Open sheet
+    el.filterSheet.classList.remove("is-open");
+    el.detailSheet.classList.add("is-open");
+    el.backdrop.classList.add("is-open");
+
+    renderMap();
+    if (panMap) {
+      const zoom = Math.max(map.getZoom(), 13);
+      if (isDesktop()) {
+        map.flyTo([place.lat, place.lng], zoom, { duration: 0.45 });
+      } else {
+        const pt = map.project([place.lat, place.lng], zoom);
+        pt.y += window.innerHeight * 0.24;
+        map.flyTo(map.unproject(pt, zoom), zoom, { duration: 0.45 });
+      }
+    }
+  }
+
+  function closeSheets() {
+    el.detailSheet.classList.remove("is-open");
+    el.filterSheet.classList.remove("is-open");
+    el.backdrop.classList.remove("is-open");
+    if (state.selectedId) {
+      state.selectedId = null;
+      updateFilterHash();
+      renderMap();
+      renderExplore();
+    }
+  }
+
+  // ==================== FILTER SHEET ====================
+  function openFilterSheet() {
+    renderFilterSheetBody();
+    el.detailSheet.classList.remove("is-open");
+    el.filterSheet.classList.add("is-open");
+    el.backdrop.classList.add("is-open");
+  }
+
+  function renderFilterSheetBody() {
+    el.filterScroll.innerHTML = "";
+
+    const title = document.createElement("h2");
+    title.className = "filter-sheet-title";
+    title.textContent = "Filter places";
+    el.filterScroll.appendChild(title);
+
+    // Experience Type
+    const kindGroup = document.createElement("div");
+    kindGroup.className = "filter-group";
+    kindGroup.innerHTML = '<div class="filter-group-label">Experience type</div>';
+    const kindWrap = document.createElement("div");
+    kindWrap.className = "chip-wrap";
+    for (const [val, lbl] of [["all", "All types"], ...KINDS.map((k) => [k, k])]) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "filter-chip";
+      chip.setAttribute("aria-pressed", state.kind === val ? "true" : "false");
+      chip.textContent = lbl;
+      chip.addEventListener("click", () => {
+        state.dayFocus = null;
+        state.kind = val;
+        renderFilterSheetBody();
+        updateAll();
+      });
+      kindWrap.appendChild(chip);
+    }
+    kindGroup.appendChild(kindWrap);
+    el.filterScroll.appendChild(kindGroup);
+
+    // Town filter (when an area is picked)
+    if (state.area !== "all") {
+      const areaObj = areaById(state.area);
+      const towns = [...new Set(PLACES.filter((p) => areaObj && areaObj.zones.includes(p.zone)).map(townKey))].sort();
+      if (towns.length > 1) {
+        const townGroup = document.createElement("div");
+        townGroup.className = "filter-group";
+        townGroup.innerHTML = '<div class="filter-group-label">Town / Neighbourhood</div>';
+        const townWrap = document.createElement("div");
+        townWrap.className = "chip-wrap";
+        for (const [val, lbl] of [["all", "All towns"], ...towns.map((t) => [t, t === "__none__" ? "General" : t])]) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "filter-chip";
+          chip.setAttribute("aria-pressed", state.town === val ? "true" : "false");
+          chip.textContent = lbl;
+          chip.addEventListener("click", () => {
+            state.dayFocus = null;
+            state.town = val;
+            renderFilterSheetBody();
+            updateAll();
+          });
+          townWrap.appendChild(chip);
+        }
+        townGroup.appendChild(townWrap);
+        el.filterScroll.appendChild(townGroup);
+      }
+    }
+
+    // Trip status
+    const planGroup = document.createElement("div");
+    planGroup.className = "filter-group";
+    planGroup.innerHTML = '<div class="filter-group-label">Trip plan status</div>';
+    const planWrap = document.createElement("div");
+    planWrap.className = "chip-wrap";
+    for (const [val, lbl] of [
+      ["all", "All"],
+      ["planned", "In My Plan"],
+      ["shortlist", "Shortlisted"],
+      ["unplanned", "Not yet planned"]
+    ]) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "filter-chip";
+      chip.setAttribute("aria-pressed", state.planFilter === val ? "true" : "false");
+      chip.textContent = lbl;
+      chip.addEventListener("click", () => {
+        state.dayFocus = null;
+        state.planFilter = val;
+        renderFilterSheetBody();
+        updateAll();
+      });
+      planWrap.appendChild(chip);
+    }
+    planGroup.appendChild(planWrap);
+    el.filterScroll.appendChild(planGroup);
+
+    // Pin precision
+    const pinGroup = document.createElement("div");
+    pinGroup.className = "filter-group";
+    pinGroup.innerHTML = '<div class="filter-group-label">Pin type</div>';
+    const pinWrap = document.createElement("div");
+    pinWrap.className = "chip-wrap";
+    for (const [val, lbl] of [
+      ["all", "All pins"],
+      ["exact", "Exact locations"],
+      ["example", "Example spots"]
+    ]) {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "filter-chip";
+      chip.setAttribute("aria-pressed", state.pinFilter === val ? "true" : "false");
+      chip.textContent = lbl;
+      chip.addEventListener("click", () => {
+        state.dayFocus = null;
+        state.pinFilter = val;
+        renderFilterSheetBody();
+        updateAll();
+      });
+      pinWrap.appendChild(chip);
+    }
+    pinGroup.appendChild(pinWrap);
+    el.filterScroll.appendChild(pinGroup);
+
+    const n = getFilteredPlaces().length;
+    el.filterApply.textContent = "Show " + n + (n === 1 ? " place" : " places");
+  }
+
+  function resetFilters() {
+    state.area = "all";
+    state.town = "all";
+    state.kind = "all";
+    state.pinFilter = "all";
+    state.planFilter = "all";
+    state.dayFocus = null;
+    state.query = "";
+    syncSearchInputs();
+    updateFilterHash();
+    updateAll();
+    fitMapToPlaces(getFilteredPlaces());
+    if (el.filterSheet.classList.contains("is-open")) renderFilterSheetBody();
+  }
+
+  // ==================== EXPORT / COPY PLAN ====================
+  function buildPlanText() {
+    const lines = ["Japan Trip Itinerary", "====================", ""];
+    const dayNumbers = Object.keys(state.plan.days)
+      .map(Number)
+      .filter((d) => (state.plan.days[d] || []).length > 0)
+      .sort((a, b) => a - b);
+
+    for (const d of dayNumbers) {
+      lines.push("Day " + d);
+      const list = state.plan.days[d].map((id) => placeById.get(id)).filter(Boolean);
+      list.forEach((p, idx) => {
+        lines.push("  " + (idx + 1) + ". " + p.name + " (" + (p.town || p.zone) + ")");
+        if (p.time || p.cost) {
+          lines.push("     " + [p.time, p.cost].filter(Boolean).join(" | "));
+        }
+        lines.push("     " + googleMapsUrl(p));
+      });
+      lines.push("");
+    }
+
+    if (state.plan.shortlist.length) {
+      lines.push("Shortlist (Unassigned)");
+      for (const id of state.plan.shortlist) {
+        const p = placeById.get(id);
+        if (p) lines.push("  - " + p.name + " (" + (p.town || p.zone) + ")");
+      }
+      lines.push("");
+    }
+
+    return lines.join("\n");
+  }
+
+  // ==================== TABS & RESPONSIVE LAYOUT ====================
+  function setTab(nextTab) {
+    state.tab = nextTab;
+    if (nextTab === "explore" || nextTab === "plan") {
+      state.desktopTab = nextTab;
+    }
+    applyLayout();
+  }
+
+  function applyLayout() {
+    const desktop = isDesktop();
+    if (desktop) {
+      el.explorePane.hidden = state.desktopTab !== "explore";
+      el.planPane.hidden = state.desktopTab !== "plan";
+      el.desktopTabs.forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.desktopTab === state.desktopTab ? "true" : "false");
+      });
+    } else {
+      el.explorePane.hidden = state.tab !== "explore";
+      el.planPane.hidden = state.tab !== "plan";
+      el.navTabs.forEach((btn) => {
+        btn.setAttribute("aria-selected", btn.dataset.tab === state.tab ? "true" : "false");
+      });
+    }
+    setTimeout(() => map.invalidateSize(), 60);
+  }
+
+  // ==================== SEARCH SYNC ====================
+  function syncSearchInputs() {
+    if (el.mapSearch.value !== state.query) el.mapSearch.value = state.query;
+    if (el.exploreSearch.value !== state.query) el.exploreSearch.value = state.query;
+    const hasQ = state.query.length > 0;
+    el.mapSearchClear.hidden = !hasQ;
+    el.exploreSearchClear.hidden = !hasQ;
+  }
+
+  function onSearchInput(val) {
+    state.query = val;
+    if (val.trim()) state.dayFocus = null;
+    syncSearchInputs();
+    updateAll();
+  }
+
+  // ==================== HASH ROUTING ====================
+  function updateFilterHash() {
+    let hash = "";
+    if (state.area !== "all") {
+      hash = "#area/" + state.area;
+      if (state.town !== "all") {
+        hash += "/" + encodeURIComponent(state.town === "__none__" ? "_" : state.town);
+      }
+    }
+    history.replaceState(null, "", location.pathname + location.search + hash);
+  }
+
+  function readHash() {
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!hash) return;
+
+    const townFrom = (parts) => {
+      if (parts.length < 2) return "all";
+      const raw = parts.slice(1).join("/");
+      return raw === "_" ? "__none__" : raw;
+    };
+
+    if (hash.startsWith("town/")) {
+      const name = hash.slice(5);
+      const place = PLACES.find((p) => p.town === name);
+      if (place) {
+        state.area = areaForZone(place.zone).id;
+        state.town = townKey(place);
+        updateAll();
+        fitMapToPlaces(getFilteredPlaces());
+      }
+      return;
+    }
+
+    if (hash.startsWith("area/")) {
+      const parts = hash.slice(5).split("/");
+      if (areaById(parts[0])) {
+        state.area = parts[0];
+        state.town = townFrom(parts);
+        updateAll();
+        fitMapToPlaces(getFilteredPlaces());
+      }
+      return;
+    }
+
+    if (hash.startsWith("zone/")) {
+      const parts = hash.slice(5).split("/");
+      const zoneName = ZONES.find((z) => z.toLowerCase() === parts[0].toLowerCase());
+      if (zoneName) {
+        state.area = areaForZone(zoneName).id;
+        state.town = townFrom(parts);
+        updateAll();
+        fitMapToPlaces(getFilteredPlaces());
+      }
+      return;
+    }
+
+    if (placeById.has(hash)) {
+      openPlaceDetail(hash, true);
+    }
+  }
+
+  // ==================== UTILS ====================
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function updateAll() {
+    renderAreaPills(el.mapAreaPills);
+    renderAreaPills(el.exploreAreaPills);
+    updateFilterButtons();
+    renderMap();
+    renderExplore();
+    renderPlan();
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  el.mapSearch.addEventListener("input", (e) => onSearchInput(e.target.value));
+  el.exploreSearch.addEventListener("input", (e) => onSearchInput(e.target.value));
+  el.mapSearchClear.addEventListener("click", () => onSearchInput(""));
+  el.exploreSearchClear.addEventListener("click", () => onSearchInput(""));
+
+  el.mapFilterBtn.addEventListener("click", openFilterSheet);
+  el.exploreFilterBtn.addEventListener("click", openFilterSheet);
+  el.filterClose.addEventListener("click", closeSheets);
+  el.detailClose.addEventListener("click", closeSheets);
+  el.backdrop.addEventListener("click", closeSheets);
+  el.filterReset.addEventListener("click", resetFilters);
+  el.filterApply.addEventListener("click", () => {
+    closeSheets();
+    fitMapToPlaces(getFilteredPlaces());
+  });
+
+  el.dayFocusClear.addEventListener("click", () => {
+    state.dayFocus = null;
+    updateAll();
+    fitMapToPlaces(getFilteredPlaces());
+  });
+
+  el.fabFit.addEventListener("click", () => {
+    fitMapToPlaces(getFilteredPlaces());
+  });
+
+  el.fabPlanToggle.addEventListener("click", () => {
+    state.dayFocus = null;
+    state.planFilter = state.planFilter === "planned" ? "all" : "planned";
+    updateAll();
+    const list = getFilteredPlaces();
+    if (list.length) {
+      fitMapToPlaces(list);
+    } else if (state.planFilter === "planned") {
+      showToast("No places in My Plan yet");
+    }
+  });
+
+  el.groupAreaBtn.addEventListener("click", () => {
+    state.groupBy = "area";
+    renderExplore();
+  });
+
+  el.groupTypeBtn.addEventListener("click", () => {
+    state.groupBy = "type";
+    renderExplore();
+  });
+
+  el.navTabs.forEach((btn) => {
+    btn.addEventListener("click", () => setTab(btn.dataset.tab));
+  });
+
+  el.desktopTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.desktopTab = btn.dataset.desktopTab;
+      applyLayout();
+    });
+  });
+
+  el.planCopyBtn.addEventListener("click", async () => {
+    const stats = getPlanStats();
+    if (stats.total === 0) {
+      showToast("Add places to your plan first");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(buildPlanText());
+      showToast("Itinerary copied to clipboard");
+    } catch (_) {
+      showToast("Could not copy automatically");
+    }
+  });
+
+  el.planExportBtn.addEventListener("click", () => {
+    const stats = getPlanStats();
+    if (stats.total === 0) {
+      showToast("Add places to your plan first");
+      return;
+    }
+    const blob = new Blob([JSON.stringify(state.plan, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "japan-trip-plan.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Exported japan-trip-plan.json");
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSheets();
+  });
+
+  window.addEventListener("hashchange", readHash);
+  window.addEventListener("resize", applyLayout);
+
+  // ==================== BOOT ====================
+  syncSearchInputs();
+  updateAll();
+  applyLayout();
+  fitMapToPlaces(PLACES);
+  readHash();
+})();
