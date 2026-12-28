@@ -384,6 +384,40 @@
     return matchesQuery(place, state.query);
   }
 
+  // "My Selections" = every saved place (Shortlist + every day).
+  function getSelectedPlaces() {
+    return PLACES.filter((p) => getPlaceAssignment(p.id).type !== "none");
+  }
+
+  function isSelectionsOnly() {
+    return state.planFilter === "planned" && state.dayFocus === null;
+  }
+
+  function toggleSelectionsOnMap() {
+    if (isSelectionsOnly()) {
+      state.planFilter = "all";
+      updateAll();
+      fitMapToPlaces(getFilteredMapPlaces());
+      return;
+    }
+    if (!getSelectedPlaces().length) {
+      showToast("No selections yet — save places to see them on the map");
+      return;
+    }
+    // Show ONLY the selections: drop region/town/kind/pin/search/day focus.
+    state.dayFocus = null;
+    state.area = "all";
+    state.town = "all";
+    state.kind = "all";
+    state.pinFilter = "all";
+    state.query = "";
+    state.planFilter = "planned";
+    syncMapSearch();
+    updateFilterHash();
+    updateAll();
+    fitMapToPlaces(getFilteredMapPlaces());
+  }
+
   function getFilteredMapPlaces() {
     if (typeof state.dayFocus === "number") {
       const ids = state.plan.days[state.dayFocus] || [];
@@ -693,8 +727,20 @@
       }
     }
 
-    el.mapCountPill.textContent = list.length + (list.length === 1 ? " place" : " places");
-    el.fabPlanToggle.classList.toggle("is-active", state.planFilter === "planned" && state.dayFocus === null);
+    const selOnly = isSelectionsOnly();
+    const selCount = getSelectedPlaces().length;
+    if (selOnly) {
+      el.mapCountPill.textContent = list.length === selCount
+        ? selCount + " selected"
+        : list.length + " of " + selCount + " selected";
+    } else {
+      el.mapCountPill.textContent = list.length + (list.length === 1 ? " place" : " places");
+    }
+    el.fabPlanToggle.classList.toggle("is-active", selOnly);
+    el.fabPlanToggle.setAttribute("aria-pressed", selOnly ? "true" : "false");
+    const fabLabel = el.fabPlanToggle.querySelector("span");
+    if (fabLabel) fabLabel.textContent = selOnly ? "Showing Selections · Show All" : "Selections (" + selCount + ")";
+    el.fabPlanToggle.setAttribute("aria-label", selOnly ? "Showing only my selections. Show all places" : "Show my " + selCount + " selections on the map");
   }
 
   function renderMapAreaPills() {
@@ -703,13 +749,34 @@
     for (const a of AREAS) {
       counts[a.id] = PLACES.filter((p) => a.zones.includes(p.zone)).length;
     }
+    const selOnly = isSelectionsOnly();
+    const selCount = getSelectedPlaces().length;
 
-    const items = [{ id: "all", label: "All Japan", color: null }, ...AREAS];
+    const items = [{ id: "all", label: "All Japan", color: null }, { id: "__selections__", label: "My Selections", color: null }, ...AREAS];
     for (const item of items) {
       const btn = document.createElement("button");
       btn.type = "button";
+      if (item.id === "__selections__") {
+        btn.className = "area-pill area-pill--selections";
+        btn.id = "map-selections-pill";
+        btn.setAttribute("aria-pressed", selOnly ? "true" : "false");
+        btn.setAttribute("aria-label", "Show my selections on the map (" + selCount + ")");
+        const star = document.createElement("span");
+        star.className = "pill-star";
+        star.setAttribute("aria-hidden", "true");
+        star.textContent = "★";
+        const sl = document.createElement("span");
+        sl.textContent = item.label;
+        const sc = document.createElement("span");
+        sc.className = "pill-count";
+        sc.textContent = selCount;
+        btn.append(star, sl, sc);
+        btn.addEventListener("click", toggleSelectionsOnMap);
+        el.mapAreaPills.appendChild(btn);
+        continue;
+      }
       btn.className = "area-pill";
-      btn.setAttribute("aria-pressed", state.area === item.id && state.dayFocus === null ? "true" : "false");
+      btn.setAttribute("aria-pressed", state.area === item.id && state.dayFocus === null && !selOnly ? "true" : "false");
 
       if (item.color) {
         const dot = document.createElement("span");
@@ -726,6 +793,7 @@
 
       btn.addEventListener("click", () => {
         state.dayFocus = null;
+        if (state.planFilter === "planned") state.planFilter = "all";
         state.area = item.id;
         state.town = "all";
         updateFilterHash();
@@ -2098,6 +2166,7 @@
   }
 
   function updateAll() {
+    if (isSelectionsOnly() && !getSelectedPlaces().length) state.planFilter = "all";
     renderMapAreaPills();
     updateFilterButton();
     renderMap();
@@ -2347,17 +2416,7 @@
     fitMapToPlaces(getFilteredMapPlaces());
   });
 
-  el.fabPlanToggle.addEventListener("click", () => {
-    state.dayFocus = null;
-    state.planFilter = state.planFilter === "planned" ? "all" : "planned";
-    updateAll();
-    const list = getFilteredMapPlaces();
-    if (list.length) {
-      fitMapToPlaces(list);
-    } else if (state.planFilter === "planned") {
-      showToast("No places in My Plan yet");
-    }
-  });
+  el.fabPlanToggle.addEventListener("click", toggleSelectionsOnMap);
 
   el.navTabs.forEach((btn) => {
     btn.addEventListener("click", () => setTab(btn.dataset.tab));
