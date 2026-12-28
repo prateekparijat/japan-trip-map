@@ -123,7 +123,8 @@
     itineraries: [],
     itineraryRequest: null,
     itinerariesUpdatedAt: null,
-    itineraryOption: 0
+    itineraryOption: 0,
+    itinMapRoute: null          // null | { optionIdx, dayNum, label, stops }
   };
 
   function loadPlan() {
@@ -391,7 +392,7 @@
   }
 
   function isSelectionsOnly() {
-    return state.planFilter === "planned" && state.dayFocus === null;
+    return state.planFilter === "planned" && state.dayFocus === null && state.itinMapRoute === null;
   }
 
   function toggleSelectionsOnMap() {
@@ -405,7 +406,8 @@
       showToast("No selections yet — save places to see them on the map");
       return;
     }
-    // Show ONLY the selections: drop region/town/kind/pin/search/day focus.
+    // Show ONLY the selections: drop region/town/kind/pin/search/day focus/itinerary route.
+    state.itinMapRoute = null;
     state.dayFocus = null;
     state.area = "all";
     state.town = "all";
@@ -432,6 +434,7 @@
   }
 
   function jumpToMapWithFilters({ area = "all", kind = "all", town = "all" }) {
+    state.itinMapRoute = null;
     state.dayFocus = null;
     state.area = area;
     state.kind = kind;
@@ -683,10 +686,62 @@
     map.fitBounds(bounds.pad(0.18), Object.assign({ animate: true, maxZoom: 14 }, mapPadding()));
   }
 
+  function buildItinRouteIcon(orderIdx, stop) {
+    const isSelected = stop.id && state.selectedId === stop.id;
+    return L.divIcon({
+      className: "",
+      html: '<div class="map-pin map-pin--itin-route' + (isSelected ? " map-pin--selected" : "") + '">' + (orderIdx + 1) + "</div>",
+      iconSize: [30, 30],
+      iconAnchor: [15, 15]
+    });
+  }
+
   function renderMap() {
     const list = getFilteredMapPlaces();
     clusterGroup.clearLayers();
     dayRouteLayer.clearLayers();
+
+    if (state.itinMapRoute && state.itinMapRoute.stops && state.itinMapRoute.stops.length) {
+      const route = state.itinMapRoute;
+      const latlngs = [];
+      route.stops.forEach((stop, idx) => {
+        const ll = [stop.lat, stop.lng];
+        latlngs.push(ll);
+        const m = L.marker(ll, {
+          icon: buildItinRouteIcon(idx, stop),
+          title: (idx + 1) + ". " + (stop.name || "Stop"),
+          zIndexOffset: 500 + idx
+        });
+        if (stop.id && placeById.has(stop.id)) {
+          m.on("click", () => openPlaceDetail(stop.id, true));
+        }
+        dayRouteLayer.addLayer(m);
+      });
+      if (latlngs.length > 1) {
+        L.polyline(latlngs, {
+          color: "#ffffff",
+          weight: 6,
+          opacity: 0.78
+        }).addTo(dayRouteLayer);
+        L.polyline(latlngs, {
+          color: "#c84b31",
+          weight: 3.5,
+          opacity: 0.88,
+          dashArray: route.dayNum === null ? "8 6" : null
+        }).addTo(dayRouteLayer);
+      }
+      el.dayFocusBanner.hidden = false;
+      el.dayFocusBanner.classList.add("is-itin-route");
+      el.dayFocusText.textContent = "Showing " + route.label + " · " + route.stops.length + (route.stops.length === 1 ? " stop" : " stops");
+      el.dayFocusClear.textContent = "× Clear route";
+      el.mapCountPill.textContent = route.stops.length + (route.stops.length === 1 ? " route stop" : " route stops");
+      el.fabPlanToggle.classList.remove("is-active");
+      el.fabPlanToggle.setAttribute("aria-pressed", "false");
+      return;
+    }
+
+    el.dayFocusBanner.classList.remove("is-itin-route");
+    el.dayFocusClear.textContent = "Show all";
 
     if (typeof state.dayFocus === "number") {
       const latlngs = [];
@@ -793,6 +848,7 @@
       btn.append(lbl, cnt);
 
       btn.addEventListener("click", () => {
+        state.itinMapRoute = null;
         state.dayFocus = null;
         if (state.planFilter === "planned") state.planFilter = "all";
         state.area = item.id;
@@ -2179,7 +2235,7 @@
   // ==================== EVENT LISTENERS ====================
   el.mapSearch.addEventListener("input", (e) => {
     state.query = e.target.value;
-    if (state.query.trim()) state.dayFocus = null;
+    if (state.query.trim()) { state.dayFocus = null; state.itinMapRoute = null; }
     syncMapSearch();
     renderMap();
   });
@@ -2407,13 +2463,20 @@
   });
 
   el.dayFocusClear.addEventListener("click", () => {
+    const wasItin = !!state.itinMapRoute;
+    state.itinMapRoute = null;
     state.dayFocus = null;
     state.kind = "all";
     updateAll();
     fitMapToPlaces(getFilteredMapPlaces());
+    if (wasItin && state.planSection === "itineraries") renderPlan();
   });
 
   el.fabFit.addEventListener("click", () => {
+    if (state.itinMapRoute && state.itinMapRoute.stops.length) {
+      fitMapToPlaces(state.itinMapRoute.stops);
+      return;
+    }
     fitMapToPlaces(getFilteredMapPlaces());
   });
 
@@ -3386,7 +3449,15 @@
   }
 
   // ==================== MY PLAN: SELECTED / ITINERARIES ====================
-  const itinUi = { noteOpen: false, noteDraft: "", sending: false };
+  const itinUi = {
+    noteOpen: false,
+    noteDraft: "",
+    noteExpanded: false,
+    sending: false,
+    confirmed: "",
+    subtab: "overview",
+    expandedDays: {}
+  };
 
   function setPlanSection(section, pushHistory) {
     const next = section === "itineraries" ? "itineraries" : "selected";
@@ -3476,6 +3547,217 @@
     return String(ref || "Stop");
   }
 
+  function resolveStopPlace(ref) {
+    const found = findPlaceLoose(ref);
+    if (found && Number.isFinite(found.lat) && Number.isFinite(found.lng)) return found;
+    if (isPlainObject(ref) && Number.isFinite(Number(ref.lat)) && Number.isFinite(Number(ref.lng))) {
+      return {
+        id: ref.id || ref.placeId || null,
+        name: stopLabel(ref, null),
+        lat: Number(ref.lat),
+        lng: Number(ref.lng)
+      };
+    }
+    return null;
+  }
+
+  function getDayRouteStops(day) {
+    const out = [];
+    const seen = new Set();
+    for (const ref of (Array.isArray(day && day.stops) ? day.stops : [])) {
+      const p = resolveStopPlace(ref);
+      if (!p) continue;
+      const key = p.id || (p.lat.toFixed(4) + "," + p.lng.toFixed(4));
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(p);
+    }
+    return out;
+  }
+
+  function getOptionRouteStops(opt) {
+    const out = [];
+    const seen = new Set();
+    const days = Array.isArray(opt && opt.days) ? opt.days : [];
+    for (const d of days) {
+      for (const p of getDayRouteStops(d)) {
+        const key = p.id || (p.lat.toFixed(4) + "," + p.lng.toFixed(4));
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(p);
+      }
+    }
+    return out;
+  }
+
+  function isItinRouteActive(optionIdx, dayNum) {
+    if (!state.itinMapRoute) return false;
+    return state.itinMapRoute.optionIdx === optionIdx && state.itinMapRoute.dayNum === (dayNum === undefined ? null : dayNum);
+  }
+
+  function showItinRouteOnMap(optionIdx, dayNum, label, stops) {
+    if (!stops || !stops.length) {
+      showToast("No mappable coordinates for this selection yet");
+      return;
+    }
+    if (isItinRouteActive(optionIdx, dayNum)) {
+      state.itinMapRoute = null;
+      renderMap();
+      fitMapToPlaces(getFilteredMapPlaces());
+      renderPlan();
+      return;
+    }
+    state.dayFocus = null;
+    state.itinMapRoute = {
+      optionIdx: optionIdx,
+      dayNum: dayNum === undefined ? null : dayNum,
+      label: label,
+      stops: stops
+    };
+    if (!isDesktop()) {
+      setTab("map");
+    }
+    renderMap();
+    renderPlan();
+    setTimeout(() => {
+      map.invalidateSize();
+      fitMapToPlaces(stops);
+    }, isDesktop() ? 20 : 120);
+  }
+
+  function getExpandedDaySet(optIdx, days) {
+    if (!itinUi.expandedDays[optIdx]) {
+      const firstNum = days.length ? (days[0].day || 1) : 1;
+      itinUi.expandedDays[optIdx] = new Set([firstNum]);
+    }
+    return itinUi.expandedDays[optIdx];
+  }
+
+  function shortCityLabel(city) {
+    return String(city || "")
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/\s*Castle Town/i, "")
+      .trim();
+  }
+
+  function shortBudgetLabel(raw) {
+    const s = textOf(raw);
+    if (!s) return "";
+    const noParen = s.replace(/\s*\([^)]*\)/g, "").trim();
+    return noParen.replace(/\s*\/\s*person/i, " /pp").replace(/\s+–\s+/g, "–");
+  }
+
+  function shortOptionTitle(opt, idx) {
+    const theme = textOf(opt.shortLabel || opt.theme);
+    if (theme) return theme;
+    const t = textOf(opt.title);
+    return t ? t.split("—")[0].split(":")[0].trim() : "Option " + (idx + 1);
+  }
+
+  function parseStayBadges(rawName) {
+    const text = textOf(rawName);
+    const badges = [];
+    const cleaned = text.replace(/\[([^\]]+)\]/g, (_, inner) => {
+      const low = inner.toLowerCase();
+      if (low.includes("castle")) {
+        badges.push({ kind: "castle", label: "Castle Stay" });
+      } else if (low.includes("nature") || low.includes("minshuku") || low.includes("ryokan") || low.includes("shukubo") || low.includes("temple")) {
+        badges.push({ kind: "nature", label: "Nature Stay" });
+      } else if (low.includes("splurge")) {
+        badges.push({ kind: "splurge", label: "Splurge" });
+      } else {
+        badges.push({ kind: "heritage", label: inner.trim() });
+      }
+      return "";
+    }).replace(/\s{2,}/g, " ").trim();
+    return { name: cleaned || text, badges: badges };
+  }
+
+  function optionHighlightLine(opt) {
+    const stays = Array.isArray(opt.stays) ? opt.stays : [];
+    const highlights = [];
+    for (const s of stays) {
+      const parsed = parseStayBadges(s.name);
+      if (parsed.badges.some((b) => b.kind === "castle")) {
+        highlights.push(shortCityLabel(s.city) + " castle");
+      } else if (parsed.badges.some((b) => b.kind === "nature")) {
+        highlights.push(shortCityLabel(s.city));
+      }
+    }
+    if (highlights.length) return highlights.slice(0, 3).join(" · ");
+    return textOf(opt.bestFor || opt.subtitle);
+  }
+
+  function deriveRouteSpine(opt) {
+    const stays = Array.isArray(opt.stays) ? opt.stays : [];
+    if (stays.length) {
+      return stays.map((s) => ({
+        city: shortCityLabel(s.city || "Stop"),
+        nights: Number(s.nights) || 0,
+        isSpecial: parseStayBadges(s.name).badges.length > 0
+      }));
+    }
+    const days = Array.isArray(opt.days) ? opt.days : [];
+    const hubs = [];
+    for (const d of days) {
+      const c = shortCityLabel(String(d.city || "").split("→").pop().split("&")[0].trim());
+      if (!c) continue;
+      if (hubs.length && hubs[hubs.length - 1].city === c) {
+        hubs[hubs.length - 1].nights += 1;
+      } else {
+        hubs.push({ city: c, nights: 1, isSpecial: false });
+      }
+    }
+    return hubs;
+  }
+
+  function findStayForDay(opt, dayIdx, totalDays) {
+    const stays = Array.isArray(opt.stays) ? opt.stays : [];
+    if (!stays.length || dayIdx >= totalDays - 1) return null;
+    let cursor = 0;
+    for (const s of stays) {
+      const n = Math.max(1, Number(s.nights) || 1);
+      if (dayIdx >= cursor && dayIdx < cursor + n) return s;
+      cursor += n;
+    }
+    return null;
+  }
+
+  function detectDayTransit(day) {
+    if (day.transit) return { icon: "🚆", label: textOf(day.transit) };
+    const blob = [day.title, day.city, day.summary, day.morning, day.afternoon].map(textOf).join(" ");
+    if (/shinkansen|bullet train/i.test(blob)) {
+      const dur = blob.match(/(\d+\s*h(?:r|rs)?(?:\s*\d+\s*m(?:in)?)?|~?\d+\s*min)/i);
+      return { icon: "🚄", label: "Shinkansen" + (dur ? " · " + dur[1].replace(/\s+/g, " ") : "") };
+    }
+    if (/ferry|boat/i.test(blob)) return { icon: "⛴", label: "Ferry" };
+    if (/ropeway|cable car/i.test(blob)) return { icon: "🚡", label: "Ropeway" };
+    if (/highway bus|alpico|nohi bus|bus\s*\(/i.test(blob)) return { icon: "🚌", label: "Alpine Bus" };
+    if (/thunderbird|haruka|rapi:t|limited express|kintetsu|fukuchiyama|odakyu|romancecar|jr\s+[a-z]/i.test(blob)) {
+      return { icon: "🚆", label: "JR / Express" };
+    }
+    if (/\bKIX\b|\bHND\b|\bNRT\b|arrive\s+tokyo|arrive\s+osaka|→\s*bengaluru/i.test(blob)) {
+      return { icon: "✈", label: "Flight" };
+    }
+    return null;
+  }
+
+  function shortDateLabel(raw) {
+    return textOf(raw).replace(/\s+20\d\d\b/, "").trim();
+  }
+
+  function getSkippedItems(skipped) {
+    if (!skipped) return { summary: "", items: [] };
+    if (Array.isArray(skipped)) return { summary: "", items: skipped };
+    if (isPlainObject(skipped)) {
+      return {
+        summary: textOf(skipped.summary || skipped.note || ""),
+        items: Array.isArray(skipped.items) ? skipped.items : []
+      };
+    }
+    return { summary: String(skipped), items: [] };
+  }
+
   function renderItineraries() {
     const root = document.createElement("div");
     root.className = "itin-view";
@@ -3489,7 +3771,7 @@
       empty.innerHTML =
         '<div class="itin-empty-mark" aria-hidden="true">旅</div>' +
         "<h3>No itineraries yet</h3>" +
-        "<p>Pick your favourite experiences across any device, then request an itinerary—2–3 complete 12–13 day options with best dates, flights, stays, and what to skip will appear here for everyone.</p>";
+        "<p>Pick your favourite experiences across any device, then request an itinerary—2–3 complete 12–13 day options with best dates, flights, stays, and what to skip will appear here automatically.</p>";
       root.appendChild(empty);
       el.planContent.appendChild(root);
       return;
@@ -3498,30 +3780,52 @@
     if (state.itineraryOption >= list.length) state.itineraryOption = 0;
 
     if (list.length > 1) {
-      const switcher = document.createElement("div");
-      switcher.className = "itin-switcher";
-      switcher.setAttribute("role", "tablist");
-      switcher.setAttribute("aria-label", "Itinerary options");
-      list.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "itin-switch-btn";
-        b.setAttribute("role", "tab");
-        b.setAttribute("aria-selected", i === state.itineraryOption ? "true" : "false");
-        b.dataset.itinOption = String(i);
-        b.innerHTML = "<span>Option " + (i + 1) + "</span>" +
-          (opt.shortLabel || opt.theme ? "<small>" + escapeHtml(textOf(opt.shortLabel || opt.theme)) + "</small>" : "");
-        b.addEventListener("click", () => {
-          state.itineraryOption = i;
-          renderPlan();
-        });
-        switcher.appendChild(b);
-      });
-      root.appendChild(switcher);
+      root.appendChild(buildOptionCompareStrip(list));
     }
 
     root.appendChild(buildItineraryOption(list[state.itineraryOption], state.itineraryOption));
     el.planContent.appendChild(root);
+  }
+
+  function buildOptionCompareStrip(list) {
+    const strip = document.createElement("div");
+    strip.className = "itin-compare-strip";
+    strip.setAttribute("role", "tablist");
+    strip.setAttribute("aria-label", "Compare itinerary options");
+
+    list.forEach((opt, i) => {
+      const active = i === state.itineraryOption;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "itin-compare-card" + (active ? " is-active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+      btn.dataset.itinOption = String(i);
+
+      const days = opt.durationDays || (Array.isArray(opt.days) ? opt.days.length : "");
+      const dates = shortDateLabel(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "));
+      const budget = shortBudgetLabel(opt.budgetInr || opt.budget || opt.estimatedBudgetInr);
+      const highlight = optionHighlightLine(opt);
+
+      btn.innerHTML =
+        '<div class="itin-compare-top">' +
+          '<span class="itin-compare-num">Option ' + (i + 1) + "</span>" +
+          (days ? '<span class="itin-compare-days">' + escapeHtml(String(days)) + "d</span>" : "") +
+        "</div>" +
+        '<div class="itin-compare-title">' + escapeHtml(shortOptionTitle(opt, i)) + "</div>" +
+        (dates ? '<div class="itin-compare-dates">' + escapeHtml(dates) + "</div>" : "") +
+        (budget ? '<div class="itin-compare-budget">' + escapeHtml(budget) + "</div>" : "") +
+        (highlight ? '<div class="itin-compare-hi">' + escapeHtml(highlight) + "</div>" : "");
+
+      btn.addEventListener("click", () => {
+        if (state.itineraryOption === i) return;
+        state.itineraryOption = i;
+        renderPlan();
+      });
+      strip.appendChild(btn);
+    });
+
+    return strip;
   }
 
   function buildItineraryRequestBar() {
@@ -3529,28 +3833,41 @@
     bar.className = "itin-request";
 
     const req = state.itineraryRequest;
-    const pending = req && req.status !== "fulfilled";
+    const pending = !!(req && req.status !== "fulfilled");
+    const hasNote = !!(req && req.note && String(req.note).trim());
 
     const top = document.createElement("div");
     top.className = "itin-request-top";
     const info = document.createElement("div");
     info.className = "itin-request-info";
+
     if (pending) {
-      info.innerHTML = '<strong>Itinerary requested</strong><span>' +
-        escapeHtml(formatWhen(req.requestedAt) || "") +
-        (req.selectedCount !== undefined ? " · " + Number(req.selectedCount) + " selected" : "") +
-        "</span>" + (req.note ? '<em class="itin-request-note">“' + escapeHtml(req.note) + "”</em>" : "");
+      info.innerHTML =
+        '<div class="itin-req-status is-pending"><span class="itin-req-dot"></span><strong>Generating itineraries…</strong></div>' +
+        "<span>Requested " + escapeHtml(formatWhen(req.requestedAt) || "just now") +
+        (req.selectedCount !== undefined ? " · " + Number(req.selectedCount) + " selected" : "") + "</span>";
+    } else if (req && req.status === "fulfilled") {
+      info.innerHTML =
+        '<div class="itin-req-status is-fulfilled"><span class="itin-req-dot"></span><strong>' + (hasNote ? "Your instructions" : "Shared itineraries") + "</strong></div>" +
+        "<span>Fulfilled " + escapeHtml(formatWhen(req.fulfilledAt || req.requestedAt) || "") +
+        (req.selectedCount !== undefined ? " · " + Number(req.selectedCount) + " selected" : "") + "</span>";
     } else {
-      info.innerHTML = "<strong>Shared 12–13 day itineraries</strong><span>Built from everyone's selected experiences</span>";
+      info.innerHTML =
+        '<div class="itin-req-status"><strong>Shared 12–13 day itineraries</strong></div>' +
+        "<span>Built automatically from everyone's selected experiences</span>";
     }
+
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "btn-primary itin-request-btn";
+    btn.className = hasNote || state.itineraries.length ? "btn-outline itin-request-btn" : "btn-primary itin-request-btn";
     btn.id = "itin-request-btn";
-    btn.textContent = pending ? "Update request" : (state.itineraries.length ? "Refresh Itineraries" : "Request Itineraries");
+    btn.textContent = pending ? "Edit request" : (state.itineraries.length ? "Edit & Refresh" : "Request Itineraries");
     btn.setAttribute("aria-expanded", itinUi.noteOpen ? "true" : "false");
     btn.addEventListener("click", () => {
       itinUi.noteOpen = !itinUi.noteOpen;
+      if (itinUi.noteOpen && !itinUi.noteDraft && req && req.note) {
+        itinUi.noteDraft = req.note;
+      }
       renderPlan();
       if (itinUi.noteOpen) {
         const ta = document.getElementById("itin-note");
@@ -3560,18 +3877,41 @@
     top.append(info, btn);
     bar.appendChild(top);
 
+    if (hasNote && !itinUi.noteOpen) {
+      const noteText = String(req.note).trim();
+      const isLong = noteText.length > 130 || noteText.split("\n").length > 2;
+      const instr = document.createElement("div");
+      instr.className = "itin-instr-card";
+      const p = document.createElement("div");
+      p.className = "itin-instr-text" + (isLong && !itinUi.noteExpanded ? " is-clamped" : "");
+      p.textContent = noteText;
+      instr.appendChild(p);
+      if (isLong) {
+        const tog = document.createElement("button");
+        tog.type = "button";
+        tog.className = "itin-instr-toggle";
+        tog.textContent = itinUi.noteExpanded ? "Show less" : "Show full instructions";
+        tog.addEventListener("click", () => {
+          itinUi.noteExpanded = !itinUi.noteExpanded;
+          renderPlan();
+        });
+        instr.appendChild(tog);
+      }
+      bar.appendChild(instr);
+    }
+
     if (itinUi.noteOpen) {
       const box = document.createElement("div");
       box.className = "itin-note-box";
       box.innerHTML =
-        '<label for="itin-note">Anything to keep in mind? <span>(optional)</span></label>' +
-        '<textarea id="itin-note" rows="3" maxlength="600" placeholder="e.g. hotel budget, relaxed pace, must-haves…"></textarea>' +
+        '<label for="itin-note">Custom instructions <span>(optional · pre-filled with your last request)</span></label>' +
+        '<textarea id="itin-note" rows="3" maxlength="600" placeholder="e.g. bullet train, castle stay, hosted nature stay, pace, budget…"></textarea>' +
         '<div class="itin-note-actions">' +
         '<button type="button" class="btn-outline" id="itin-note-cancel">Cancel</button>' +
-        '<button type="button" class="btn-primary" id="itin-note-send">Save request</button>' +
+        '<button type="button" class="btn-primary" id="itin-note-send">Save & Generate</button>' +
         "</div>";
       const ta = box.querySelector("textarea");
-      ta.value = itinUi.noteDraft || (pending && req.note) || "";
+      ta.value = itinUi.noteDraft || (req && req.note) || "";
       ta.addEventListener("input", () => { itinUi.noteDraft = ta.value; });
       box.querySelector("#itin-note-cancel").addEventListener("click", () => {
         itinUi.noteOpen = false;
@@ -3582,12 +3922,13 @@
       bar.appendChild(box);
     }
 
-    const confirm = document.createElement("p");
-    confirm.className = "itin-request-confirm";
-    confirm.id = "itin-request-confirm";
-    confirm.hidden = !itinUi.confirmed;
-    confirm.textContent = itinUi.confirmed || "";
-    bar.appendChild(confirm);
+    if (itinUi.confirmed) {
+      const confirm = document.createElement("p");
+      confirm.className = "itin-request-confirm";
+      confirm.id = "itin-request-confirm";
+      confirm.textContent = itinUi.confirmed;
+      bar.appendChild(confirm);
+    }
     return bar;
   }
 
@@ -3602,8 +3943,8 @@
     itinUi.noteOpen = false;
     itinUi.noteDraft = "";
     itinUi.confirmed = sync.enabled
-      ? "Saved to your shared plan—message Travel to generate 2–3 fresh 12–13 day options."
-      : "Request saved on this device—message Travel to generate 2–3 fresh 12–13 day options. Connect Drive sync to share it with everyone.";
+      ? "Request saved — automatic generation is triggered and 2–3 fresh 12–13 day options will appear here shortly."
+      : "Request saved on this device. Connect Drive sync to trigger automatic itinerary generation.";
     cacheItineraries();
     if (sync.enabled) {
       syncSend({ op: "requestItinerary", note: note || "", requestedAt: requestedAt });
@@ -3629,10 +3970,9 @@
     return '<div class="itin-flight-leg">' +
       '<div class="itin-flight-label">' + escapeHtml(label) + "</div>" +
       (route ? '<div class="itin-flight-route">' + escapeHtml(route) + "</div>" : "") +
-      (meta ? '<div class="itin-flight-meta">' + escapeHtml(meta) + "</div>" : "") +
       (times ? '<div class="itin-flight-meta">' + escapeHtml(times) + "</div>" : "") +
+      (meta ? '<div class="itin-flight-meta">' + escapeHtml(meta) + "</div>" : "") +
       (fare ? '<div class="itin-flight-fare">' + escapeHtml(fare) + "</div>" : "") +
-      (leg.note ? '<div class="itin-flight-meta">' + escapeHtml(textOf(leg.note)) + "</div>" : "") +
       "</div>";
   }
 
@@ -3641,152 +3981,63 @@
     card.className = "itin-option";
     card.dataset.itinId = opt.id || "option-" + (idx + 1);
 
-    const duration = opt.durationDays || opt.duration;
-    const facts = [
-      ["Dates", textOf(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "))],
-      ["Duration", duration ? (/day/i.test(String(duration)) ? String(duration) : duration + " days") : ""],
-      ["Best for", textOf(opt.bestFor)],
-      ["Est. budget", textOf(opt.budgetInr || opt.budget || opt.estimatedBudgetInr)]
-    ].filter((f) => f[1]);
+    const days = Array.isArray(opt.days) ? opt.days : [];
+    const skipData = getSkippedItems(opt.skipped);
+    const skipCount = skipData.items.length;
 
+    // Option Header
     const head = document.createElement("header");
     head.className = "itin-option-head";
     head.innerHTML =
       '<div class="itin-option-kicker">Option ' + (idx + 1) + (opt.theme ? " · " + escapeHtml(textOf(opt.theme)) : "") + "</div>" +
       '<h2 class="itin-option-title">' + escapeHtml(textOf(opt.title) || "Itinerary option " + (idx + 1)) + "</h2>" +
-      (opt.subtitle ? '<p class="itin-option-sub">' + escapeHtml(textOf(opt.subtitle)) + "</p>" : "") +
-      (facts.length
-        ? '<dl class="itin-facts">' + facts.map((f) =>
-            '<div class="itin-fact"><dt>' + escapeHtml(f[0]) + "</dt><dd>" + escapeHtml(f[1]) + "</dd></div>").join("") + "</dl>"
-        : "");
+      (opt.subtitle ? '<p class="itin-option-sub">' + escapeHtml(textOf(opt.subtitle)) + "</p>" : "");
     card.appendChild(head);
 
-    // Flights
-    const flights = opt.flights || opt.bestFlights;
-    if (flights) {
-      const sec = document.createElement("section");
-      sec.className = "itin-block itin-flights";
-      let inner = '<h3 class="itin-block-title">Best flights</h3>';
-      if (Array.isArray(flights)) {
-        inner += '<div class="itin-flight-grid">' + flights.map((f, i) => flightLegHtml(textOf(f && f.label) || "Flight " + (i + 1), f)).join("") + "</div>";
-      } else if (typeof flights === "object") {
-        inner += '<div class="itin-flight-grid">' +
-          flightLegHtml("Outbound", flights.outbound || flights.out) +
-          flightLegHtml("Return", flights.return || flights.inbound || flights.back) +
-          "</div>";
-        if (flights.note || flights.bookingNote) inner += '<p class="itin-note">' + escapeHtml(textOf(flights.note || flights.bookingNote)) + "</p>";
-        if (flights.totalFareInr) inner += '<p class="itin-note">Approx total: ' + escapeHtml(textOf(flights.totalFareInr)) + "</p>";
-      } else {
-        inner += '<p class="itin-note">' + escapeHtml(String(flights)) + "</p>";
-      }
-      sec.innerHTML = inner;
-      card.appendChild(sec);
+    // Sticky Sub-Tabs: Overview | Day-by-Day | Skipped
+    const subtabs = document.createElement("div");
+    subtabs.className = "itin-subtabs";
+    subtabs.setAttribute("role", "tablist");
+    subtabs.setAttribute("aria-label", "Itinerary sections");
+
+    const tabs = [
+      { id: "overview", label: "Overview", count: null },
+      { id: "days", label: "Day-by-Day", count: days.length || null },
+      { id: "skipped", label: "Skipped", count: skipCount || null }
+    ];
+    if (!skipCount && !skipData.summary && itinUi.subtab === "skipped") {
+      itinUi.subtab = "overview";
     }
 
-    // Stays
-    const stays = opt.stays || opt.recommendedStays;
-    if (Array.isArray(stays) && stays.length) {
-      const sec = document.createElement("section");
-      sec.className = "itin-block itin-stays";
-      sec.innerHTML = '<h3 class="itin-block-title">Recommended stays</h3>' +
-        '<ul class="itin-stay-list">' + stays.map((s) => {
-          if (!isPlainObject(s)) return "<li>" + escapeHtml(textOf(s)) + "</li>";
-          const nights = s.nights !== undefined ? s.nights + (Number(s.nights) === 1 ? " night" : " nights") : "";
-          const rate = textOf(s.nightlyRateInr || s.nightlyRate || s.rate);
-          return '<li class="itin-stay">' +
-            '<div class="itin-stay-city">' + escapeHtml(textOf(s.city)) + (nights ? '<span>' + escapeHtml(nights) + "</span>" : "") + "</div>" +
-            '<div class="itin-stay-main">' +
-            (s.suggestion || s.hotel || s.name ? '<div class="itin-stay-name">' + escapeHtml(textOf(s.suggestion || s.hotel || s.name)) + "</div>" : "") +
-            (s.neighbourhood || s.neighborhood || s.area ? '<div class="itin-stay-area">' + escapeHtml(textOf(s.neighbourhood || s.neighborhood || s.area)) + "</div>" : "") +
-            (s.note ? '<div class="itin-stay-area">' + escapeHtml(textOf(s.note)) + "</div>" : "") +
-            "</div>" +
-            (rate ? '<div class="itin-stay-rate">' + escapeHtml(rate) + "<small>/ night</small></div>" : "") +
-            "</li>";
-        }).join("") + "</ul>";
-      card.appendChild(sec);
-    }
-
-    // Day by day
-    const days = opt.days || opt.dayByDay || opt.plan;
-    if (Array.isArray(days) && days.length) {
-      const sec = document.createElement("section");
-      sec.className = "itin-block itin-days";
-      sec.innerHTML = '<h3 class="itin-block-title">Day-by-day plan</h3>';
-      days.forEach((d, i) => {
-        const day = isPlainObject(d) ? d : { summary: textOf(d) };
-        const row = document.createElement("div");
-        row.className = "itin-day";
-        const slots = [
-          ["Morning", day.morning],
-          ["Afternoon", day.afternoon],
-          ["Evening", day.evening]
-        ].filter((s) => textOf(s[1]));
-        row.innerHTML =
-          '<div class="itin-day-num"><span>Day</span><strong>' + escapeHtml(String(day.day || i + 1)) + "</strong></div>" +
-          '<div class="itin-day-body">' +
-          '<div class="itin-day-head">' +
-          (day.city ? '<span class="itin-day-city">' + escapeHtml(textOf(day.city)) + "</span>" : "") +
-          (day.date ? '<span class="itin-day-date">' + escapeHtml(textOf(day.date)) + "</span>" : "") +
-          "</div>" +
-          (day.title ? '<div class="itin-day-title">' + escapeHtml(textOf(day.title)) + "</div>" : "") +
-          (day.summary ? '<p class="itin-day-summary">' + escapeHtml(textOf(day.summary)) + "</p>" : "") +
-          slots.map((s) => '<p class="itin-day-slot"><span>' + s[0] + "</span>" + escapeHtml(textOf(s[1])) + "</p>").join("") +
-          "</div>";
-        const stops = day.stops || day.places || day.placeIds;
-        if (Array.isArray(stops) && stops.length) {
-          const chips = document.createElement("div");
-          chips.className = "itin-stops";
-          stops.forEach((ref) => {
-            const place = findPlaceLoose(ref);
-            const chip = document.createElement(place ? "button" : "span");
-            chip.className = "itin-stop-chip" + (place ? " is-link" : "");
-            chip.textContent = stopLabel(ref, place);
-            if (place) {
-              chip.type = "button";
-              chip.dataset.placeId = place.id;
-              chip.addEventListener("click", () => openPlaceDetail(place.id, false));
-            }
-            chips.appendChild(chip);
-          });
-          row.querySelector(".itin-day-body").appendChild(chips);
-        }
-        sec.appendChild(row);
+    tabs.forEach((t) => {
+      if (t.id === "skipped" && !skipCount && !skipData.summary) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "itin-subtab-btn";
+      b.dataset.itinSubtab = t.id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", itinUi.subtab === t.id ? "true" : "false");
+      b.innerHTML = "<span>" + escapeHtml(t.label) + "</span>" +
+        (t.count !== null ? '<span class="itin-subtab-badge">' + t.count + "</span>" : "");
+      b.addEventListener("click", () => {
+        itinUi.subtab = t.id;
+        renderPlan();
       });
-      card.appendChild(sec);
-    }
+      subtabs.appendChild(b);
+    });
+    card.appendChild(subtabs);
 
-    // What must be skipped
-    const skipped = opt.skipped || opt.skip || opt.whatToSkip;
-    const skipList = Array.isArray(skipped) ? skipped : isPlainObject(skipped) && Array.isArray(skipped.items) ? skipped.items : [];
-    if (skipList.length || (typeof skipped === "string" && skipped)) {
-      const sec = document.createElement("section");
-      sec.className = "itin-block itin-skip";
-      let html = '<h3 class="itin-block-title">What must be skipped &amp; why</h3>';
-      if (isPlainObject(skipped) && skipped.summary) html += '<p class="itin-note">' + escapeHtml(textOf(skipped.summary)) + "</p>";
-      if (skipList.length) {
-        html += '<ul class="itin-skip-list">' + skipList.map((item) => {
-          if (!isPlainObject(item)) {
-            const p = findPlaceLoose(item);
-            return "<li><strong>" + escapeHtml(stopLabel(item, p)) + "</strong></li>";
-          }
-          const p = findPlaceLoose(item.placeId || item.id || item.name);
-          const name = item.name || (p ? p.name : item.placeId || item.id) || "Experience";
-          const reason = textOf(item.reason || item.why);
-          const pid = p ? ' data-place-id="' + escapeHtml(p.id) + '"' : "";
-          return "<li><strong" + (p ? ' class="itin-skip-link"' + pid + ' role="button" tabindex="0"' : "") + ">" + escapeHtml(textOf(name)) + "</strong>" +
-            (reason ? "<span>" + escapeHtml(reason) + "</span>" : "") + "</li>";
-        }).join("") + "</ul>";
-      } else {
-        html += '<p class="itin-note">' + escapeHtml(String(skipped)) + "</p>";
-      }
-      sec.innerHTML = html;
-      sec.querySelectorAll(".itin-skip-link").forEach((n) => {
-        const open = () => openPlaceDetail(n.dataset.placeId, false);
-        n.addEventListener("click", open);
-        n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
-      });
-      card.appendChild(sec);
+    // Sub-tab Body
+    const body = document.createElement("div");
+    body.className = "itin-subtab-body";
+    if (itinUi.subtab === "days") {
+      body.appendChild(buildDaysSubtab(opt, idx, days));
+    } else if (itinUi.subtab === "skipped") {
+      body.appendChild(buildSkippedSubtab(skipData));
+    } else {
+      body.appendChild(buildOverviewSubtab(opt, idx));
     }
+    card.appendChild(body);
 
     const foot = document.createElement("footer");
     foot.className = "itin-foot";
@@ -3799,6 +4050,370 @@
     if (foot.textContent) card.appendChild(foot);
 
     return card;
+  }
+
+  function buildOverviewSubtab(opt, idx) {
+    const frag = document.createDocumentFragment();
+    const routeStops = getOptionRouteStops(opt);
+    const routeActive = isItinRouteActive(idx, null);
+
+    // 1. Stippl-style Visual Route Spine + One-tap "Show full route on map"
+    const spineSec = document.createElement("section");
+    spineSec.className = "itin-block itin-spine-block";
+    const spineHead = document.createElement("div");
+    spineHead.className = "itin-spine-head";
+    spineHead.innerHTML = '<h3 class="itin-block-title">Route spine</h3>';
+
+    if (routeStops.length) {
+      const mapBtn = document.createElement("button");
+      mapBtn.type = "button";
+      mapBtn.className = "itin-map-pill" + (routeActive ? " is-active" : "");
+      mapBtn.id = "itin-show-full-route";
+      mapBtn.innerHTML = routeActive
+        ? '<span aria-hidden="true">✓</span><span>On map · Clear</span>'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>Show full route on map</span>';
+      mapBtn.addEventListener("click", () => {
+        showItinRouteOnMap(idx, null, "Option " + (idx + 1) + " · Full Route", routeStops);
+      });
+      spineHead.appendChild(mapBtn);
+    }
+    spineSec.appendChild(spineHead);
+
+    const hubs = deriveRouteSpine(opt);
+    if (hubs.length) {
+      const chain = document.createElement("div");
+      chain.className = "itin-spine-chain";
+      hubs.forEach((h, hi) => {
+        const pill = document.createElement("span");
+        pill.className = "itin-spine-hub" + (h.isSpecial ? " is-special" : "");
+        pill.innerHTML = escapeHtml(h.city) + (h.nights ? "<strong>" + h.nights + "n</strong>" : "");
+        chain.appendChild(pill);
+        if (hi < hubs.length - 1) {
+          const arr = document.createElement("span");
+          arr.className = "itin-spine-arrow";
+          arr.setAttribute("aria-hidden", "true");
+          arr.textContent = "→";
+          chain.appendChild(arr);
+        }
+      });
+      spineSec.appendChild(chain);
+    }
+
+    // Quick Summary Facts (Dates, Budget, Best for)
+    const duration = opt.durationDays || (Array.isArray(opt.days) ? opt.days.length : "");
+    const dates = textOf(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "));
+    const budget = textOf(opt.budgetInr || opt.budget || opt.estimatedBudgetInr);
+    const bestFor = textOf(opt.bestFor);
+
+    const facts = document.createElement("div");
+    facts.className = "itin-overview-facts";
+    facts.innerHTML =
+      (dates || duration ? '<div class="itin-fact"><dt>Dates & length</dt><dd>' + escapeHtml([dates, duration ? duration + " days" : ""].filter(Boolean).join(" · ")) + "</dd></div>" : "") +
+      (budget ? '<div class="itin-fact"><dt>Est. budget</dt><dd>' + escapeHtml(budget) + "</dd></div>" : "") +
+      (bestFor ? '<div class="itin-fact itin-fact--wide"><dt>Why pick this option</dt><dd>' + escapeHtml(bestFor) + "</dd></div>" : "");
+    if (facts.innerHTML) spineSec.appendChild(facts);
+    frag.appendChild(spineSec);
+
+    // 2. Compact Flights Card
+    if (opt.flights) {
+      const sec = document.createElement("section");
+      sec.className = "itin-block";
+      let html = '<h3 class="itin-block-title">Flights & rail</h3>';
+      if (isPlainObject(opt.flights)) {
+        html += '<div class="itin-flight-grid">' +
+          flightLegHtml("Outbound", opt.flights.outbound || opt.flights.there) +
+          flightLegHtml("Return", opt.flights.return || opt.flights.back) +
+          "</div>";
+        const extra = [opt.flights.totalFareInr || opt.flights.totalFare, opt.flights.note].map(textOf).filter(Boolean).join(" — ");
+        if (extra) html += '<p class="itin-note">' + escapeHtml(extra) + "</p>";
+      } else {
+        html += '<p class="itin-note">' + escapeHtml(textOf(opt.flights)) + "</p>";
+      }
+      sec.innerHTML = html;
+      frag.appendChild(sec);
+    }
+
+    // 3. Stays Card (with Castle Stay / Nature Stay badges)
+    const stays = Array.isArray(opt.stays) ? opt.stays : [];
+    if (stays.length) {
+      const sec = document.createElement("section");
+      sec.className = "itin-block";
+      sec.innerHTML = '<h3 class="itin-block-title">Stays (' + stays.length + " hubs)</h3>" +
+        '<ul class="itin-stay-cards">' +
+        stays.map((s) => {
+          const parsed = parseStayBadges(s.name || s.hotel || s.property || "");
+          const nights = s.nights ? s.nights + "n" : "";
+          const rate = textOf(s.nightlyRateInr || s.rateInr || s.pricePerNight);
+          const badgesHtml = parsed.badges.map((b) =>
+            '<span class="itin-stay-badge is-' + b.kind + '">' + escapeHtml(b.label) + "</span>"
+          ).join("");
+          return '<li class="itin-stay-card">' +
+            '<div class="itin-stay-card-top">' +
+              '<div class="itin-stay-hub"><strong>' + escapeHtml(textOf(s.city || s.area || "")) + "</strong>" +
+                (nights ? '<span class="itin-stay-nights">' + escapeHtml(nights) + "</span>" : "") +
+              "</div>" +
+              (rate ? '<div class="itin-stay-rate">' + escapeHtml(rate) + "<small>/night</small></div>" : "") +
+            "</div>" +
+            '<div class="itin-stay-name">' + escapeHtml(parsed.name) + "</div>" +
+            (badgesHtml ? '<div class="itin-stay-badges">' + badgesHtml + "</div>" : "") +
+            (s.neighbourhood || s.area ? '<div class="itin-stay-area">' + escapeHtml(textOf(s.neighbourhood || s.area)) + "</div>" : "") +
+            (s.note ? '<div class="itin-stay-note">' + escapeHtml(textOf(s.note)) + "</div>" : "") +
+          "</li>";
+        }).join("") + "</ul>";
+      frag.appendChild(sec);
+    }
+
+    return frag;
+  }
+
+  function buildDaysSubtab(opt, idx, days) {
+    const wrap = document.createElement("div");
+    wrap.className = "itin-days-wrap";
+
+    if (!days.length) {
+      wrap.innerHTML = '<p class="itin-note" style="padding:16px">No day-by-day schedule available yet.</p>';
+      return wrap;
+    }
+
+    const expandedSet = getExpandedDaySet(idx, days);
+    const allExpanded = days.every((d, i) => expandedSet.has(d.day || i + 1));
+
+    // Toolbar: Expand/Collapse all + Full route on map
+    const bar = document.createElement("div");
+    bar.className = "itin-days-toolbar";
+    const meta = document.createElement("span");
+    meta.className = "itin-days-meta";
+    meta.textContent = days.length + " days · Tap any day to expand";
+
+    const actions = document.createElement("div");
+    actions.className = "itin-days-actions";
+
+    const toggleAllBtn = document.createElement("button");
+    toggleAllBtn.type = "button";
+    toggleAllBtn.className = "itin-text-btn";
+    toggleAllBtn.id = "itin-toggle-all-days";
+    toggleAllBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
+    toggleAllBtn.addEventListener("click", () => {
+      if (allExpanded) {
+        itinUi.expandedDays[idx] = new Set();
+      } else {
+        itinUi.expandedDays[idx] = new Set(days.map((d, i) => d.day || i + 1));
+      }
+      renderPlan();
+    });
+    actions.appendChild(toggleAllBtn);
+
+    const fullStops = getOptionRouteStops(opt);
+    if (fullStops.length) {
+      const active = isItinRouteActive(idx, null);
+      const mapBtn = document.createElement("button");
+      mapBtn.type = "button";
+      mapBtn.className = "itin-map-pill itin-map-pill--sm" + (active ? " is-active" : "");
+      mapBtn.textContent = active ? "✓ Route on map" : "📍 Full route";
+      mapBtn.addEventListener("click", () => {
+        showItinRouteOnMap(idx, null, "Option " + (idx + 1) + " · Full Route", fullStops);
+      });
+      actions.appendChild(mapBtn);
+    }
+
+    bar.append(meta, actions);
+    wrap.appendChild(bar);
+
+    // Quick Day Jump Strip (D1, D2, ... D13)
+    const jump = document.createElement("div");
+    jump.className = "itin-day-jump";
+    jump.setAttribute("aria-label", "Jump to day");
+    days.forEach((d, di) => {
+      const num = d.day || di + 1;
+      const jb = document.createElement("button");
+      jb.type = "button";
+      jb.className = "itin-jump-pill" + (expandedSet.has(num) ? " is-open" : "") + (isItinRouteActive(idx, num) ? " is-mapped" : "");
+      jb.textContent = "D" + num;
+      jb.title = "Day " + num + (d.city ? " · " + textOf(d.city) : "");
+      jb.addEventListener("click", () => {
+        expandedSet.add(num);
+        renderPlan();
+        requestAnimationFrame(() => {
+          const target = document.getElementById("itin-day-card-" + idx + "-" + num);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+      jump.appendChild(jb);
+    });
+    wrap.appendChild(jump);
+
+    // Collapsible Day Cards
+    const listEl = document.createElement("div");
+    listEl.className = "itin-day-list";
+
+    days.forEach((d, di) => {
+      const num = d.day || di + 1;
+      const isOpen = expandedSet.has(num);
+      const dayStops = getDayRouteStops(d);
+      const dayMapped = isItinRouteActive(idx, num);
+      const transit = detectDayTransit(d);
+
+      const card = document.createElement("div");
+      card.className = "itin-day-card" + (isOpen ? " is-open" : "") + (dayMapped ? " is-mapped" : "");
+      card.id = "itin-day-card-" + idx + "-" + num;
+
+      // Header Row
+      const hdr = document.createElement("div");
+      hdr.className = "itin-day-card-head";
+      hdr.setAttribute("role", "button");
+      hdr.setAttribute("tabindex", "0");
+      hdr.setAttribute("aria-expanded", isOpen ? "true" : "false");
+
+      const badge = document.createElement("div");
+      badge.className = "itin-day-badge";
+      badge.textContent = "D" + num;
+
+      const main = document.createElement("div");
+      main.className = "itin-day-head-main";
+      main.innerHTML =
+        '<div class="itin-day-meta-row">' +
+          (d.city ? '<span class="itin-day-city">' + escapeHtml(textOf(d.city)) + "</span>" : "") +
+          (d.date ? '<span class="itin-day-date">' + escapeHtml(shortDateLabel(d.date)) + "</span>" : "") +
+          (transit ? '<span class="itin-transit-badge">' + transit.icon + " " + escapeHtml(transit.label) + "</span>" : "") +
+        "</div>" +
+        '<div class="itin-day-title">' + escapeHtml(textOf(d.title) || "Day " + num) + "</div>";
+
+      const right = document.createElement("div");
+      right.className = "itin-day-head-right";
+
+      if (dayStops.length) {
+        const dMapBtn = document.createElement("button");
+        dMapBtn.type = "button";
+        dMapBtn.className = "itin-day-map-btn" + (dayMapped ? " is-active" : "");
+        dMapBtn.dataset.dayMap = String(num);
+        dMapBtn.setAttribute("aria-label", "Show Day " + num + " stops on map");
+        dMapBtn.textContent = dayMapped ? "✓ Map" : "📍 Map";
+        dMapBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          showItinRouteOnMap(idx, num, "Option " + (idx + 1) + " · Day " + num, dayStops);
+        });
+        right.appendChild(dMapBtn);
+      }
+
+      const chev = document.createElement("span");
+      chev.className = "itin-day-chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = isOpen ? "▾" : "▸";
+      right.appendChild(chev);
+
+      hdr.append(badge, main, right);
+      const toggleDay = () => {
+        if (expandedSet.has(num)) expandedSet.delete(num);
+        else expandedSet.add(num);
+        renderPlan();
+      };
+      hdr.addEventListener("click", toggleDay);
+      hdr.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleDay();
+        }
+      });
+      card.appendChild(hdr);
+
+      // Expanded Body
+      if (isOpen) {
+        const body = document.createElement("div");
+        body.className = "itin-day-card-body";
+
+        if (d.summary) {
+          const sum = document.createElement("p");
+          sum.className = "itin-day-summary";
+          sum.textContent = textOf(d.summary);
+          body.appendChild(sum);
+        }
+
+        const slots = [
+          ["Morning", textOf(d.morning)],
+          ["Afternoon", textOf(d.afternoon)],
+          ["Evening", textOf(d.evening)]
+        ].filter((s) => s[1]);
+
+        if (slots.length) {
+          const tl = document.createElement("div");
+          tl.className = "itin-day-timeline";
+          slots.forEach(([label, txt]) => {
+            const row = document.createElement("div");
+            row.className = "itin-day-slot-row";
+            row.innerHTML = '<span class="itin-slot-lbl">' + label + "</span><p>" + escapeHtml(txt) + "</p>";
+            tl.appendChild(row);
+          });
+          body.appendChild(tl);
+        }
+
+        const rawStops = Array.isArray(d.stops) ? d.stops : [];
+        if (rawStops.length) {
+          const stopsEl = document.createElement("div");
+          stopsEl.className = "itin-stops";
+          rawStops.forEach((ref) => {
+            const place = findPlaceLoose(ref);
+            const chip = document.createElement(place ? "button" : "span");
+            chip.className = "itin-stop-chip" + (place ? " is-link" : "");
+            if (place) {
+              chip.type = "button";
+              chip.addEventListener("click", () => openPlaceDetail(place.id, false));
+            }
+            chip.textContent = stopLabel(ref, place);
+            stopsEl.appendChild(chip);
+          });
+          body.appendChild(stopsEl);
+        }
+
+        const nightStay = d.stay || findStayForDay(opt, di, days.length);
+        if (nightStay) {
+          const stayRow = document.createElement("div");
+          stayRow.className = "itin-day-stay";
+          const sName = isPlainObject(nightStay) ? parseStayBadges(nightStay.name).name : textOf(nightStay);
+          stayRow.innerHTML = '<span class="itin-day-stay-lbl">🌙 Stay</span><span>' + escapeHtml(sName) + "</span>";
+          body.appendChild(stayRow);
+        }
+
+        card.appendChild(body);
+      }
+
+      listEl.appendChild(card);
+    });
+
+    wrap.appendChild(listEl);
+    return wrap;
+  }
+
+  function buildSkippedSubtab(skipData) {
+    const sec = document.createElement("section");
+    sec.className = "itin-block itin-skip-tab";
+
+    let html = "";
+    if (skipData.summary) {
+      html += '<div class="itin-skip-summary">' + escapeHtml(skipData.summary) + "</div>";
+    }
+    if (skipData.items.length) {
+      html += '<ul class="itin-skip-cards">' + skipData.items.map((item) => {
+        if (!isPlainObject(item)) {
+          const p = findPlaceLoose(item);
+          return '<li class="itin-skip-card"><strong>' + escapeHtml(stopLabel(item, p)) + "</strong></li>";
+        }
+        const p = findPlaceLoose(item.placeId || item.id || item.name);
+        const name = item.name || (p ? p.name : item.placeId || item.id) || "Experience";
+        const reason = textOf(item.reason || item.why);
+        const pid = p ? ' data-place-id="' + escapeHtml(p.id) + '"' : "";
+        return '<li class="itin-skip-card">' +
+          "<strong" + (p ? ' class="itin-skip-link"' + pid + ' role="button" tabindex="0"' : "") + ">" + escapeHtml(textOf(name)) + "</strong>" +
+          (reason ? "<p>" + escapeHtml(reason) + "</p>" : "") +
+          "</li>";
+      }).join("") + "</ul>";
+    }
+    sec.innerHTML = html;
+    sec.querySelectorAll(".itin-skip-link").forEach((n) => {
+      const open = () => openPlaceDetail(n.dataset.placeId, false);
+      n.addEventListener("click", open);
+      n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    });
+    return sec;
   }
 
   // ==================== BOOT ====================
