@@ -906,7 +906,11 @@
       "<span>Locations</span>";
     backBtn.addEventListener("click", () => {
       const cur = navCurrent();
-      if (cur && cur.idx > 0 && cur.locationDrill && !cur.detailId && !cur.reelOpen) {
+      // Only unwind with history.back() when this entry was created by opening
+      // the region itself; then the entry right before it is the Locations
+      // overview. If the user switched tabs (or anything else) since, the
+      // previous entry can be another tab, so go up in place instead.
+      if (cur && cur.idx > 0 && cur.via === "locationDrill" && cur.locationDrill && !cur.detailId && !cur.reelOpen) {
         state.locationQuery = "";
         history.back();
         return;
@@ -914,7 +918,10 @@
       state.locationDrill = null;
       state.locationKindFilter = "all";
       state.locationQuery = "";
+      if (!isDesktop()) state.tab = "locations";
+      state.desktopTab = "locations";
       renderLocations();
+      applyLayout();
       el.locationsContent.scrollTop = 0;
       navReplace();
     });
@@ -1076,7 +1083,7 @@
         state.locationKindFilter = "all";
         renderLocations();
         el.locationsContent.scrollTop = 0;
-        navPush();
+        navPush("locationDrill");
       });
 
       wrap.appendChild(card);
@@ -1124,7 +1131,12 @@
       "<span>Experiences</span>";
     backBtn.addEventListener("click", () => {
       const cur = navCurrent();
-      if (cur && cur.idx > 0 && cur.experienceDrill && !cur.detailId && !cur.reelOpen) {
+      // Only unwind with history.back() when this entry was created by opening
+      // the experience itself; then the entry right before it is the
+      // Experiences overview. If the user switched tabs (or anything else)
+      // since, the previous entry can be another tab (e.g. Locations), so go
+      // up in place instead.
+      if (cur && cur.idx > 0 && cur.via === "experienceDrill" && cur.experienceDrill && !cur.detailId && !cur.reelOpen) {
         state.experienceQuery = "";
         history.back();
         return;
@@ -1132,7 +1144,10 @@
       state.experienceDrill = null;
       state.experienceAreaFilter = "all";
       state.experienceQuery = "";
+      if (!isDesktop()) state.tab = "experiences";
+      state.desktopTab = "experiences";
       renderExperiences();
+      applyLayout();
       el.experiencesContent.scrollTop = 0;
       navReplace();
     });
@@ -1272,7 +1287,7 @@
         state.experienceAreaFilter = "all";
         renderExperiences();
         el.experiencesContent.scrollTop = 0;
-        navPush();
+        navPush("experienceDrill");
       });
 
       grid.appendChild(card);
@@ -1731,7 +1746,7 @@
     syncOverlayOpenClass();
     // A newly opened card gets its own history entry so Back closes it.
     // Switching to a nearby place inside an open card just updates that entry.
-    if (!wasOpen) navPush();
+    if (!wasOpen) navPush("detail");
     else navReplace();
 
     renderMap();
@@ -1789,7 +1804,7 @@
     el.filterSheet.classList.add("is-open");
     el.backdrop.classList.add("is-open");
     syncOverlayOpenClass();
-    navPush();
+    navPush("filter");
   }
 
   function renderFilterSheetBody() {
@@ -1963,7 +1978,7 @@
       state.desktopTab = nextTab;
     }
     applyLayout();
-    if (changed) navPush();
+    if (changed) navPush("tab");
   }
 
   function applyLayout() {
@@ -2332,7 +2347,7 @@
       const changed = state.desktopTab !== btn.dataset.desktopTab;
       state.desktopTab = btn.dataset.desktopTab;
       applyLayout();
-      if (changed) navPush();
+      if (changed) navPush("tab");
     });
   });
 
@@ -2479,7 +2494,7 @@
     document.body.classList.add("reel-modal-open");
     syncOverlayOpenClass();
     renderReelViewer();
-    if (!wasOpen) navPush();
+    if (!wasOpen) navPush("reel");
     reelViewer.close.focus({ preventScroll: true });
   }
 
@@ -2610,11 +2625,15 @@
     return location.pathname + location.search + navHashFor(snap);
   }
 
-  function navPush() {
+  // `via` records which action created the entry ("tab", "locationDrill",
+  // "experienceDrill", "detail", "filter", "reel"). The Back pills use it to
+  // tell whether the entry right before this one is their overview.
+  function navPush(via) {
     if (!navReady || isRestoringFromHistory) return;
     const cur = navCurrent();
     const snap = captureNavState();
     snap.idx = ((cur && cur.idx) || 0) + 1;
+    snap.via = via || null;
     history.pushState(snap, "", navUrlFor(snap));
   }
 
@@ -2625,6 +2644,7 @@
     if (cur) {
       snap.idx = cur.idx || 0;
       snap.sentinel = !!cur.sentinel;
+      snap.via = cur.via || null;
     }
     history.replaceState(snap, "", navUrlFor(snap));
   }
