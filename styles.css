@@ -369,6 +369,47 @@ a {
   color: rgba(255, 255, 255, 0.72);
 }
 
+/* "My Selections" pill: high-contrast so it stands out in the region bar */
+.area-pill--selections {
+  background: #fff4e8;
+  border: 1.5px solid #e0762f;
+  color: #9a3f0c;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(224, 118, 47, 0.22);
+}
+
+.area-pill--selections .pill-star {
+  color: #e0762f;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.area-pill--selections .pill-count {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: #e0762f;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.area-pill--selections[aria-pressed="true"] {
+  background: #c84b31;
+  border-color: #c84b31;
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(200, 75, 49, 0.38);
+}
+
+.area-pill--selections[aria-pressed="true"] .pill-star {
+  color: #ffd98a;
+}
+
+.area-pill--selections[aria-pressed="true"] .pill-count {
+  background: #ffffff;
+  color: #c84b31;
+}
+
 /* Active Day Banner on Map */
 .day-focus-banner {
   pointer-events: auto;
