@@ -1,4 +1,4 @@
-/* Japan Trip Map — Mobile-First Itinerary Planner */
+/* Japan Trip Map — 4-Lens Mobile-First Itinerary Planner */
 (function () {
   "use strict";
 
@@ -35,33 +35,86 @@
 
   const AREAS = [
     { id: "tokyo", label: "Tokyo+", fullLabel: "Tokyo & nearby", color: "#c84b31", zones: ["Tokyo", "Kamakura", "Nikko", "Tochigi", "Fuji"] },
-    { id: "kyoto", label: "Kyoto", fullLabel: "Kyoto", color: "#7d3c5c", zones: ["Kyoto"] },
     { id: "osaka", label: "Osaka+", fullLabel: "Osaka & nearby", color: "#1f6f6a", zones: ["Osaka", "Nara", "Hyogo", "Wakayama"] },
-    { id: "hiroshima", label: "Hiroshima+", fullLabel: "Hiroshima & nearby", color: "#943a4b", zones: ["Hiroshima", "Naoshima"] },
+    { id: "kyoto", label: "Kyoto", fullLabel: "Kyoto", color: "#7d3c5c", zones: ["Kyoto"] },
     { id: "nagano", label: "Nagano+", fullLabel: "Nagano & nearby", color: "#3d6b3a", zones: ["Nagano", "Gifu"] },
+    { id: "hiroshima", label: "Hiroshima+", fullLabel: "Hiroshima & nearby", color: "#943a4b", zones: ["Hiroshima", "Naoshima"] },
     { id: "miyagi", label: "Miyagi", fullLabel: "Miyagi", color: "#2f5278", zones: ["Miyagi"] },
     { id: "other", label: "Other", fullLabel: "Hokkaido, Okinawa & more", color: "#4a6488", zones: ["Hokkaido", "Okinawa", "Fukuoka", "Shiga"] }
   ];
 
-  const KINDS = [
-    "Culture", "Food", "Nature", "Local life", "Sights",
-    "Shopping", "Stays", "Animals", "Getting around"
+  const EXPERIENCE_META = [
+    {
+      name: "Culture",
+      color: "#7d3c5c",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M5 7v13M19 7v13M2 4h20M8 11h8M12 7v4"/></svg>'
+    },
+    {
+      name: "Food",
+      color: "#c84b31",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>'
+    },
+    {
+      name: "Nature",
+      color: "#3d6b3a",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M12 3L4 17h16L12 3z"/></svg>'
+    },
+    {
+      name: "Local life",
+      color: "#2b4570",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+    },
+    {
+      name: "Shopping",
+      color: "#a67c2d",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>'
+    },
+    {
+      name: "Sights",
+      color: "#1f6f6a",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>'
+    },
+    {
+      name: "Stays",
+      color: "#5c4a7a",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6M2 17h20M4 9V6a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v3"/></svg>'
+    },
+    {
+      name: "Animals",
+      color: "#943a4b",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>'
+    },
+    {
+      name: "Getting around",
+      color: "#2f5278",
+      icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M16 19l2 3M8 15h.01M16 15h.01"/></svg>'
+    }
   ];
 
+  const KINDS = EXPERIENCE_META.map((e) => e.name);
   const STORAGE_KEY = "japan_trip_plan_v1";
 
   // ==================== STATE ====================
   const state = {
-    tab: "map",            // "map" | "explore" | "plan"
-    desktopTab: "explore", // "explore" | "plan"
+    tab: "map",                 // "map" | "locations" | "experiences" | "plan"
+    desktopTab: "locations",    // "locations" | "experiences" | "plan"
+    // Map filters
     area: "all",
     town: "all",
     kind: "all",
-    pinFilter: "all",      // "all" | "exact" | "example"
-    planFilter: "all",     // "all" | "planned" | "shortlist" | "unplanned"
+    pinFilter: "all",           // "all" | "exact" | "example"
+    planFilter: "all",          // "all" | "planned" | "shortlist" | "unplanned"
     query: "",
-    groupBy: "area",       // "area" | "type"
-    dayFocus: null,        // null | "shortlist" | number (1..N)
+    dayFocus: null,             // null | "shortlist" | number (1..N)
+    // Locations view state
+    locationDrill: null,        // null | area.id
+    locationKindFilter: "all",  // "all" | kindName
+    locationQuery: "",
+    // Experiences view state
+    experienceDrill: null,      // null | kindName
+    experienceAreaFilter: "all",// "all" | area.id
+    experienceQuery: "",
+    // Selected place & itinerary
     selectedId: null,
     plan: loadPlan()
   };
@@ -148,6 +201,14 @@
     return { dayPlaces, shortlist, activeDays, total: dayPlaces + shortlist };
   }
 
+  function countPlannedIn(list) {
+    let n = 0;
+    for (const p of list) {
+      if (getPlaceAssignment(p.id).type !== "none") n++;
+    }
+    return n;
+  }
+
   // ==================== DATA HELPERS ====================
   const placeById = new Map(PLACES.map((p) => [p.id, p]));
 
@@ -177,6 +238,20 @@
       }
     }
     return null;
+  }
+
+  function getDistinctThumbs(list, maxCount) {
+    const seen = new Set();
+    const out = [];
+    for (const p of list) {
+      const t = getPrimaryThumb(p);
+      if (t && !seen.has(t)) {
+        seen.add(t);
+        out.push(t);
+        if (out.length >= maxCount) break;
+      }
+    }
+    return out;
   }
 
   function haversineKm(lat1, lng1, lat2, lng2) {
@@ -213,6 +288,20 @@
     return "https://www.google.com/maps/search/?api=1&query=" + query;
   }
 
+  function matchesQuery(place, queryStr) {
+    const q = (queryStr || "").trim().toLowerCase();
+    if (!q) return true;
+    const hay = [
+      place.name,
+      place.brief,
+      place.town,
+      place.zone,
+      place.tips,
+      (place.types || []).join(" ")
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  }
+
   function activeFilterCount() {
     let n = 0;
     if (state.kind !== "all") n++;
@@ -222,7 +311,7 @@
     return n;
   }
 
-  function matchesFilters(place) {
+  function matchesMapFilters(place) {
     if (state.dayFocus !== null) {
       if (state.dayFocus === "shortlist") {
         return state.plan.shortlist.includes(place.id);
@@ -246,62 +335,67 @@
       if (state.planFilter === "unplanned" && asgn.type !== "none") return false;
     }
 
-    const q = state.query.trim().toLowerCase();
-    if (q) {
-      const hay = [
-        place.name,
-        place.brief,
-        place.town,
-        place.zone,
-        place.tips,
-        (place.types || []).join(" ")
-      ].join(" ").toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
+    return matchesQuery(place, state.query);
   }
 
-  function getFilteredPlaces() {
+  function getFilteredMapPlaces() {
     if (typeof state.dayFocus === "number") {
       const ids = state.plan.days[state.dayFocus] || [];
       return ids.map((id) => placeById.get(id)).filter(Boolean);
     }
-    return PLACES.filter(matchesFilters);
+    return PLACES.filter(matchesMapFilters);
   }
 
   function isDesktop() {
     return window.matchMedia("(min-width: 900px)").matches;
   }
 
+  function jumpToMapWithFilters({ area = "all", kind = "all", town = "all" }) {
+    state.dayFocus = null;
+    state.area = area;
+    state.kind = kind;
+    state.town = town;
+    state.planFilter = "all";
+    state.pinFilter = "all";
+    state.query = "";
+    syncMapSearch();
+    updateFilterHash();
+    if (!isDesktop()) setTab("map");
+    updateAll();
+    fitMapToPlaces(getFilteredMapPlaces());
+  }
+
   // ==================== DOM REFS ====================
   const el = {
     mapSearch: document.getElementById("map-search"),
     mapSearchClear: document.getElementById("map-search-clear"),
-    exploreSearch: document.getElementById("explore-search"),
-    exploreSearchClear: document.getElementById("explore-search-clear"),
     mapFilterBtn: document.getElementById("map-filter-btn"),
-    exploreFilterBtn: document.getElementById("explore-filter-btn"),
     mapAreaPills: document.getElementById("map-area-pills"),
-    exploreAreaPills: document.getElementById("explore-area-pills"),
     dayFocusBanner: document.getElementById("day-focus-banner"),
     dayFocusText: document.getElementById("day-focus-text"),
     dayFocusClear: document.getElementById("day-focus-clear"),
     mapCountPill: document.getElementById("map-count-pill"),
     fabFit: document.getElementById("fab-fit"),
     fabPlanToggle: document.getElementById("fab-plan-toggle"),
-    explorePane: document.getElementById("explore-pane"),
+
+    locationsPane: document.getElementById("locations-pane"),
+    locationsHeader: document.getElementById("locations-header"),
+    locationsContent: document.getElementById("locations-content"),
+
+    experiencesPane: document.getElementById("experiences-pane"),
+    experiencesHeader: document.getElementById("experiences-header"),
+    experiencesContent: document.getElementById("experiences-content"),
+
     planPane: document.getElementById("plan-pane"),
-    exploreList: document.getElementById("explore-list"),
-    exploreCount: document.getElementById("explore-count"),
-    groupAreaBtn: document.getElementById("group-area"),
-    groupTypeBtn: document.getElementById("group-type"),
     planContent: document.getElementById("plan-content"),
     planCopyBtn: document.getElementById("plan-copy-btn"),
     planExportBtn: document.getElementById("plan-export-btn"),
+
     navTabs: document.querySelectorAll(".nav-tab"),
     navPlanBadge: document.getElementById("nav-plan-badge"),
     desktopTabs: document.querySelectorAll(".desktop-tab-btn"),
-    desktopPlanBadge: document.getElementById("desktop-plan-badge"),
+    desktopPlanBadges: document.querySelectorAll(".desktop-plan-badge"),
+
     backdrop: document.getElementById("sheet-backdrop"),
     detailSheet: document.getElementById("detail-sheet"),
     detailScroll: document.getElementById("detail-scroll"),
@@ -430,12 +524,11 @@
   }
 
   function renderMap() {
-    const list = getFilteredPlaces();
+    const list = getFilteredMapPlaces();
     clusterGroup.clearLayers();
     dayRouteLayer.clearLayers();
 
     if (typeof state.dayFocus === "number") {
-      // Unclustered numbered markers + dashed route polyline
       const latlngs = [];
       list.forEach((place, idx) => {
         const m = markers.get(place.id);
@@ -467,16 +560,20 @@
         m.setIcon(buildMarkerIcon(place));
         clusterGroup.addLayer(m);
       });
-      el.dayFocusBanner.hidden = true;
+      if (state.kind !== "all") {
+        el.dayFocusBanner.hidden = false;
+        el.dayFocusText.textContent = state.kind + (state.area !== "all" ? " in " + areaById(state.area).label : "") + " · " + list.length;
+      } else {
+        el.dayFocusBanner.hidden = true;
+      }
     }
 
     el.mapCountPill.textContent = list.length + (list.length === 1 ? " place" : " places");
     el.fabPlanToggle.classList.toggle("is-active", state.planFilter === "planned" && state.dayFocus === null);
   }
 
-  // ==================== AREA PILLS ====================
-  function renderAreaPills(container) {
-    container.innerHTML = "";
+  function renderMapAreaPills() {
+    el.mapAreaPills.innerHTML = "";
     const counts = { all: PLACES.length };
     for (const a of AREAS) {
       counts[a.id] = PLACES.filter((p) => a.zones.includes(p.zone)).length;
@@ -508,35 +605,31 @@
         state.town = "all";
         updateFilterHash();
         updateAll();
-        fitMapToPlaces(getFilteredPlaces());
+        fitMapToPlaces(getFilteredMapPlaces());
       });
-      container.appendChild(btn);
+      el.mapAreaPills.appendChild(btn);
     }
   }
 
-  // ==================== FILTER BUTTON BADGES ====================
-  function updateFilterButtons() {
+  function updateFilterButton() {
     const count = activeFilterCount();
-    for (const btn of [el.mapFilterBtn, el.exploreFilterBtn]) {
-      btn.classList.toggle("has-filters", count > 0);
-      const badge = btn.querySelector(".filter-badge");
-      if (count > 0) {
-        badge.hidden = false;
-        badge.textContent = String(count);
-      } else {
-        badge.hidden = true;
-      }
+    el.mapFilterBtn.classList.toggle("has-filters", count > 0);
+    const badge = el.mapFilterBtn.querySelector(".filter-badge");
+    if (count > 0) {
+      badge.hidden = false;
+      badge.textContent = String(count);
+    } else {
+      badge.hidden = true;
     }
   }
 
-  // ==================== EXPLORE LIST ====================
+  // ==================== SHARED PLACE CARD ====================
   function createPlaceCard(place) {
     const card = document.createElement("div");
     card.className = "place-card" + (state.selectedId === place.id ? " is-selected" : "");
     card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
 
-    // Thumbnail
     const thumbUrl = getPrimaryThumb(place);
     const thumbDiv = document.createElement("div");
     if (thumbUrl) {
@@ -554,7 +647,6 @@
         '<span class="fallback-type">' + escapeHtml((place.types && place.types[0]) || "Spot") + "</span>";
     }
 
-    // Body
     const body = document.createElement("div");
     body.className = "card-body";
 
@@ -635,49 +727,445 @@
     return card;
   }
 
-  function renderExplore() {
-    const list = getFilteredPlaces();
-    el.exploreCount.textContent = list.length + (list.length === 1 ? " place" : " places");
-    el.groupAreaBtn.setAttribute("aria-pressed", state.groupBy === "area" ? "true" : "false");
-    el.groupTypeBtn.setAttribute("aria-pressed", state.groupBy === "type" ? "true" : "false");
+  // ==================== LOCATIONS VIEW ====================
+  function renderLocations() {
+    el.locationsHeader.innerHTML = "";
+    el.locationsContent.innerHTML = "";
 
-    el.exploreList.innerHTML = "";
-    if (!list.length) {
-      el.exploreList.innerHTML =
-        '<div class="empty-state"><h3>No matching places</h3><p>Try clearing a filter or broadening your search.</p>' +
-        '<button type="button" class="btn-primary" id="empty-reset-btn">Reset filters</button></div>';
-      const btn = document.getElementById("empty-reset-btn");
-      if (btn) btn.addEventListener("click", resetFilters);
+    if (!state.locationDrill) {
+      // OVERVIEW: Region / Area cards + global search
+      const top = document.createElement("div");
+      top.className = "view-header-top";
+      top.innerHTML =
+        '<h1 class="view-title">Locations</h1>' +
+        '<span class="view-subtitle">' + PLACES.length + " places · " + AREAS.length + " regions</span>";
+
+      const searchRow = buildSearchBox(state.locationQuery, "Search any place, town, or note…", (val) => {
+        state.locationQuery = val;
+        renderLocationsBodyOnly();
+      });
+
+      el.locationsHeader.append(top, searchRow);
+      renderLocationsBodyOnly();
       return;
     }
 
-    if (state.groupBy === "type") {
-      for (const kind of KINDS) {
-        const group = list.filter((p) => (p.types || []).includes(kind));
-        if (!group.length) continue;
-        const h = document.createElement("div");
-        h.className = "group-heading";
-        h.innerHTML = "<span>" + escapeHtml(kind) + "</span><span>" + group.length + "</span>";
-        el.exploreList.appendChild(h);
-        const grid = document.createElement("div");
-        grid.className = "cards-grid";
-        for (const p of group) grid.appendChild(createPlaceCard(p));
-        el.exploreList.appendChild(grid);
-      }
-    } else {
-      for (const area of AREAS) {
-        const group = list.filter((p) => area.zones.includes(p.zone));
-        if (!group.length) continue;
-        const h = document.createElement("div");
-        h.className = "group-heading";
-        h.innerHTML = "<span>" + escapeHtml(area.fullLabel) + "</span><span>" + group.length + "</span>";
-        el.exploreList.appendChild(h);
-        const grid = document.createElement("div");
-        grid.className = "cards-grid";
-        for (const p of group) grid.appendChild(createPlaceCard(p));
-        el.exploreList.appendChild(grid);
-      }
+    // DRILL-DOWN INTO A REGION
+    const areaObj = areaById(state.locationDrill);
+    if (!areaObj) {
+      state.locationDrill = null;
+      renderLocations();
+      return;
     }
+
+    const areaPlaces = PLACES.filter((p) => areaObj.zones.includes(p.zone));
+    const uniqueTowns = new Set(areaPlaces.map((p) => p.town || p.zone));
+
+    const topRow = document.createElement("div");
+    topRow.className = "drill-top-row";
+
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "back-pill";
+    backBtn.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+      "<span>Locations</span>";
+    backBtn.addEventListener("click", () => {
+      state.locationDrill = null;
+      state.locationKindFilter = "all";
+      state.locationQuery = "";
+      renderLocations();
+      el.locationsContent.scrollTop = 0;
+    });
+
+    const mapBtn = document.createElement("button");
+    mapBtn.type = "button";
+    mapBtn.className = "drill-map-btn";
+    mapBtn.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>' +
+      "<span>View on Map</span>";
+    mapBtn.addEventListener("click", () => {
+      jumpToMapWithFilters({ area: areaObj.id, kind: state.locationKindFilter });
+    });
+
+    topRow.append(backBtn, mapBtn);
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "drill-title-row";
+    titleRow.innerHTML =
+      '<h1 class="drill-title">' + escapeHtml(areaObj.fullLabel) + "</h1>" +
+      '<span class="view-subtitle">' + areaPlaces.length + " places · " + uniqueTowns.size + (uniqueTowns.size === 1 ? " town" : " towns") + "</span>";
+
+    // Experience filter pills inside this location
+    const pills = document.createElement("div");
+    pills.className = "area-pills";
+    const typeCounts = {};
+    for (const p of areaPlaces) {
+      for (const t of (p.types || [])) typeCounts[t] = (typeCounts[t] || 0) + 1;
+    }
+    const availableKinds = KINDS.filter((k) => typeCounts[k] > 0).sort((a, b) => typeCounts[b] - typeCounts[a]);
+
+    for (const [val, lbl, cnt] of [["all", "All", areaPlaces.length], ...availableKinds.map((k) => [k, k, typeCounts[k]])]) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "area-pill";
+      btn.setAttribute("aria-pressed", state.locationKindFilter === val ? "true" : "false");
+      btn.innerHTML = "<span>" + escapeHtml(lbl) + '</span><span class="pill-count">' + cnt + "</span>";
+      btn.addEventListener("click", () => {
+        state.locationKindFilter = val;
+        renderLocations();
+      });
+      pills.appendChild(btn);
+    }
+
+    el.locationsHeader.append(topRow, titleRow, pills);
+
+    // Filtered places grouped by Town / Sub-location
+    const filtered = areaPlaces.filter((p) => {
+      if (state.locationKindFilter !== "all" && !(p.types || []).includes(state.locationKindFilter)) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      el.locationsContent.innerHTML = '<div class="empty-state"><h3>No matching places</h3><p>Try picking another experience filter.</p></div>';
+      return;
+    }
+
+    const byTown = new Map();
+    for (const p of filtered) {
+      const key = p.town || p.zone;
+      if (!byTown.has(key)) byTown.set(key, []);
+      byTown.get(key).push(p);
+    }
+
+    const sortedTowns = [...byTown.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+
+    for (const [townName, list] of sortedTowns) {
+      const heading = document.createElement("div");
+      heading.className = "group-heading";
+      heading.innerHTML = "<span>" + escapeHtml(townName) + "</span><span>" + list.length + "</span>";
+      el.locationsContent.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = "cards-grid";
+      for (const p of list) grid.appendChild(createPlaceCard(p));
+      el.locationsContent.appendChild(grid);
+    }
+  }
+
+  function renderLocationsBodyOnly() {
+    el.locationsContent.innerHTML = "";
+    const q = state.locationQuery.trim();
+    if (q) {
+      const matches = PLACES.filter((p) => matchesQuery(p, q));
+      const banner = document.createElement("div");
+      banner.className = "search-results-banner";
+      banner.textContent = matches.length + (matches.length === 1 ? " match" : " matches") + ' for "' + q + '"';
+      el.locationsContent.appendChild(banner);
+      if (!matches.length) {
+        el.locationsContent.innerHTML += '<div class="empty-state"><h3>No places found</h3><p>Try another keyword or clear search.</p></div>';
+        return;
+      }
+      const grid = document.createElement("div");
+      grid.className = "cards-grid";
+      for (const p of matches) grid.appendChild(createPlaceCard(p));
+      el.locationsContent.appendChild(grid);
+      return;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "region-cards";
+
+    for (const area of AREAS) {
+      const areaPlaces = PLACES.filter((p) => area.zones.includes(p.zone));
+      if (!areaPlaces.length) continue;
+
+      const thumbs = getDistinctThumbs(areaPlaces, 3);
+      const savedCount = countPlannedIn(areaPlaces);
+
+      // Top towns
+      const townCounts = {};
+      const typeCounts = {};
+      for (const p of areaPlaces) {
+        const tn = p.town || p.zone;
+        townCounts[tn] = (townCounts[tn] || 0) + 1;
+        for (const t of (p.types || [])) typeCounts[t] = (typeCounts[t] || 0) + 1;
+      }
+      const topTowns = Object.entries(townCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map((x) => x[0]);
+      const topTypes = Object.entries(typeCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4);
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "region-card";
+      card.dataset.areaId = area.id;
+
+      const mosaicClass =
+        thumbs.length === 1 ? "region-mosaic region-mosaic--single"
+        : thumbs.length === 2 ? "region-mosaic region-mosaic--double"
+        : "region-mosaic";
+
+      const imgsHtml = thumbs.length
+        ? thumbs.map((src) => '<img src="' + src + '" alt="" loading="lazy">').join("")
+        : '<div style="grid-column:1/-1;background:linear-gradient(135deg,' + area.color + ',#1a1917)"></div>';
+
+      card.innerHTML =
+        '<div class="' + mosaicClass + '">' +
+        imgsHtml +
+        '<div class="region-mosaic-scrim">' +
+        '<span class="region-count-pill"><span class="zone-dot" style="background:' + area.color + '"></span>' + areaPlaces.length + " places</span>" +
+        (savedCount > 0 ? '<span class="region-saved-pill">' + savedCount + " in plan</span>" : "") +
+        "</div></div>" +
+        '<div class="region-card-body">' +
+        '<div class="region-card-head">' +
+        '<h2 class="region-card-title">' + escapeHtml(area.fullLabel) + "</h2>" +
+        '<svg class="region-card-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"></polyline></svg>' +
+        "</div>" +
+        '<p class="region-card-towns">' + escapeHtml(topTowns.join(" · ")) + "</p>" +
+        '<div class="region-type-chips">' +
+        topTypes.map(([t, c]) => '<span class="tag-chip">' + c + " " + escapeHtml(t) + "</span>").join("") +
+        "</div></div>";
+
+      card.addEventListener("click", () => {
+        state.locationDrill = area.id;
+        state.locationKindFilter = "all";
+        renderLocations();
+        el.locationsContent.scrollTop = 0;
+      });
+
+      wrap.appendChild(card);
+    }
+
+    el.locationsContent.appendChild(wrap);
+  }
+
+  // ==================== EXPERIENCES VIEW ====================
+  function renderExperiences() {
+    el.experiencesHeader.innerHTML = "";
+    el.experiencesContent.innerHTML = "";
+
+    if (!state.experienceDrill) {
+      const top = document.createElement("div");
+      top.className = "view-header-top";
+      top.innerHTML =
+        '<h1 class="view-title">Experiences</h1>' +
+        '<span class="view-subtitle">' + EXPERIENCE_META.length + " categories</span>";
+
+      const searchRow = buildSearchBox(state.experienceQuery, "Search experiences, food, culture…", (val) => {
+        state.experienceQuery = val;
+        renderExperiencesBodyOnly();
+      });
+
+      el.experiencesHeader.append(top, searchRow);
+      renderExperiencesBodyOnly();
+      return;
+    }
+
+    // DRILL-DOWN INTO AN EXPERIENCE CATEGORY
+    const kindName = state.experienceDrill;
+    const kindPlaces = PLACES.filter((p) => (p.types || []).includes(kindName));
+
+    const regionsRepresented = new Set(kindPlaces.map((p) => areaForZone(p.zone).id));
+
+    const topRow = document.createElement("div");
+    topRow.className = "drill-top-row";
+
+    const backBtn = document.createElement("button");
+    backBtn.type = "button";
+    backBtn.className = "back-pill";
+    backBtn.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
+      "<span>Experiences</span>";
+    backBtn.addEventListener("click", () => {
+      state.experienceDrill = null;
+      state.experienceAreaFilter = "all";
+      state.experienceQuery = "";
+      renderExperiences();
+      el.experiencesContent.scrollTop = 0;
+    });
+
+    const mapBtn = document.createElement("button");
+    mapBtn.type = "button";
+    mapBtn.className = "drill-map-btn";
+    mapBtn.innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>' +
+      "<span>View on Map</span>";
+    mapBtn.addEventListener("click", () => {
+      jumpToMapWithFilters({ area: state.experienceAreaFilter, kind: kindName });
+    });
+
+    topRow.append(backBtn, mapBtn);
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "drill-title-row";
+    titleRow.innerHTML =
+      '<h1 class="drill-title">' + escapeHtml(kindName) + "</h1>" +
+      '<span class="view-subtitle">' + kindPlaces.length + " places · " + regionsRepresented.size + (regionsRepresented.size === 1 ? " region" : " regions") + "</span>";
+
+    // Region filter pills inside this Experience
+    const pills = document.createElement("div");
+    pills.className = "area-pills";
+    const areaCounts = {};
+    for (const p of kindPlaces) {
+      const aid = areaForZone(p.zone).id;
+      areaCounts[aid] = (areaCounts[aid] || 0) + 1;
+    }
+    const availableAreas = AREAS.filter((a) => areaCounts[a.id] > 0).sort((a, b) => areaCounts[b.id] - areaCounts[a.id]);
+
+    for (const item of [{ id: "all", label: "All regions", color: null, cnt: kindPlaces.length }, ...availableAreas.map((a) => ({ id: a.id, label: a.label, color: a.color, cnt: areaCounts[a.id] }))]) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "area-pill";
+      btn.setAttribute("aria-pressed", state.experienceAreaFilter === item.id ? "true" : "false");
+      btn.innerHTML =
+        (item.color ? '<span class="pill-dot" style="background:' + item.color + '"></span>' : "") +
+        "<span>" + escapeHtml(item.label) + '</span><span class="pill-count">' + item.cnt + "</span>";
+      btn.addEventListener("click", () => {
+        state.experienceAreaFilter = item.id;
+        renderExperiences();
+      });
+      pills.appendChild(btn);
+    }
+
+    el.experiencesHeader.append(topRow, titleRow, pills);
+
+    // Filtered places grouped by Region / Location
+    const filtered = kindPlaces.filter((p) => {
+      if (state.experienceAreaFilter !== "all" && areaForZone(p.zone).id !== state.experienceAreaFilter) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      el.experiencesContent.innerHTML = '<div class="empty-state"><h3>No matching places</h3><p>Try picking another region filter.</p></div>';
+      return;
+    }
+
+    for (const area of availableAreas) {
+      const group = filtered.filter((p) => area.zones.includes(p.zone));
+      if (!group.length) continue;
+
+      const heading = document.createElement("div");
+      heading.className = "group-heading";
+      heading.innerHTML = "<span>" + escapeHtml(area.fullLabel) + "</span><span>" + group.length + "</span>";
+      el.experiencesContent.appendChild(heading);
+
+      const grid = document.createElement("div");
+      grid.className = "cards-grid";
+      for (const p of group) grid.appendChild(createPlaceCard(p));
+      el.experiencesContent.appendChild(grid);
+    }
+  }
+
+  function renderExperiencesBodyOnly() {
+    el.experiencesContent.innerHTML = "";
+    const q = state.experienceQuery.trim();
+    if (q) {
+      const matches = PLACES.filter((p) => matchesQuery(p, q));
+      const banner = document.createElement("div");
+      banner.className = "search-results-banner";
+      banner.textContent = matches.length + (matches.length === 1 ? " match" : " matches") + ' for "' + q + '"';
+      el.experiencesContent.appendChild(banner);
+      if (!matches.length) {
+        el.experiencesContent.innerHTML += '<div class="empty-state"><h3>No places found</h3><p>Try another keyword or clear search.</p></div>';
+        return;
+      }
+      const grid = document.createElement("div");
+      grid.className = "cards-grid";
+      for (const p of matches) grid.appendChild(createPlaceCard(p));
+      el.experiencesContent.appendChild(grid);
+      return;
+    }
+
+    const grid = document.createElement("div");
+    grid.className = "exp-grid";
+
+    for (const meta of EXPERIENCE_META) {
+      const list = PLACES.filter((p) => (p.types || []).includes(meta.name));
+      if (!list.length) continue;
+
+      const thumb = getDistinctThumbs(list, 1)[0] || null;
+      const savedCount = countPlannedIn(list);
+
+      const areaCounts = {};
+      for (const p of list) {
+        const a = areaForZone(p.zone);
+        areaCounts[a.label] = (areaCounts[a.label] || 0) + 1;
+      }
+      const topCities = Object.entries(areaCounts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map((x) => x[0].replace("+", ""));
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "exp-card";
+      card.dataset.expName = meta.name;
+
+      card.innerHTML =
+        '<div class="exp-banner" style="background:' + meta.color + '">' +
+        (thumb ? '<img src="' + thumb + '" alt="" loading="lazy">' : "") +
+        '<div class="exp-banner-overlay">' +
+        '<span class="exp-icon-badge" style="background:' + meta.color + '">' + meta.icon + "</span>" +
+        '<span class="exp-count-badge">' + list.length + "</span>" +
+        "</div></div>" +
+        '<div class="exp-card-body">' +
+        '<h2 class="exp-card-title">' + escapeHtml(meta.name) + "</h2>" +
+        '<p class="exp-card-cities">' + escapeHtml(topCities.join(", ")) + "</p>" +
+        (savedCount > 0 ? '<div class="exp-card-saved">' + savedCount + " in My Plan</div>" : "") +
+        "</div>";
+
+      card.addEventListener("click", () => {
+        state.experienceDrill = meta.name;
+        state.experienceAreaFilter = "all";
+        renderExperiences();
+        el.experiencesContent.scrollTop = 0;
+      });
+
+      grid.appendChild(card);
+    }
+
+    el.experiencesContent.appendChild(grid);
+  }
+
+  function buildSearchBox(initialValue, placeholder, onInput) {
+    const row = document.createElement("div");
+    row.className = "search-row";
+
+    const box = document.createElement("div");
+    box.className = "search-box";
+    box.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+
+    const input = document.createElement("input");
+    input.type = "search";
+    input.placeholder = placeholder;
+    input.value = initialValue;
+    input.setAttribute("aria-label", placeholder);
+
+    const clearBtn = document.createElement("button");
+    clearBtn.type = "button";
+    clearBtn.className = "search-clear";
+    clearBtn.setAttribute("aria-label", "Clear search");
+    clearBtn.hidden = !initialValue;
+    clearBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+    input.addEventListener("input", () => {
+      clearBtn.hidden = !input.value;
+      onInput(input.value);
+    });
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      clearBtn.hidden = true;
+      onInput("");
+      input.focus();
+    });
+
+    box.append(input, clearBtn);
+    row.appendChild(box);
+    return row;
   }
 
   // ==================== MY PLAN VIEW ====================
@@ -694,19 +1182,24 @@
   function renderPlan() {
     const stats = getPlanStats();
 
-    // Update badges
-    for (const badge of [el.navPlanBadge, el.desktopPlanBadge]) {
-      if (stats.total > 0) {
-        badge.hidden = false;
-        badge.textContent = String(stats.total);
-      } else {
-        badge.hidden = true;
-      }
+    if (stats.total > 0) {
+      el.navPlanBadge.hidden = false;
+      el.navPlanBadge.textContent = String(stats.total);
+    } else {
+      el.navPlanBadge.hidden = true;
     }
+
+    el.desktopPlanBadges.forEach((b) => {
+      if (stats.total > 0) {
+        b.hidden = false;
+        b.textContent = String(stats.total);
+      } else {
+        b.hidden = true;
+      }
+    });
 
     el.planContent.innerHTML = "";
 
-    // Stats strip
     const statsEl = document.createElement("div");
     statsEl.className = "plan-stats";
     statsEl.innerHTML =
@@ -720,16 +1213,17 @@
       empty.className = "empty-state";
       empty.innerHTML =
         "<h3>Your itinerary is empty</h3>" +
-        "<p>Tap any pin on the Map or card in Explore to save spots to your Shortlist or assign them to Day 1–14.</p>" +
-        '<button type="button" class="btn-primary" id="start-exploring-btn">Explore 180 places</button>';
+        "<p>Browse by Locations, Experiences, or Map to save spots to your Shortlist or assign them to Day 1–14.</p>" +
+        '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
+        '<button type="button" class="btn-primary" id="empty-loc-btn">Browse Locations</button>' +
+        '<button type="button" class="btn-outline" id="empty-exp-btn" style="height:44px">Experiences</button>' +
+        "</div>";
       el.planContent.appendChild(empty);
-      document.getElementById("start-exploring-btn").addEventListener("click", () => {
-        setTab("explore");
-      });
+      document.getElementById("empty-loc-btn").addEventListener("click", () => setTab("locations"));
+      document.getElementById("empty-exp-btn").addEventListener("click", () => setTab("experiences"));
       return;
     }
 
-    // Active Days
     const dayNumbers = Object.keys(state.plan.days)
       .map(Number)
       .filter((d) => (state.plan.days[d] || []).length > 0)
@@ -759,7 +1253,7 @@
         state.dayFocus = dayNum;
         if (!isDesktop()) setTab("map");
         updateAll();
-        fitMapToPlaces(getFilteredPlaces());
+        fitMapToPlaces(getFilteredMapPlaces());
       });
       header.appendChild(mapBtn);
 
@@ -819,7 +1313,6 @@
       el.planContent.appendChild(card);
     }
 
-    // Shortlist section
     if (state.plan.shortlist.length > 0) {
       const slPlaces = state.plan.shortlist.map((id) => placeById.get(id)).filter(Boolean);
       const card = document.createElement("section");
@@ -839,7 +1332,7 @@
         state.dayFocus = "shortlist";
         if (!isDesktop()) setTab("map");
         updateAll();
-        fitMapToPlaces(getFilteredPlaces());
+        fitMapToPlaces(getFilteredMapPlaces());
       });
       header.appendChild(mapBtn);
 
@@ -879,7 +1372,6 @@
       el.planContent.appendChild(card);
     }
 
-    // Add Day button
     const addDayWrap = document.createElement("div");
     addDayWrap.style.cssText = "display:flex;justify-content:center;padding-top:6px;";
     const addDayBtn = document.createElement("button");
@@ -929,7 +1421,6 @@
       .map((t) => '<span class="tag-chip">' + escapeHtml(t) + "</span>")
       .join("");
 
-    // Reels strip (only use <img> when thumb exists in AVAILABLE_THUMBS — zero 404s)
     let reelsHtml = "";
     if (place.reels && place.reels.length) {
       const cards = place.reels.map((url, idx) => {
@@ -951,7 +1442,6 @@
         '</div><p class="footnote">Reels were matched from public captions; videos were not watched.</p></div>';
     }
 
-    // Nearby places
     const nearby = getNearbyPlaces(place, 3);
     const nearbyHtml = nearby.length
       ? '<div class="detail-section"><h3>Nearby on this map</h3><div class="nearby-list">' +
@@ -993,7 +1483,6 @@
 
     el.detailScroll.scrollTop = 0;
 
-    // Bind detail sheet controls
     const daySel = document.getElementById("detail-day-select");
     daySel.addEventListener("change", () => {
       const val = daySel.value;
@@ -1019,7 +1508,6 @@
       });
     });
 
-    // Open sheet
     el.filterSheet.classList.remove("is-open");
     el.detailSheet.classList.add("is-open");
     el.backdrop.classList.add("is-open");
@@ -1045,11 +1533,12 @@
       state.selectedId = null;
       updateFilterHash();
       renderMap();
-      renderExplore();
+      renderLocations();
+      renderExperiences();
     }
   }
 
-  // ==================== FILTER SHEET ====================
+  // ==================== FILTER SHEET (MAP) ====================
   function openFilterSheet() {
     renderFilterSheetBody();
     el.detailSheet.classList.remove("is-open");
@@ -1062,10 +1551,9 @@
 
     const title = document.createElement("h2");
     title.className = "filter-sheet-title";
-    title.textContent = "Filter places";
+    title.textContent = "Filter map";
     el.filterScroll.appendChild(title);
 
-    // Experience Type
     const kindGroup = document.createElement("div");
     kindGroup.className = "filter-group";
     kindGroup.innerHTML = '<div class="filter-group-label">Experience type</div>';
@@ -1088,7 +1576,6 @@
     kindGroup.appendChild(kindWrap);
     el.filterScroll.appendChild(kindGroup);
 
-    // Town filter (when an area is picked)
     if (state.area !== "all") {
       const areaObj = areaById(state.area);
       const towns = [...new Set(PLACES.filter((p) => areaObj && areaObj.zones.includes(p.zone)).map(townKey))].sort();
@@ -1117,7 +1604,6 @@
       }
     }
 
-    // Trip status
     const planGroup = document.createElement("div");
     planGroup.className = "filter-group";
     planGroup.innerHTML = '<div class="filter-group-label">Trip plan status</div>';
@@ -1145,7 +1631,6 @@
     planGroup.appendChild(planWrap);
     el.filterScroll.appendChild(planGroup);
 
-    // Pin precision
     const pinGroup = document.createElement("div");
     pinGroup.className = "filter-group";
     pinGroup.innerHTML = '<div class="filter-group-label">Pin type</div>';
@@ -1172,11 +1657,11 @@
     pinGroup.appendChild(pinWrap);
     el.filterScroll.appendChild(pinGroup);
 
-    const n = getFilteredPlaces().length;
+    const n = getFilteredMapPlaces().length;
     el.filterApply.textContent = "Show " + n + (n === 1 ? " place" : " places");
   }
 
-  function resetFilters() {
+  function resetMapFilters() {
     state.area = "all";
     state.town = "all";
     state.kind = "all";
@@ -1184,10 +1669,10 @@
     state.planFilter = "all";
     state.dayFocus = null;
     state.query = "";
-    syncSearchInputs();
+    syncMapSearch();
     updateFilterHash();
     updateAll();
-    fitMapToPlaces(getFilteredPlaces());
+    fitMapToPlaces(getFilteredMapPlaces());
     if (el.filterSheet.classList.contains("is-open")) renderFilterSheetBody();
   }
 
@@ -1224,10 +1709,10 @@
     return lines.join("\n");
   }
 
-  // ==================== TABS & RESPONSIVE LAYOUT ====================
+  // ==================== TABS & LAYOUT ====================
   function setTab(nextTab) {
     state.tab = nextTab;
-    if (nextTab === "explore" || nextTab === "plan") {
+    if (nextTab === "locations" || nextTab === "experiences" || nextTab === "plan") {
       state.desktopTab = nextTab;
     }
     applyLayout();
@@ -1236,13 +1721,15 @@
   function applyLayout() {
     const desktop = isDesktop();
     if (desktop) {
-      el.explorePane.hidden = state.desktopTab !== "explore";
+      el.locationsPane.hidden = state.desktopTab !== "locations";
+      el.experiencesPane.hidden = state.desktopTab !== "experiences";
       el.planPane.hidden = state.desktopTab !== "plan";
       el.desktopTabs.forEach((btn) => {
         btn.setAttribute("aria-selected", btn.dataset.desktopTab === state.desktopTab ? "true" : "false");
       });
     } else {
-      el.explorePane.hidden = state.tab !== "explore";
+      el.locationsPane.hidden = state.tab !== "locations";
+      el.experiencesPane.hidden = state.tab !== "experiences";
       el.planPane.hidden = state.tab !== "plan";
       el.navTabs.forEach((btn) => {
         btn.setAttribute("aria-selected", btn.dataset.tab === state.tab ? "true" : "false");
@@ -1251,20 +1738,9 @@
     setTimeout(() => map.invalidateSize(), 60);
   }
 
-  // ==================== SEARCH SYNC ====================
-  function syncSearchInputs() {
+  function syncMapSearch() {
     if (el.mapSearch.value !== state.query) el.mapSearch.value = state.query;
-    if (el.exploreSearch.value !== state.query) el.exploreSearch.value = state.query;
-    const hasQ = state.query.length > 0;
-    el.mapSearchClear.hidden = !hasQ;
-    el.exploreSearchClear.hidden = !hasQ;
-  }
-
-  function onSearchInput(val) {
-    state.query = val;
-    if (val.trim()) state.dayFocus = null;
-    syncSearchInputs();
-    updateAll();
+    el.mapSearchClear.hidden = state.query.length === 0;
   }
 
   // ==================== HASH ROUTING ====================
@@ -1296,7 +1772,7 @@
         state.area = areaForZone(place.zone).id;
         state.town = townKey(place);
         updateAll();
-        fitMapToPlaces(getFilteredPlaces());
+        fitMapToPlaces(getFilteredMapPlaces());
       }
       return;
     }
@@ -1307,7 +1783,7 @@
         state.area = parts[0];
         state.town = townFrom(parts);
         updateAll();
-        fitMapToPlaces(getFilteredPlaces());
+        fitMapToPlaces(getFilteredMapPlaces());
       }
       return;
     }
@@ -1319,7 +1795,7 @@
         state.area = areaForZone(zoneName).id;
         state.town = townFrom(parts);
         updateAll();
-        fitMapToPlaces(getFilteredPlaces());
+        fitMapToPlaces(getFilteredMapPlaces());
       }
       return;
     }
@@ -1329,7 +1805,6 @@
     }
   }
 
-  // ==================== UTILS ====================
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -1339,61 +1814,59 @@
   }
 
   function updateAll() {
-    renderAreaPills(el.mapAreaPills);
-    renderAreaPills(el.exploreAreaPills);
-    updateFilterButtons();
+    renderMapAreaPills();
+    updateFilterButton();
     renderMap();
-    renderExplore();
+    renderLocations();
+    renderExperiences();
     renderPlan();
   }
 
   // ==================== EVENT LISTENERS ====================
-  el.mapSearch.addEventListener("input", (e) => onSearchInput(e.target.value));
-  el.exploreSearch.addEventListener("input", (e) => onSearchInput(e.target.value));
-  el.mapSearchClear.addEventListener("click", () => onSearchInput(""));
-  el.exploreSearchClear.addEventListener("click", () => onSearchInput(""));
+  el.mapSearch.addEventListener("input", (e) => {
+    state.query = e.target.value;
+    if (state.query.trim()) state.dayFocus = null;
+    syncMapSearch();
+    renderMap();
+  });
+
+  el.mapSearchClear.addEventListener("click", () => {
+    state.query = "";
+    syncMapSearch();
+    renderMap();
+  });
 
   el.mapFilterBtn.addEventListener("click", openFilterSheet);
-  el.exploreFilterBtn.addEventListener("click", openFilterSheet);
   el.filterClose.addEventListener("click", closeSheets);
   el.detailClose.addEventListener("click", closeSheets);
   el.backdrop.addEventListener("click", closeSheets);
-  el.filterReset.addEventListener("click", resetFilters);
+  el.filterReset.addEventListener("click", resetMapFilters);
   el.filterApply.addEventListener("click", () => {
     closeSheets();
-    fitMapToPlaces(getFilteredPlaces());
+    fitMapToPlaces(getFilteredMapPlaces());
   });
 
   el.dayFocusClear.addEventListener("click", () => {
     state.dayFocus = null;
+    state.kind = "all";
     updateAll();
-    fitMapToPlaces(getFilteredPlaces());
+    fitMapToPlaces(getFilteredMapPlaces());
   });
 
   el.fabFit.addEventListener("click", () => {
-    fitMapToPlaces(getFilteredPlaces());
+    fitMapToPlaces(getFilteredMapPlaces());
   });
 
   el.fabPlanToggle.addEventListener("click", () => {
     state.dayFocus = null;
     state.planFilter = state.planFilter === "planned" ? "all" : "planned";
     updateAll();
-    const list = getFilteredPlaces();
+    const list = getFilteredMapPlaces();
     if (list.length) {
       fitMapToPlaces(list);
     } else if (state.planFilter === "planned") {
       showToast("No places in My Plan yet");
     }
-  });
-
-  el.groupAreaBtn.addEventListener("click", () => {
-    state.groupBy = "area";
-    renderExplore();
-  });
-
-  el.groupTypeBtn.addEventListener("click", () => {
-    state.groupBy = "type";
-    renderExplore();
   });
 
   el.navTabs.forEach((btn) => {
@@ -1445,7 +1918,7 @@
   window.addEventListener("resize", applyLayout);
 
   // ==================== BOOT ====================
-  syncSearchInputs();
+  syncMapSearch();
   updateAll();
   applyLayout();
   fitMapToPlaces(PLACES);
