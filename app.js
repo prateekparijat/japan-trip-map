@@ -7,7 +7,7 @@
 
   const ZONES = [
     "Tokyo", "Osaka", "Kyoto", "Nara", "Hyogo", "Hiroshima", "Ehime", "Wakayama",
-    "Naoshima", "Nagano", "Gifu", "Gunma", "Fuji", "Nikko", "Kamakura", "Tochigi",
+    "Naoshima", "Nagano", "Gifu", "Ishikawa", "Gunma", "Fuji", "Nikko", "Kamakura", "Tochigi",
     "Miyagi", "Hokkaido", "Okinawa", "Fukuoka", "Shiga"
   ];
 
@@ -23,6 +23,7 @@
     Naoshima: "#a84858",
     Nagano: "#3d6b3a",
     Gifu: "#6b7a3a",
+    Ishikawa: "#8f6a3b",
     Gunma: "#4f6d8c",
     Fuji: "#2b5f8a",
     Nikko: "#3d6b54",
@@ -39,7 +40,7 @@
     { id: "tokyo", label: "Tokyo+", fullLabel: "Tokyo & nearby", color: "#c84b31", zones: ["Tokyo", "Kamakura", "Nikko", "Tochigi", "Fuji"] },
     { id: "osaka", label: "Osaka+", fullLabel: "Osaka & nearby", color: "#1f6f6a", zones: ["Osaka", "Nara", "Hyogo", "Wakayama"] },
     { id: "kyoto", label: "Kyoto", fullLabel: "Kyoto", color: "#7d3c5c", zones: ["Kyoto"] },
-    { id: "nagano", label: "Nagano+", fullLabel: "Nagano & nearby", color: "#3d6b3a", zones: ["Nagano", "Gifu", "Gunma"] },
+    { id: "nagano", label: "Nagano+", fullLabel: "Nagano & nearby", color: "#3d6b3a", zones: ["Nagano", "Gifu", "Ishikawa", "Gunma"] },
     { id: "hiroshima", label: "Hiroshima+", fullLabel: "Hiroshima & nearby", color: "#943a4b", zones: ["Hiroshima", "Naoshima", "Ehime"] },
     { id: "miyagi", label: "Miyagi", fullLabel: "Miyagi", color: "#2f5278", zones: ["Miyagi"] },
     { id: "other", label: "Other", fullLabel: "Hokkaido, Okinawa & more", color: "#4a6488", zones: ["Hokkaido", "Okinawa", "Fukuoka", "Shiga"] }
