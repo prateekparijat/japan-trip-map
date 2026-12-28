@@ -12,7 +12,6 @@ window.PLACES = [
     "tips": "Arrive early, stay quiet, and do not photograph without permission. Confirm the current visitor rule. The pin is Ryogoku, where many stables sit.",
     "reels": [
       "https://www.instagram.com/reel/DYJyoP6sp3r/",
-      "https://www.instagram.com/reel/DOnXI-lgego/",
       "https://www.instagram.com/reel/DTQg8iQE8w_/"
     ],
     "headline": "Watch sumo wrestlers train at dawn",
@@ -84,8 +83,7 @@ window.PLACES = [
     "tips": "Book ahead. Shoes stay on. It feels larger and more maze-like than Planets.",
     "reels": [
       "https://www.instagram.com/reel/C4ik0LXr7Sb/",
-      "https://www.instagram.com/reel/DVuYJiZCeol/",
-      "https://www.instagram.com/reel/DFBUX40I6pr/"
+      "https://www.instagram.com/reel/DVuYJiZCeol/"
     ],
     "headline": "Wander a maze of moving digital art",
     "spring_tag": "High Spring Crowds",
@@ -131,7 +129,6 @@ window.PLACES = [
     "tips": "Book a small group. Check English support and the cancellation rule. The pin is a Nakameguro sushi classroom used as the example.",
     "reels": [
       "https://www.instagram.com/reel/DT2jXTxEmEg/",
-      "https://www.instagram.com/reel/DMXYtG5PP9v/",
       "https://www.instagram.com/reel/DT7GpcdkWjt/"
     ],
     "headline": "Try kintsugi or sushi in a small workshop",
@@ -230,8 +227,7 @@ window.PLACES = [
     "tips": "The lower river path fits a shorter walk. The mountain adds more. Check cable car operating times before a late start.",
     "reels": [
       "https://www.instagram.com/reel/DRS5WsqEwYh/",
-      "https://www.instagram.com/reel/DYjhXG4SBbi/",
-      "https://www.instagram.com/reel/DbxmVTfiH9D/"
+      "https://www.instagram.com/reel/DYjhXG4SBbi/"
     ],
     "headline": "Walk a river gorge or climb Mount Mitake",
     "spring_tag": "Great Spring Pick",
@@ -278,8 +274,7 @@ window.PLACES = [
     "tips": "The house opens only on some mornings. The walking is the main point. Late March to early April is a pleasant season for the woodland paths. The pin is Kurosuke House.",
     "reels": [
       "https://www.instagram.com/reel/DVYHKqRAAou/",
-      "https://www.instagram.com/reel/DZtvPvsxvNA/",
-      "https://www.instagram.com/reel/DaCcz1nydBf/"
+      "https://www.instagram.com/reel/DZtvPvsxvNA/"
     ],
     "headline": "Wander woodland paths in the Totoro forest",
     "spring_tag": "Great Spring Pick",
@@ -301,8 +296,6 @@ window.PLACES = [
     "cost": "Dec 2026 adult one way: jet ¥13,560, large ship 2nd class ¥8,850. Chofu flight ¥16,600. Lodging extra. Yunohama open-air bath is free. It is swimsuit-only and closed for cleaning from 6:00 to 9:00.",
     "tips": "Confirm that day's port before you leave. The bath is 24 hours and swimsuits are required; the hot shower is paid.",
     "reels": [
-      "https://www.instagram.com/reel/DMhIaG2Tg2a/",
-      "https://www.instagram.com/reel/DNKJFIJvvV8/",
       "https://www.instagram.com/reel/C8ZDxWTKkRJ/"
     ],
     "headline": "Relax on a white-sand island beach and onsen",
@@ -327,7 +320,6 @@ window.PLACES = [
     "tips": "Bring a swimsuit. No hot shower and no eating in the bath. Tide changes Jinata. Cleaning can close a bath.",
     "reels": [
       "https://www.instagram.com/reel/DTg2JbyEoX0/",
-      "https://www.instagram.com/reel/DS6YdHSkrQS/",
       "https://www.instagram.com/reel/Da4TrNaPTnS/"
     ],
     "headline": "Bathe where hot springs meet the sea",
@@ -351,8 +343,7 @@ window.PLACES = [
     "tips": "The day's island port can change with weather. Check volcanic notices before Mount Mihara. The pin is the mountain.",
     "reels": [
       "https://www.instagram.com/reel/DMWl_fPSoEO/",
-      "https://www.instagram.com/reel/DDba6kMydB-/",
-      "https://www.instagram.com/reel/DWlXOSPShnN/"
+      "https://www.instagram.com/reel/DDba6kMydB-/"
     ],
     "headline": "Cycle a volcanic island and climb Mount Mihara",
     "spring_tag": "Great Spring Pick",
@@ -375,7 +366,6 @@ window.PLACES = [
     "tips": "Weekends are busy. The island has a lot of stairs. Clear winter and spring days give the best Fuji views.",
     "reels": [
       "https://www.instagram.com/reel/DfZSpAommez/",
-      "https://www.instagram.com/reel/DNpuOuuS3D8/",
       "https://www.instagram.com/reel/DgpChYSMOAh/"
     ],
     "headline": "Cross to a sea-cave island with Fuji views",
@@ -400,9 +390,7 @@ window.PLACES = [
     "cost": "Example fares seen on planners: Shinjuku–Akigawa about ¥720–910, then the bus about ¥510. The valley itself has no entry fee on the pages checked.",
     "tips": "Check the last bus back. Buses are infrequent, so plan the return before you set out. The pin is the Kita-Akigawa valley.",
     "reels": [
-      "https://www.instagram.com/reel/DXKrMn-k7ZG/",
-      "https://www.instagram.com/reel/DVYmDDAj0gk/",
-      "https://www.instagram.com/reel/DVIxxy6D_2c/"
+      "https://www.instagram.com/reel/DXKrMn-k7ZG/"
     ],
     "headline": "Escape to forest walks in a remote village",
     "spring_tag": "Great Spring Pick",
@@ -451,9 +439,7 @@ window.PLACES = [
     "cost": "Free to walk. Snacks and tea extra.",
     "tips": "Easy to combine with Fukagawa Fudo. Weekdays are quieter. Try the old tea rooms and the shopping street snacks.",
     "reels": [
-      "https://www.instagram.com/reel/DVhYJABEt_Y/",
-      "https://www.instagram.com/reel/DSEZLZ2ki_a/",
-      "https://www.instagram.com/reel/DNpVmq3p-Jy/"
+      "https://www.instagram.com/reel/DVhYJABEt_Y/"
     ],
     "headline": "See everyday life in old downtown Tokyo",
     "spring_tag": "Great Spring Pick",
@@ -478,9 +464,7 @@ window.PLACES = [
     "cost": "Free to walk. Coffee and shopping extra.",
     "tips": "Slower than Asakusa’s main street. Good for browsing. Many small shops close on certain weekdays, so check ahead.",
     "reels": [
-      "https://www.instagram.com/reel/DYRyo9ZvfJT/",
-      "https://www.instagram.com/reel/DVbMsAPk3VX/",
-      "https://www.instagram.com/reel/DU8Ol44kjm5/"
+      "https://www.instagram.com/reel/DVbMsAPk3VX/"
     ],
     "headline": "Browse craft shops in converted riverside warehouses",
     "spring_tag": "Great Spring Pick",
@@ -503,9 +487,9 @@ window.PLACES = [
     "cost": "Free to walk. The temple garden is ticketed.",
     "tips": "Best as its own half day, not a quick add-on. Try the grilled rice crackers on the approach.",
     "reels": [
-      "https://www.instagram.com/reel/DYLrpPQSBkP/",
+      "https://www.instagram.com/reel/DVlMoh9yps1/",
       "https://www.instagram.com/reel/DWU7KS8E4IH/",
-      "https://www.instagram.com/reel/DVlMoh9yps1/"
+      "https://www.instagram.com/reel/DYLrpPQSBkP/"
     ],
     "headline": "Snack on grilled senbei along a temple street",
     "spring_tag": "Great Spring Pick",
@@ -530,9 +514,8 @@ window.PLACES = [
     "cost": "Free to walk. Food and shopping extra.",
     "tips": "Go for ordinary commercial life. The market is utilitarian. The pin is Kita-Senju. Weekday mornings show the market at work.",
     "reels": [
-      "https://www.instagram.com/reel/DUZM5-kE881/",
-      "https://www.instagram.com/reel/DVADu9BEjFx/",
-      "https://www.instagram.com/reel/DLS2eCDzMra/"
+      "https://www.instagram.com/reel/DLS2eCDzMra/",
+      "https://www.instagram.com/reel/DUZM5-kE881/"
     ],
     "headline": "Explore a working market and shopping street",
     "spring_tag": "Great Spring Pick",
@@ -556,9 +539,8 @@ window.PLACES = [
     "cost": "Free to walk. Cafes and meals extra.",
     "tips": "Less crowded than Yanaka or Asakusa. The side lanes off the main slope are the most atmospheric.",
     "reels": [
-      "https://www.instagram.com/reel/DeLOnxTTlRw/",
-      "https://www.instagram.com/reel/DbDBY97SyCg/",
-      "https://www.instagram.com/reel/DMO1hQKq6yk/"
+      "https://www.instagram.com/reel/DMO1hQKq6yk/",
+      "https://www.instagram.com/reel/DbDBY97SyCg/"
     ],
     "headline": "Wander cobbled lanes of old geisha Kagurazaka",
     "spring_tag": "Great Spring Pick",
@@ -606,9 +588,7 @@ window.PLACES = [
     "cost": "Free to walk. Sweets and snacks extra.",
     "tips": "Best combined with nearby Ningyocho lanes and Amazake Yokocho, not treated as a full-day destination.",
     "reels": [
-      "https://www.instagram.com/reel/DRTXtpcFKsk/",
-      "https://www.instagram.com/reel/DQiR0oBEn75/",
-      "https://www.instagram.com/reel/DQ_cEDjCXUE/"
+      "https://www.instagram.com/reel/DRTXtpcFKsk/"
     ],
     "headline": "Taste traditional sweets in old Ningyocho",
     "spring_tag": "Great Spring Pick",
@@ -632,8 +612,6 @@ window.PLACES = [
     "cost": "Free to enter and watch. Prayer tablets are optional offerings, not tickets.",
     "tips": "Arrive a little before a prayer time and watch quietly. No reservation is normally needed. Easy to pair with the Monzen-Nakacho walk and Tomioka Hachimangu.",
     "reels": [
-      "https://www.instagram.com/reel/DZRhQWWTTja/",
-      "https://www.instagram.com/reel/DYMZkxxzkQL/",
       "https://www.instagram.com/reel/DVVsowgkQvC/"
     ],
     "headline": "Watch a smoky Buddhist fire ritual",
@@ -657,8 +635,7 @@ window.PLACES = [
     "tips": "Closed Sundays, most holidays, and some Wednesdays. The tuna auction viewing deck needs a monthly lottery application. Yurikamome to Shijo-mae.",
     "reels": [
       "https://www.instagram.com/reel/DWEcubBiSZ_/",
-      "https://www.instagram.com/reel/DU2XzIMieXy/",
-      "https://www.instagram.com/reel/DS00x1dEsA6/"
+      "https://www.instagram.com/reel/DU2XzIMieXy/"
     ],
     "headline": "See Tokyo's wholesale fish market at work",
     "spring_tag": "High Spring Crowds",
@@ -680,7 +657,6 @@ window.PLACES = [
     "cost": "Free to enter. Food often ¥500–2,000.",
     "tips": "Go early. It is crowded by mid-morning and more visitor-oriented than Toyosu. Many stalls close by early afternoon.",
     "reels": [
-      "https://www.instagram.com/reel/DXgfQRSzxj-/",
       "https://www.instagram.com/reel/DVZWd38jy-6/",
       "https://www.instagram.com/reel/DWTUmoxEsxB/"
     ],
@@ -729,9 +705,8 @@ window.PLACES = [
     "cost": "Free to browse. Tomato Arch lists discounted fabric at ¥100–300 per metre.",
     "tips": "Shops are small and specialised. Tomato, the largest building, closes on Sundays and public holidays, so go on a weekday.",
     "reels": [
-      "https://www.instagram.com/reel/DVgSFv7kZpA/",
-      "https://www.instagram.com/reel/DSq90jYEksi/",
-      "https://www.instagram.com/reel/DONozbVj0ZH/"
+      "https://www.instagram.com/reel/DONozbVj0ZH/",
+      "https://www.instagram.com/reel/DVgSFv7kZpA/"
     ],
     "headline": "Pick fabrics along a kilometre of sewing shops",
     "spring_tag": "Great Spring Pick",
@@ -828,7 +803,6 @@ window.PLACES = [
     "cost": "Free to walk. Shopping and food extra.",
     "tips": "Distinct from the more fashion-led vintage areas. The covered arcades north and south of the station are the core.",
     "reels": [
-      "https://www.instagram.com/reel/DdNnJc-TXQr/",
       "https://www.instagram.com/reel/DXyf59oKlrh/",
       "https://www.instagram.com/reel/DWV1T2fikBr/"
     ],
@@ -853,9 +827,7 @@ window.PLACES = [
     "cost": "Free to enter. Collectible prices vary by shop.",
     "tips": "Better if you already collect something. It is easy to get lost.",
     "reels": [
-      "https://www.instagram.com/reel/DfjwNL2jLnX/",
-      "https://www.instagram.com/reel/DQB-Eo-k8im/",
-      "https://www.instagram.com/reel/DN20eDz5h1J/"
+      "https://www.instagram.com/reel/DfjwNL2jLnX/"
     ],
     "headline": "Hunt anime, manga, and vintage toys",
     "spring_tag": "Great Spring Pick",
@@ -877,9 +849,7 @@ window.PLACES = [
     "cost": "Free. Small offerings and souvenirs extra.",
     "tips": "Less crowded than central temples. The cats are the reason most people come. Weekday mornings are calmest.",
     "reels": [
-      "https://www.instagram.com/reel/DZV30zRyneI/",
-      "https://www.instagram.com/reel/DSEMvGmEyui/",
-      "https://www.instagram.com/reel/DRVs2Jcj9b0/"
+      "https://www.instagram.com/reel/DZV30zRyneI/"
     ],
     "headline": "Find hundreds of lucky cats at Gotokuji",
     "spring_tag": "Great Spring Pick",
@@ -901,13 +871,14 @@ window.PLACES = [
     "cost": "Free. No ticket needed. Nearby viewpoints may charge.",
     "tips": "Crowded at most hours. A short stop. For a view from above, try the Shibuya Sky deck or a cafe overlooking the crossing.",
     "reels": [
-      "https://www.instagram.com/reel/DepCuKGTcvn/",
-      "https://www.instagram.com/reel/DS2MHIYksxR/",
-      "https://www.instagram.com/reel/DRmTSWYEVY8/"
+      "https://www.youtube.com/watch?v=Od6EeCWytZo",
+      "https://www.youtube.com/watch?v=Bi61ue_cpMY",
+      "https://www.youtube.com/watch?v=vQ4Wb0CVYBQ"
     ],
     "headline": "Cross the famous Shibuya scramble with the crowds",
     "spring_tag": "High Spring Crowds",
     "spring_note": "Shibuya Crossing is busy year-round and even more crowded during late March and early April spring travel. Evenings are cool, around 8–10°C, so bring a jacket if you plan to linger. Nearby Shibuya streams and parks may have cherry blossom around the forecast full bloom near 27 March.",
+    "hero": "thumbs/hero-shibuya-crossing.jpg",
     "town": "Tokyo",
     "types": [
       "Sights"
@@ -925,9 +896,9 @@ window.PLACES = [
     "cost": "Adult online ¥2,700 for entry before 15:00, ¥3,400 from 15:00. The counter is ¥300 more.",
     "tips": "Sunset slots sell out. Tickets go on sale two weeks ahead. Bags, hats, and tripods must go in lockers before the roof.",
     "reels": [
-      "https://www.instagram.com/reel/DVS7pCcE2DK/",
       "https://www.instagram.com/reel/DSJcSW_E1ka/",
-      "https://www.instagram.com/reel/DL0uXWhzi6i/"
+      "https://www.youtube.com/watch?v=5GNbwHqbwFg",
+      "https://www.youtube.com/watch?v=oc6KzRlsVjY"
     ],
     "headline": "Watch sunset over Shibuya from an open-air rooftop",
     "spring_tag": "High Spring Crowds",
@@ -949,13 +920,13 @@ window.PLACES = [
     "cost": "Tembo Deck from ¥1,800. Galleria ¥1,400, and only with a deck ticket. Combo from ¥3,000. An older same-day table still lists the deck at ¥2,400 weekday / ¥2,600 holiday. Check the date.",
     "tips": "A ¥500 fee is added at the 4th-floor counter for deck and combo tickets. Galleria sales can stop when it is full. Clear winter and spring mornings give the best Fuji views.",
     "reels": [
-      "https://www.instagram.com/reel/DbR2A11FJmq/",
-      "https://www.instagram.com/reel/DXx05h1git6/",
-      "https://www.instagram.com/reel/DR3UB0JFO5H/"
+      "https://www.youtube.com/watch?v=z7q7VrBqrog",
+      "https://www.youtube.com/watch?v=GXmZUq0HkNQ"
     ],
     "headline": "Look out over Tokyo from its tallest tower",
     "spring_tag": "High Spring Crowds",
     "spring_note": "Tokyo Skytree is busy in late March and early April, so book tickets ahead for sunset or weekend slots. Clear winter and spring mornings give the best Fuji views. The decks are indoors, but queues outside can be cool in the morning.",
+    "hero": "thumbs/hero-skytree.jpg",
     "town": "Tokyo",
     "types": [
       "Sights"
@@ -974,7 +945,6 @@ window.PLACES = [
     "tips": "The top is a timed tour every 15 minutes, not a walk-up ticket. Night lighting is the usual reason to go.",
     "reels": [
       "https://www.instagram.com/reel/De1zIWKPlDB/",
-      "https://www.instagram.com/reel/DWFxpJFgXoS/",
       "https://www.instagram.com/reel/DSGUKL6j1mf/"
     ],
     "headline": "See Tokyo glow from the classic red tower",
@@ -1021,9 +991,8 @@ window.PLACES = [
     "cost": "Free. Nakamise snacks and souvenirs extra.",
     "tips": "The approach is heavily commercial. Step off it for a calmer sense of the blocks. Early morning or after dark, when the gate and pagoda are lit, is quieter.",
     "reels": [
-      "https://www.instagram.com/reel/DeeX6DvzYZv/",
-      "https://www.instagram.com/reel/DfIE4GORrEP/",
-      "https://www.instagram.com/reel/DSW88g6iaJs/"
+      "https://www.instagram.com/reel/DSW88g6iaJs/",
+      "https://www.instagram.com/reel/DeeX6DvzYZv/"
     ],
     "headline": "Visit Asakusa's great temple and snack street",
     "spring_tag": "High Spring Crowds",
@@ -1073,9 +1042,8 @@ window.PLACES = [
     "cost": "Adult ¥300. Matcha at the teahouse extra.",
     "tips": "Closed 29 Dec–1 Jan. The seawater pond is the point. Pets are not allowed. Matcha and sweets at the teahouse cost extra.",
     "reels": [
-      "https://www.instagram.com/reel/DfEMfChIshB/",
-      "https://www.instagram.com/reel/De08OvZETK_/",
-      "https://www.instagram.com/reel/DOfIF6Xjd-C/"
+      "https://www.instagram.com/reel/DOfIF6Xjd-C/",
+      "https://www.instagram.com/reel/DfEMfChIshB/"
     ],
     "headline": "Sip matcha beside a tidal garden pond",
     "spring_tag": "Great Spring Pick",
@@ -1098,12 +1066,13 @@ window.PLACES = [
     "cost": "Free to walk. Shopping and arcade games extra.",
     "tips": "It works better with a specific interest. On Sundays the main street is closed to cars in the afternoon.",
     "reels": [
-      "https://www.instagram.com/reel/DgkVRmbNLyM/",
-      "https://www.instagram.com/reel/Dgm42AjN6c7/"
+      "https://www.youtube.com/watch?v=Eh_sTaOYX1M",
+      "https://www.youtube.com/watch?v=j_ESilO4l_o"
     ],
     "headline": "Dive into anime, arcades, and electronics shops",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Akihabara's shops and arcades are open as usual in late March and early April, and many are indoors, which helps on rainy spring days. Spring visitors add crowds, especially on weekends. On Sundays the main street is closed to cars in the afternoon.",
+    "hero": "thumbs/hero-akihabara.jpg",
     "town": "Tokyo",
     "types": [
       "Shopping"
@@ -1121,8 +1090,6 @@ window.PLACES = [
     "cost": "Free to walk. Snacks and shopping extra.",
     "tips": "Weekends are extremely crowded. Side streets are slightly calmer. Go on a weekday morning if you can. Only one recent Reel clearly showed the street.",
     "reels": [
-      "https://www.instagram.com/reel/DUnbJnKEmNo/",
-      "https://www.instagram.com/reel/DZpK_3uNqgO/",
       "https://www.instagram.com/reel/DUThdspFIHy/"
     ],
     "headline": "Browse youth fashion on crowded Takeshita Street",
@@ -1169,8 +1136,8 @@ window.PLACES = [
     "cost": "Adult ¥1,000. Children pay less by age.",
     "tips": "There are no same-day tickets. Book when the system opens. Indoor photography is restricted.",
     "reels": [
-      "https://www.instagram.com/reel/Dg8BBpftjDv/",
       "https://www.instagram.com/reel/DV-T1dcAe51/",
+      "https://www.instagram.com/reel/Dg8BBpftjDv/",
       "https://www.instagram.com/reel/DQrO8WYD1FI/"
     ],
     "headline": "Step into the world of Studio Ghibli",
@@ -1194,13 +1161,13 @@ window.PLACES = [
     "cost": "General exhibition adult ¥1,000. The garden fee was not stated on the ticket page.",
     "tips": "From August 2026, suitcases are not allowed in. Buy online; the counter can take more than 30 minutes. Closed Mondays, except holidays.",
     "reels": [
-      "https://www.instagram.com/reel/DeboxyNsmY9/",
-      "https://www.instagram.com/reel/DazJgpkvXq3/",
-      "https://www.instagram.com/reel/DPLn8AbDJhn/"
+      "https://www.youtube.com/watch?v=wLQBeWm2Mow",
+      "https://www.youtube.com/watch?v=pj6zCN_RA1s"
     ],
     "headline": "Discover Japanese art at Ueno's great museum",
     "spring_tag": "Peak Sakura Window",
     "spring_note": "The Tokyo National Museum sits in Ueno Park, one of Tokyo's most famous cherry blossom spots, and a December 2026 forecast puts Tokyo full bloom around 27 March, though dates can shift. Expect heavy hanami crowds in the park on blossom weekends. The museum is closed on Mondays, except holidays.",
+    "hero": "thumbs/hero-tnm.jpg",
     "town": "Tokyo",
     "types": [
       "Culture"
@@ -1242,12 +1209,13 @@ window.PLACES = [
     "cost": "Adult ¥600. 65 and over ¥300.",
     "tips": "Closed Mondays, and also 28 Dec 2026 through 1 Jan 2027. It is a city zoo, not a wild enclosure. Ueno Park is a major cherry blossom spot in late March.",
     "reels": [
-      "https://www.instagram.com/reel/Dey-gQCPP_o/",
-      "https://www.instagram.com/reel/DT-rSuACCTr/"
+      "https://www.youtube.com/watch?v=NRv9QkpYtQ0",
+      "https://www.youtube.com/watch?v=1AgCrJAPM-E"
     ],
     "headline": "See giant pandas at Tokyo's oldest zoo",
     "spring_tag": "Peak Sakura Window",
     "spring_note": "Ueno Zoo is inside Ueno Park, one of Tokyo's top cherry blossom spots, and a December 2026 forecast puts Tokyo full bloom around 27 March, though dates can shift. Expect heavy crowds and queues on blossom weekends. The zoo is closed on Mondays.",
+    "hero": "thumbs/hero-ueno-zoo.jpg",
     "town": "Tokyo",
     "types": [
       "Sights",
@@ -1266,9 +1234,7 @@ window.PLACES = [
     "cost": "Adult 1-Day Passport ¥7,900–¥10,900. One park, one date. The calendar shows that day's price.",
     "tips": "Tickets for the date two months ahead go on sale at 14:00. Book ahead for busy spring dates. The pin sits between the two gates.",
     "reels": [
-      "https://www.instagram.com/reel/DggUsyETj5-/",
-      "https://www.instagram.com/reel/DftUIF5p_3N/",
-      "https://www.instagram.com/reel/DeeOmQyjV3r/"
+      "https://www.instagram.com/reel/DftUIF5p_3N/"
     ],
     "headline": "Spend a full day at Tokyo Disney parks",
     "spring_tag": "High Spring Crowds",
@@ -1290,8 +1256,6 @@ window.PLACES = [
     "cost": "January 2027 list: cheapest reserved chair D ¥3,000. A box seat (masu B) is ¥11,000 on a weekday. Ringside is ¥25,000 on a weekday.",
     "tips": "The January 2027 page said tickets were sold out, with face-value resale only. This is the tournament, not morning practice.",
     "reels": [
-      "https://www.instagram.com/reel/Ddyu6G1JH2D/",
-      "https://www.instagram.com/reel/DYO5iyjyv-1/",
       "https://www.instagram.com/reel/DUSWVCjEYQm/"
     ],
     "headline": "Watch a grand sumo tournament live",
@@ -1314,8 +1278,8 @@ window.PLACES = [
     "cost": "That programme: a full seat is ¥5,000–¥20,000. A single act on the 4th floor is ¥1,800 or ¥2,100, plus a ¥110 fee.",
     "tips": "Single-act tickets go on sale at noon the day before, at the left-hand door. You stay on the 4th floor.",
     "reels": [
-      "https://www.instagram.com/reel/DYJ28tOgfRk/",
-      "https://www.instagram.com/reel/DTz33W3j6J2/"
+      "https://www.instagram.com/reel/DTz33W3j6J2/",
+      "https://www.instagram.com/reel/DYJ28tOgfRk/"
     ],
     "headline": "Watch a kabuki performance in historic Ginza",
     "spring_tag": "High Spring Crowds",
@@ -1338,7 +1302,6 @@ window.PLACES = [
     "tips": "Easy to combine with teamLab Planets. More developed than an old neighbourhood. Evening views of the lit bridge are popular.",
     "reels": [
       "https://www.instagram.com/reel/De0U9l1lVEB/",
-      "https://www.instagram.com/reel/DdVYM5Ik107/",
       "https://www.instagram.com/reel/DWTn5yTE-WT/"
     ],
     "headline": "See Rainbow Bridge from the Tokyo waterfront",
@@ -1362,8 +1325,7 @@ window.PLACES = [
     "tips": "Some bars are members only, and many are cash only. Rooms are very small. The pin is Golden Gai. Omoide Yokocho is a few minutes west.",
     "reels": [
       "https://www.instagram.com/reel/DX6O8RlzThn/",
-      "https://www.instagram.com/reel/DTaBIEHiS5H/",
-      "https://www.instagram.com/reel/DO0Q_lYAH0m/"
+      "https://www.instagram.com/reel/DTaBIEHiS5H/"
     ],
     "headline": "Drink in tiny Shinjuku bars and yakitori alleys",
     "spring_tag": "Great Spring Pick",
@@ -1387,8 +1349,7 @@ window.PLACES = [
     "tips": "Book on Fujiyama Connect. The bus stops in front of Kawaguchiko Station. Fuji is often clearest on winter and early-spring mornings. The pin is the north shore. Hakone is a different route.",
     "reels": [
       "https://www.instagram.com/reel/Df9muUJuZ0r/",
-      "https://www.instagram.com/reel/Df_HhZWRj6o/",
-      "https://www.instagram.com/reel/DP55Cstk-te/"
+      "https://www.instagram.com/reel/Df_HhZWRj6o/"
     ],
     "headline": "Spend a day chasing views of Mount Fuji",
     "spring_tag": "Great Spring Pick",
@@ -1411,7 +1372,6 @@ window.PLACES = [
     "cost": "Often about ¥600 entry. Towel rental extra.",
     "tips": "Rules differ by bath. Bring or rent a small towel, and check tattoo rules. The pin is a sento in the Namba wholesale-market area, one example.",
     "reels": [
-      "https://www.instagram.com/reel/DcvZb9lERQp/",
       "https://www.instagram.com/reel/DYrcBUmlZ-Y/",
       "https://www.instagram.com/reel/DTrp-DJkluR/"
     ],
@@ -1436,8 +1396,7 @@ window.PLACES = [
     "tips": "Book ahead. This is not morning stable practice and not an official tournament. Easy to pair with Shinsekai and Tsutenkaku.",
     "reels": [
       "https://www.instagram.com/reel/Da24oc9TpqC/",
-      "https://www.instagram.com/reel/DT36Z4sgsgP/",
-      "https://www.instagram.com/reel/DVlK4Dkki8X/"
+      "https://www.instagram.com/reel/DT36Z4sgsgP/"
     ],
     "headline": "Try sumo moves with former wrestlers",
     "spring_tag": "Great Spring Pick",
@@ -1459,9 +1418,8 @@ window.PLACES = [
     "cost": "Adult flat fare ¥240 anywhere on the system. Cash or transit IC. Cards and QR are not accepted.",
     "tips": "Board at the rear and pay at the front. One transfer is allowed at Sumiyoshi or Abikomichi. Get off at Sumiyoshi-taisha for the shrine. The pin is the Sumiyoshi end.",
     "reels": [
-      "https://www.instagram.com/reel/DX-jdklhjkl/",
       "https://www.instagram.com/reel/DV5m13ME0nS/",
-      "https://www.instagram.com/reel/DPNXonrkrNM/"
+      "https://www.instagram.com/reel/DX-jdklhjkl/"
     ],
     "headline": "Ride Osaka's retro streetcar through local neighborhoods",
     "spring_tag": "Great Spring Pick",
@@ -1509,8 +1467,8 @@ window.PLACES = [
     "cost": "The city park page does not print a park fee. Keep admission is adult ¥1,200. Under junior high is free with proof.",
     "tips": "The keep is closed 28 Dec–1 Jan, then 9:00–18:00. Bags are held for ¥100. Busy in cherry-blossom season, and late March to early April is peak bloom in Osaka.",
     "reels": [
-      "https://www.instagram.com/reel/DgTf-FABpom/",
-      "https://www.instagram.com/reel/DVJYfAxjbJi/"
+      "https://www.instagram.com/reel/DVJYfAxjbJi/",
+      "https://www.instagram.com/reel/DgTf-FABpom/"
     ],
     "headline": "Walk castle park lawns and climb the keep",
     "spring_tag": "Peak Sakura Window",
@@ -1534,7 +1492,6 @@ window.PLACES = [
     "cost": "Free. No ticket needed. Nearby museums extra.",
     "tips": "A short break between central stops. Late March to early April is cherry blossom season along the river.",
     "reels": [
-      "https://www.instagram.com/reel/Dg0C60xziUm/",
       "https://www.instagram.com/reel/DYi5q8TBb3-/",
       "https://www.instagram.com/reel/DYRcMRgRw3D/"
     ],
@@ -1559,8 +1516,7 @@ window.PLACES = [
     "tips": "Closed Mondays and 29 Dec–1 Jan. Quieter than the main tourist zones. Easy to pair with Tennoji Zoo or Shinsekai.",
     "reels": [
       "https://www.instagram.com/reel/DWYvb7QjRMN/",
-      "https://www.instagram.com/reel/DVUboc7kflV/",
-      "https://www.instagram.com/reel/DP47QfzkvTC/"
+      "https://www.instagram.com/reel/DVUboc7kflV/"
     ],
     "headline": "Rest in a traditional pond garden near Tennoji",
     "spring_tag": "Great Spring Pick",
@@ -1582,14 +1538,11 @@ window.PLACES = [
     "time": "1–2 hours. Spring brings cherry blossoms and flowers.",
     "cost": "Free. Some gardens inside the park are ticketed.",
     "tips": "Worth it when you want space rather than a historic garden. Cherry blossoms and nemophila are spring draws.",
-    "reels": [
-      "https://www.instagram.com/reel/DUpu0ZdE8Ym/",
-      "https://www.instagram.com/reel/DcvaKV8J85L/",
-      "https://www.instagram.com/reel/DL9sjPjzexW/"
-    ],
+    "reels": [],
     "headline": "Picnic on open lawns in a large park",
     "spring_tag": "Peak Sakura Window",
     "spring_note": "Tsurumi Ryokuchi has cherry blossoms and spring flowers, with nemophila usually blooming later in April. A December 2026 forecast puts Osaka full bloom around 31 March, though dates can shift. The open lawns are good for a picnic, and weekends are busier.",
+    "hero": "thumbs/hero-tsurumi.jpg",
     "town": "Osaka",
     "types": [
       "Nature"
@@ -1630,9 +1583,7 @@ window.PLACES = [
     "cost": "Trail free. The insect museum is extra.",
     "tips": "Do not feed the macaques. The path fits a comfortable walk. Katsuo-ji or Minoh Onsen can share the day. Late March to early April is pleasant walking weather.",
     "reels": [
-      "https://www.instagram.com/reel/Dbwa3BWTFZ5/",
-      "https://www.instagram.com/reel/DRPFTtMkhGM/",
-      "https://www.instagram.com/reel/DNRVallzk6P/"
+      "https://www.instagram.com/reel/DRPFTtMkhGM/"
     ],
     "headline": "Walk a forest trail to Minoo's waterfall",
     "spring_tag": "Great Spring Pick",
@@ -1654,7 +1605,6 @@ window.PLACES = [
     "cost": "Free. Train fare to the trailhead extra.",
     "tips": "Check seasonal closures. Bring a torch for the tunnels. Late March to early April is cherry blossom season. The pin is the Takedao end.",
     "reels": [
-      "https://www.instagram.com/reel/DT2nPrOk5oG/",
       "https://www.instagram.com/reel/DRMJsZZE5kn/",
       "https://www.instagram.com/reel/DNsiH6lQta8/"
     ],
@@ -1701,8 +1651,6 @@ window.PLACES = [
     "cost": "Cable adult one way ¥800, round trip ¥1,550. Transit IC is not accepted. Hotel Kobe Rokko Geihinkan’s day bath is ¥1,500 for an adult, plus a ¥75 bathing tax, from 11:00 to 14:00.",
     "tips": "Treat it as its own day. Weekday midday cable cars are every 30 minutes. Recent Reels mostly show the Garden Terrace rather than a trail.",
     "reels": [
-      "https://www.instagram.com/reel/DXq9ao-DiQ7/",
-      "https://www.instagram.com/reel/DS8gQwhEyeL/",
       "https://www.instagram.com/reel/DSv43S6Eu9O/"
     ],
     "headline": "Ride up Mount Rokko for trails and views",
@@ -1725,7 +1673,6 @@ window.PLACES = [
     "cost": "Free to walk. Coffee often ¥500–2,000.",
     "tips": "Weekdays are quieter. The houses are still lived in. Many cafes open late morning.",
     "reels": [
-      "https://www.instagram.com/reel/DeIjgk4hIAt/",
       "https://www.instagram.com/reel/DWLe7YCk67X/"
     ],
     "headline": "Explore cafés in pre-war wooden lanes",
@@ -1750,13 +1697,13 @@ window.PLACES = [
     "cost": "Free to walk. A kushikatsu set often ¥1,000–2,500.",
     "tips": "Grittier than the central tourist zone. Easy to combine with the tower. Kushikatsu rule: do not double-dip in the sauce.",
     "reels": [
-      "https://www.instagram.com/reel/Db-onUTBdmE/",
-      "https://www.instagram.com/reel/DW8XjCjiU6a/",
-      "https://www.instagram.com/reel/DKi_yLozaIb/"
+      "https://www.youtube.com/watch?v=aglFAyh-lbE",
+      "https://www.youtube.com/watch?v=QAfhK8zOz0k"
     ],
     "headline": "Eat kushikatsu under retro Tsutenkaku lights",
     "spring_tag": "High Spring Crowds",
     "spring_note": "Shinsekai and Tsutenkaku are busy in late March and early April, with spring visitors and local crowds. Popular kushikatsu restaurants can have queues at lunch and dinner. Evenings are cool, around 8–10°C.",
+    "hero": "thumbs/hero-shinsekai.jpg",
     "town": "Osaka",
     "types": [
       "Local life",
@@ -1774,14 +1721,11 @@ window.PLACES = [
     "time": "1–2 hours, best on a weekday when the offices are busy.",
     "cost": "Free to walk. Cafes and museums extra.",
     "tips": "Lower visitor density. The pin is Kitahama. Weekends are quieter because it is a business district.",
-    "reels": [
-      "https://www.instagram.com/reel/DYmHy2TRFXp/",
-      "https://www.instagram.com/reel/DK7Pu_dvFX_/",
-      "https://www.instagram.com/reel/DQNu5f4kuNR/"
-    ],
+    "reels": [],
     "headline": "Walk Osaka's old merchant quarter and back streets",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Senba and Kitahama's merchant streets are pleasant in mild spring weather. Nearby Nakanoshima has cherry blossom around Osaka's forecast full bloom near 31 March. Weekdays are quieter than weekends.",
+    "hero": "thumbs/hero-semba.jpg",
     "town": "Osaka",
     "types": [
       "Local life",
@@ -1799,14 +1743,11 @@ window.PLACES = [
     "time": "1–2 hours, best in the afternoon when small shops are open.",
     "cost": "Free to walk. Coffee and shopping extra.",
     "tips": "Quieter than Dotonbori. Many small shops open late morning. The pin is Kita-Horie.",
-    "reels": [
-      "https://www.instagram.com/reel/Dddy57mzKya/",
-      "https://www.instagram.com/reel/DWkrjffErWe/",
-      "https://www.instagram.com/reel/DMwaZfCz-iU/"
-    ],
+    "reels": [],
     "headline": "Browse design shops and cafés in creative Horie",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Horie's design shops and cafés are comfortable in mild late-March and early-April weather. Many small shops close on certain weekdays, so check ahead. Weekends are busier with shoppers.",
+    "hero": "thumbs/hero-horie.jpg",
     "town": "Osaka",
     "types": [
       "Local life",
@@ -1824,14 +1765,11 @@ window.PLACES = [
     "time": "45–90 minutes, in the daytime when shops are open.",
     "cost": "Free to walk. Antique and shop purchases vary.",
     "tips": "Specialty shopping rather than everyday groceries. Easy to pair with the Tanimachi lanes.",
-    "reels": [
-      "https://www.instagram.com/reel/DSHhDdvExfT/",
-      "https://www.instagram.com/reel/DOhis3bjzvF/",
-      "https://www.instagram.com/reel/DMorDyWvy25/"
-    ],
+    "reels": [],
     "headline": "Hunt antiques in a covered shopping arcade",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Karahori's covered shopping arcade is a good choice on a rainy spring day. Many small antique shops have irregular hours, so check ahead. Mild spring weather makes the surrounding lanes pleasant to walk.",
+    "hero": "thumbs/hero-karahori.jpg",
     "town": "Osaka",
     "types": [
       "Shopping",
@@ -1849,14 +1787,11 @@ window.PLACES = [
     "time": "About an hour, best in the daytime.",
     "cost": "Free to walk. Small cafes extra.",
     "tips": "Low visitor presence. Only one recent Reel showed the lane itself. Easy to pair with Karahori Shotengai.",
-    "reels": [
-      "https://www.instagram.com/reel/DV5P41aOxrm/",
-      "https://www.instagram.com/reel/DWDNYBWvMVq/",
-      "https://www.instagram.com/reel/DP57xStEbCb/"
-    ],
+    "reels": [],
     "headline": "Peek into old machiya lanes and workshops",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Tanimachi's old machiya lanes are pleasant in mild late-March and early-April weather. The area is usually quieter than Osaka's main sights, even in spring. Mornings can be cool, so bring a light layer.",
+    "hero": "thumbs/hero-tanimachi.jpg",
     "town": "Osaka",
     "types": [
       "Local life",
@@ -1874,14 +1809,11 @@ window.PLACES = [
     "time": "1–2 hours, flexible. Daytime is best for the shopping streets.",
     "cost": "Free to walk. Cheap local eateries.",
     "tips": "Walk the streets rather than hunting a single sight. The pin is Haginochaya.",
-    "reels": [
-      "https://www.instagram.com/reel/DXlw4EmCUZJ/",
-      "https://www.instagram.com/reel/DTIE2PeEitw/",
-      "https://www.instagram.com/reel/DQnEBPCk8Bf/"
-    ],
+    "reels": [],
     "headline": "Wander everyday streets south of Shinsekai",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Nishinari's everyday streets are walkable in mild late-March and early-April weather. The area is generally less affected by tourist crowds. Evenings can be cool, so bring a light jacket.",
+    "hero": "thumbs/hero-nishinari.jpg",
     "town": "Osaka",
     "types": [
       "Local life"
@@ -1899,13 +1831,13 @@ window.PLACES = [
     "cost": "Free to enter. Snacks often ¥500–2,000.",
     "tips": "It gets crowded. More visitor-oriented than Kizu. Many stalls close by late afternoon.",
     "reels": [
-      "https://www.instagram.com/reel/DcnE-TDRQNd/",
-      "https://www.instagram.com/reel/DZ01kFBThE1/",
-      "https://www.instagram.com/reel/DY4R_eUvU-2/"
+      "https://www.youtube.com/watch?v=URzWjcumj6g",
+      "https://www.youtube.com/watch?v=TYOO36P_M3M"
     ],
     "headline": "Graze seafood and street food at Kuromon Market",
     "spring_tag": "High Spring Crowds",
     "spring_note": "Kuromon Market is busy in late March and early April, with spring visitors filling the narrow lanes. Go earlier in the day for shorter queues, and note that some stalls close on certain days. Mornings are cool.",
+    "hero": "thumbs/hero-kuromon.jpg",
     "town": "Osaka",
     "types": [
       "Food",
@@ -1924,9 +1856,8 @@ window.PLACES = [
     "cost": "Free on those days. Purchases extra.",
     "tips": "Check the Saturday schedule. The public morning market is on the second and last Saturday, with tuna filleting shows. This is wholesale rhythm, not a casual browse.",
     "reels": [
-      "https://www.instagram.com/reel/DdDrDnJT7SO/",
       "https://www.instagram.com/reel/DTrYRcHiWzB/",
-      "https://www.instagram.com/reel/DPDVlknjti_/"
+      "https://www.instagram.com/reel/DdDrDnJT7SO/"
     ],
     "headline": "Join a wholesale market morning open to all",
     "spring_tag": "Great Spring Pick",
@@ -1975,13 +1906,13 @@ window.PLACES = [
     "cost": "Free to walk. Street snacks often a few hundred yen. Meals vary.",
     "tips": "A different food neighbourhood from Dotonbori or Kuromon. Try Korean street snacks as you walk.",
     "reels": [
-      "https://www.instagram.com/reel/DVfcJ3OEmzn/",
-      "https://www.instagram.com/reel/DUAiLleEYhS/",
-      "https://www.instagram.com/reel/DL7LchcP-Ba/"
+      "https://www.youtube.com/watch?v=JJ19SvCfhyA",
+      "https://www.youtube.com/watch?v=UV2kQj5xtis"
     ],
     "headline": "Taste Korean street food in Osaka's Koreatown",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Tsuruhashi's Korean street food lanes are lively in late March and early April, with mild spring weather. Weekends are busier. Evenings are cool, around 8–10°C, so bring a light jacket.",
+    "hero": "thumbs/hero-tsuruhashi.jpg",
     "town": "Osaka",
     "types": [
       "Food",
@@ -2001,7 +1932,6 @@ window.PLACES = [
     "cost": "Mountain-entry offering, adult ¥500. Daruma extra.",
     "tips": "Weekday buses from Minoh-kayano are listed from 9:00 to 15:00. Easy to combine with the falls and Minoh Onsen. Buy a daruma as a souvenir.",
     "reels": [
-      "https://www.instagram.com/reel/DeqYMfsyPdx/",
       "https://www.instagram.com/reel/DWQtsfVktmg/",
       "https://www.instagram.com/reel/DOBDDnMAafW/"
     ],
@@ -2047,9 +1977,7 @@ window.PLACES = [
     "cost": "Free to walk. Street food often ¥500–1,500.",
     "tips": "Extremely busy. Better as a short high-energy stop. Try takoyaki or kushikatsu, and walk the quieter side streets.",
     "reels": [
-      "https://www.instagram.com/reel/DfBawYSAhfZ/",
-      "https://www.instagram.com/reel/Dacq-DUhv-H/",
-      "https://www.instagram.com/reel/DXfdbv3kxX6/"
+      "https://www.instagram.com/reel/DfBawYSAhfZ/"
     ],
     "headline": "Eat street food under Dotonbori's neon signs",
     "spring_tag": "High Spring Crowds",
@@ -2074,9 +2002,8 @@ window.PLACES = [
     "cost": "Adult deck ticket ¥1,500, for both the general deck and the outdoor deck. ¥1,800 from 30 Dec 2026 through 3 Jan 2027. ¥1,600 from April 2027.",
     "tips": "You need a reserved entry time. Evening slots can sell out. Most useful with time in the streets below.",
     "reels": [
-      "https://www.instagram.com/reel/DXd37THDtYj/",
-      "https://www.instagram.com/reel/DYrZOxThmdX/",
-      "https://www.instagram.com/reel/DMPkoObvZJe/"
+      "https://www.instagram.com/reel/DMPkoObvZJe/",
+      "https://www.instagram.com/reel/DXd37THDtYj/"
     ],
     "headline": "Climb Shinsekai's retro landmark tower",
     "spring_tag": "High Spring Crowds",
@@ -2098,8 +2025,6 @@ window.PLACES = [
     "cost": "Adult observatory ¥2,000. A web ticket bought by the day before is ¥1,800.",
     "tips": "Sunset slots are popular. The web ticket is cheaper if bought by the day before.",
     "reels": [
-      "https://www.instagram.com/reel/DfzNne5zVRe/",
-      "https://www.instagram.com/reel/Dab3KVeRO-2/",
       "https://www.instagram.com/reel/DXLR_lXkS3q/"
     ],
     "headline": "Stand on a rooftop ring above Umeda",
@@ -2145,13 +2070,13 @@ window.PLACES = [
     "cost": "Adult 1-day Studio Pass from ¥8,400. The price changes by date, and the lineup page does not print a top price.",
     "tips": "There is no walk-up ticket window. Buy on the web, including on the day. Express passes cost extra and sell out on busy days.",
     "reels": [
-      "https://www.instagram.com/reel/DhZ36eptshS/",
-      "https://www.instagram.com/reel/Dfqx-VPRLZR/",
-      "https://www.instagram.com/reel/Dd2zH2qRpU4/"
+      "https://www.youtube.com/watch?v=A9KcxrzOp-Q",
+      "https://www.youtube.com/watch?v=bsjNBLWHFlQ"
     ],
     "headline": "Ride movie attractions at Universal Studios Japan",
     "spring_tag": "High Spring Crowds",
     "spring_note": "Universal Studios Japan is very busy in late March and early April, with spring holidays and school breaks. Buy tickets and any Express Passes well ahead, and expect long waits for popular rides. Spring days are mild, but evenings are cool.",
+    "hero": "thumbs/hero-usj.jpg",
     "town": "Osaka",
     "types": [
       "Sights"
@@ -2169,7 +2094,6 @@ window.PLACES = [
     "cost": "Adult ¥800 since 1 July 2026. It was ¥500 before that. Children outside Osaka City ¥200. Preschool is free.",
     "tips": "Closed Mondays, and 29 Dec–1 Jan. Osaka City elementary and junior high students, and city residents 65 and over, enter free with proof.",
     "reels": [
-      "https://www.instagram.com/reel/DeJxhoOPk92/",
       "https://www.instagram.com/reel/DWP838eAcgb/",
       "https://www.instagram.com/reel/DOk7rgwEt_e/"
     ],
@@ -2194,9 +2118,7 @@ window.PLACES = [
     "cost": "Adult prices on the December 2026 calendar ran ¥2,700–¥3,500 by day. The day checked was ¥3,200.",
     "tips": "A timed e-ticket is safer than the window. Last entry is one hour before closing. The central tank is the whale shark.",
     "reels": [
-      "https://www.instagram.com/reel/DgorzvfJXmP/",
-      "https://www.instagram.com/reel/DTIQJkmEYKf/",
-      "https://www.instagram.com/reel/DXJzcmXk3VJ/"
+      "https://www.instagram.com/reel/DTIQJkmEYKf/"
     ],
     "headline": "Watch whale sharks circle a giant aquarium tank",
     "spring_tag": "High Spring Crowds",
@@ -2219,8 +2141,7 @@ window.PLACES = [
     "cost": "The page still shows the March 2026 table, not a new list: tamari ¥20,000, chair D ¥3,500, chair A ¥6,500 on a weekday.",
     "tips": "A 2027 guide lists the next Osaka tournament as 14–28 March 2027, just before a late-March trip, so check the dates. Do not treat the March 2026 price table as the next tournament until a new one is posted. Different from Sumo Studio. The pin is the arena.",
     "reels": [
-      "https://www.instagram.com/reel/DVnNnOZE2s8/",
-      "https://www.instagram.com/reel/DUshS2zkpJp/"
+      "https://www.instagram.com/reel/DVnNnOZE2s8/"
     ],
     "headline": "Watch the spring grand sumo tournament",
     "spring_tag": "Closed / Limited",
@@ -2242,9 +2163,9 @@ window.PLACES = [
     "cost": "Free entry. Stall purchases vary, cash preferred.",
     "tips": "Check the dates: it runs on the 21st and 22nd of each month, so a late-March trip can catch it. Good for second-hand finds. Bring cash.",
     "reels": [
-      "https://www.instagram.com/reel/DTysAs3kshT/",
       "https://www.instagram.com/reel/DSFqaDCEi-3/",
-      "https://www.instagram.com/reel/DQJPdAsE1MH/"
+      "https://www.instagram.com/reel/DQJPdAsE1MH/",
+      "https://www.instagram.com/reel/DTysAs3kshT/"
     ],
     "headline": "Hunt antiques at a monthly temple flea market",
     "spring_tag": "Great Spring Pick",
@@ -2268,9 +2189,8 @@ window.PLACES = [
     "cost": "Onsen only, adult ¥1,500 every day. With the pool: ¥2,000 weekday, ¥2,700 on Saturday, Sunday, and holidays.",
     "tips": "Tattoos are refused, including cover stickers. More commercial than a neighbourhood sento. Bring or rent towels.",
     "reels": [
-      "https://www.instagram.com/reel/DQ3ANL8Ejfv/",
-      "https://www.instagram.com/reel/DLzXfS8T88y/",
-      "https://www.instagram.com/reel/DLUWdG7t12z/"
+      "https://www.instagram.com/reel/DLUWdG7t12z/",
+      "https://www.instagram.com/reel/DLzXfS8T88y/"
     ],
     "headline": "Soak in world-themed baths in Shinsekai",
     "spring_tag": "Great Spring Pick",
@@ -2292,9 +2212,7 @@ window.PLACES = [
     "cost": "Adult day entry ¥2,310–¥3,630 by ticket type. From 17:00 some types drop to ¥1,980 or ¥2,420. A ¥150 bath tax is extra when the bath charge is over ¥1,500.",
     "tips": "Closed on a listed Wednesday each month. Last entry 22:00. The main bath is on the 5th floor.",
     "reels": [
-      "https://www.instagram.com/reel/DQrB5KVj737/",
-      "https://www.instagram.com/reel/DLIufSmxQI-/",
-      "https://www.instagram.com/reel/DhHzp7QRpU_/"
+      "https://www.instagram.com/reel/DQrB5KVj737/"
     ],
     "headline": "Soak in a garden onsen by Osaka Bay",
     "spring_tag": "Great Spring Pick",
@@ -2317,8 +2235,7 @@ window.PLACES = [
     "tips": "The bath is Hanafū no Yu on the 2nd floor. Free night soba is 21:30–23:00. Check tattoo rules for the shared bath. The pin is Onyado Nono Namba.",
     "reels": [
       "https://www.instagram.com/reel/DWD0z0zDiI8/",
-      "https://www.instagram.com/reel/DSUU4QQiTkU/",
-      "https://www.instagram.com/reel/DXgwP_3kosd/"
+      "https://www.instagram.com/reel/DSUU4QQiTkU/"
     ],
     "headline": "Stay in a tatami hotel with onsen",
     "spring_tag": "High Spring Crowds",
@@ -2366,13 +2283,11 @@ window.PLACES = [
     "time": "1–2 hours on site, plus the trip from the city.",
     "cost": "A ¥200 offering. About 15 minutes on foot from JR Mitaki. Open 8:00–17:30, until 17:00 in December and January.",
     "tips": "A compact nature and temple combination. Quieter than Miyajima, and easy to reach by JR from central Hiroshima.",
-    "reels": [
-      "https://www.instagram.com/reel/DYcBEHUvvZI/",
-      "https://www.instagram.com/reel/DSR1nekEu0_/"
-    ],
+    "reels": [],
     "headline": "Visit a quiet temple beside three waterfalls",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Mitaki-dera is a quieter temple with some cherry trees, and late March to early April can bring blossom around Hiroshima's forecast full bloom near 1 April. It is usually calmer than Miyajima, even in spring. The hillside paths can be cool and damp.",
+    "hero": "thumbs/hero-mitaki.jpg",
     "town": "Hiroshima",
     "types": [
       "Culture",
@@ -2392,8 +2307,7 @@ window.PLACES = [
     "tips": "Do not feed the rabbits human food. Weekends are busy. Check the last ferry back before you settle in, and bring rabbit pellets if you want them to come close.",
     "reels": [
       "https://www.instagram.com/reel/DZsAdRrJ_Mf/",
-      "https://www.instagram.com/reel/DUULOilEsIN/",
-      "https://www.instagram.com/reel/DSmhxKqErFA/"
+      "https://www.instagram.com/reel/DUULOilEsIN/"
     ],
     "headline": "Meet free-roaming rabbits on a small island",
     "spring_tag": "Great Spring Pick",
@@ -2417,7 +2331,6 @@ window.PLACES = [
     "tips": "Fits a moderate walk. Check the season and the weather. Late March can still be cool, and the Kurobuchi boat usually starts in late April.",
     "reels": [
       "https://www.instagram.com/reel/Dd8YqdnBlDZ/",
-      "https://www.instagram.com/reel/DYD73NhJhhF/",
       "https://www.instagram.com/reel/DQ6vRHsEW5q/"
     ],
     "headline": "Hike a gorge of rivers and suspension bridges",
@@ -2440,8 +2353,6 @@ window.PLACES = [
     "cost": "A cross bike or city cycle is ¥3,000 a day for an adult. The bicycle path toll is free through 31 March 2028.",
     "tips": "Shorter segments are possible. Electric bikes are widely available. Book bikes ahead on weekends and holidays. The pin is the Onomichi start.",
     "reels": [
-      "https://www.instagram.com/reel/DXEpuzGjwK-/",
-      "https://www.instagram.com/reel/DXRi46VDwAv/",
       "https://www.instagram.com/reel/DQ9VlReiZOF/"
     ],
     "headline": "Cycle across islands over long sea bridges",
@@ -2464,14 +2375,11 @@ window.PLACES = [
     "time": "1–2 hours, best around lunch or early evening.",
     "cost": "Free to walk. Local food and shopping extra.",
     "tips": "Higher local-life density than the memorial core. A short tram ride from central Hiroshima.",
-    "reels": [
-      "https://www.instagram.com/reel/Dfybw4VypI4/",
-      "https://www.instagram.com/reel/DeojZg1oqrq/",
-      "https://www.instagram.com/reel/DVQWrDhE0WR/"
-    ],
+    "reels": [],
     "headline": "Eat and wander a local Hiroshima neighbourhood",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Yokogawa's local streets and eateries are pleasant in mild late-March and early-April weather. It is generally less crowded than central Hiroshima, even in spring. Evenings are cool, so bring a light jacket.",
+    "hero": "thumbs/hero-yokogawa.jpg",
     "town": "Hiroshima",
     "types": [
       "Local life",
@@ -2540,8 +2448,7 @@ window.PLACES = [
     "tips": "Book early. Staying on the island is quieter after the day boats leave. Spring weekends fill up.",
     "reels": [
       "https://www.instagram.com/reel/DbIS1UNzdGA/",
-      "https://www.instagram.com/reel/DZASOr8vEfF/",
-      "https://www.instagram.com/reel/DN9sLjrk36g/"
+      "https://www.instagram.com/reel/DZASOr8vEfF/"
     ],
     "headline": "Stay overnight on Miyajima after day-trippers leave",
     "spring_tag": "High Spring Crowds",
@@ -2588,9 +2495,7 @@ window.PLACES = [
     "cost": "Free to walk. Food and shopping extra.",
     "tips": "A practical commercial street, about 577 metres from the park side toward Parco. Good in rain.",
     "reels": [
-      "https://www.instagram.com/reel/DWm827zAV4n/",
-      "https://www.instagram.com/reel/DSZWp5xEl3w/",
-      "https://www.instagram.com/reel/DOfqeBdgRiK/"
+      "https://www.instagram.com/reel/DWm827zAV4n/"
     ],
     "headline": "Shop Hiroshima's covered downtown arcade",
     "spring_tag": "Great Spring Pick",
@@ -2637,9 +2542,8 @@ window.PLACES = [
     "cost": "Free to walk. Temple ropeway and ferries extra.",
     "tips": "The slopes and Cat Alley are the character of the town. The temple walk has many steps, so wear good shoes.",
     "reels": [
-      "https://www.instagram.com/reel/DZj7Ty8JnGA/",
-      "https://www.instagram.com/reel/DVUae3LEmvF/",
-      "https://www.instagram.com/reel/DSCW6iKknof/"
+      "https://www.instagram.com/reel/DSCW6iKknof/",
+      "https://www.instagram.com/reel/DVUae3LEmvF/"
     ],
     "headline": "Climb temple slopes in a seaside port town",
     "spring_tag": "Great Spring Pick",
@@ -2663,9 +2567,8 @@ window.PLACES = [
     "cost": "Free to walk. Small museums and tastings extra.",
     "tips": "Lower visitor density than Miyajima or central Hiroshima. Easy to pair with a stop on the way between Hiroshima and Onomichi.",
     "reels": [
-      "https://www.instagram.com/reel/DX6Vm-WhNBN/",
-      "https://www.instagram.com/reel/DSKOJbvE-pV/",
-      "https://www.instagram.com/reel/DQWOF_nEsJK/"
+      "https://www.instagram.com/reel/DQWOF_nEsJK/",
+      "https://www.instagram.com/reel/DSKOJbvE-pV/"
     ],
     "headline": "Walk a preserved merchant town of storehouses",
     "spring_tag": "Great Spring Pick",
@@ -2714,8 +2617,7 @@ window.PLACES = [
     "tips": "The avenue is the visit. Local soba pairs naturally with it. Late March can still have snow on the upper paths. The pin is Okusha.",
     "reels": [
       "https://www.instagram.com/reel/DgmWlLftFPf/",
-      "https://www.instagram.com/reel/DYUGny1zXEP/",
-      "https://www.instagram.com/reel/DTSJcnQCV66/"
+      "https://www.instagram.com/reel/DYUGny1zXEP/"
     ],
     "headline": "Walk a towering cedar avenue to mountain shrines",
     "spring_tag": "Cool / Lingering Snow",
@@ -2762,13 +2664,11 @@ window.PLACES = [
     "time": "Overnight if you are going to Jigokudani. Hotel Yudanaka is about 3 minutes from the station.",
     "cost": "Yoshi-no-yu day bath, adult ¥700, 11:00–21:00. A room rate was not on the pages checked.",
     "tips": "A practical base for the monkeys. Late March is the end of the snow season, so the monkeys may still be bathing.",
-    "reels": [
-      "https://www.instagram.com/reel/DZACWIOTc18/",
-      "https://www.instagram.com/reel/DRg09yXD2Rz/"
-    ],
+    "reels": [],
     "headline": "Stay in the onsen town by snow monkeys",
     "spring_tag": "Cool / Lingering Snow",
     "spring_note": "Yudanaka Onsen is cold in late March and early April, with possible lingering snow. Late March is the end of the snow season, so snow monkeys may still be bathing, but less reliably into April. Book ryokan ahead for weekends.",
+    "hero": "thumbs/hero-yudanaka.jpg",
     "town": "Yudanaka",
     "types": [
       "Stays",
@@ -2811,9 +2711,7 @@ window.PLACES = [
     "cost": "Transport, plus optional lifts. Trails free.",
     "tips": "Check seasonal road access. Late March is still winter at this altitude, with snow on the trails.",
     "reels": [
-      "https://www.instagram.com/reel/DYyzInlSH_p/",
-      "https://www.instagram.com/reel/DNZav41z9dd/",
-      "https://www.instagram.com/reel/DMXbdu1BnHF/"
+      "https://www.instagram.com/reel/DYyzInlSH_p/"
     ],
     "headline": "Walk high plateau trails, ponds, and mountain views",
     "spring_tag": "Cool / Lingering Snow",
@@ -2883,9 +2781,8 @@ window.PLACES = [
     "cost": "Free to walk. Food and small museums extra.",
     "tips": "An easy add-on, mainly for the food and the museum. Check museum closing days before you go.",
     "reels": [
-      "https://www.instagram.com/reel/DbNSMNXTOQU/",
-      "https://www.instagram.com/reel/DXq_ckPkRaD/",
-      "https://www.instagram.com/reel/DTAFD_vE2rj/"
+      "https://www.instagram.com/reel/DTAFD_vE2rj/",
+      "https://www.instagram.com/reel/DXq_ckPkRaD/"
     ],
     "headline": "Taste chestnut sweets in a Hokusai town",
     "spring_tag": "Cool / Lingering Snow",
@@ -2909,8 +2806,6 @@ window.PLACES = [
     "cost": "Free to walk. Snacks and souvenirs extra.",
     "tips": "A stronger local rhythm than the halls alone. Many shops close by early evening, so walk it in the daytime.",
     "reels": [
-      "https://www.instagram.com/reel/DR1bwb3D4b3/",
-      "https://www.instagram.com/reel/DSeCptpk7pW/",
       "https://www.instagram.com/reel/DbA8xofTCIH/"
     ],
     "headline": "Stroll the shop-lined approach to Zenko-ji",
@@ -2960,8 +2855,7 @@ window.PLACES = [
     "cost": "The 39 Zenko-ji lodgings list a weekday rate from ¥13,200 per adult with two meals. At Konokonbou, the Joun plan is ¥13,200, with other plans at ¥15,400 and ¥17,600. A lodging tax is extra.",
     "tips": "Book ahead. The verified stay is Fuchinobo. Morning prayers are a highlight of the stay.",
     "reels": [
-      "https://www.instagram.com/reel/DTfYUbhkxbW/",
-      "https://www.instagram.com/reel/DUM2prpgd-g/"
+      "https://www.instagram.com/reel/DTfYUbhkxbW/"
     ],
     "headline": "Sleep in a temple and join morning prayers",
     "spring_tag": "Cool / Lingering Snow",
@@ -2984,9 +2878,7 @@ window.PLACES = [
     "cost": "Often ¥800–1,500 per person, toppings extra.",
     "tips": "An everyday food of the region. The pin is central Nagano. One Reel is specifically Togakushi soba-making. Togakushi is known for its soba, so pair it with the shrine avenue.",
     "reels": [
-      "https://www.instagram.com/reel/DYzlZ_mvnYw/",
-      "https://www.instagram.com/reel/DXeTHxwT5fy/",
-      "https://www.instagram.com/reel/DfN3SsuSQ8n/"
+      "https://www.instagram.com/reel/DYzlZ_mvnYw/"
     ],
     "headline": "Slurp handmade buckwheat soba in Nagano",
     "spring_tag": "Cool / Lingering Snow",
@@ -3008,9 +2900,7 @@ window.PLACES = [
     "cost": "The 13 outdoor baths ask for a voluntary donation, not a set fee. Furusato-no-yu is adult ¥700. Spa Rina is adult ¥900.",
     "tips": "More village-like than a large resort. Late March is still ski season in the village. The public baths are small, so keep voices low.",
     "reels": [
-      "https://www.instagram.com/reel/DYMwypIxyrl/",
-      "https://www.instagram.com/reel/DNxNFzt5NhX/",
-      "https://www.instagram.com/reel/DMCe-ECyr93/"
+      "https://www.instagram.com/reel/DYMwypIxyrl/"
     ],
     "headline": "Bathe in a traditional mountain onsen village",
     "spring_tag": "Cool / Lingering Snow",
@@ -3033,12 +2923,13 @@ window.PLACES = [
     "cost": "Adult e-ticket ¥1,200, timed. A paper ticket at the door is ¥1,300. Elementary and junior high ¥400.",
     "tips": "The keep stairs are steep and narrow. Combine it with Nakamachi and Nawate for a fuller visit. Book the e-ticket for busy days.",
     "reels": [
-      "https://www.instagram.com/reel/DUDKmXQko8-/",
-      "https://www.instagram.com/reel/DTZU_Crj8Wy/"
+      "https://www.youtube.com/watch?v=NtgKkyd9Rig",
+      "https://www.youtube.com/watch?v=dMopwKOt8iQ"
     ],
     "headline": "Climb inside an original black samurai castle",
     "spring_tag": "Cool / Lingering Snow",
     "spring_note": "Matsumoto Castle is chilly in late March and early April, and a December 2026 forecast puts Nagano full bloom around 9 April, so cherry blossom around the moat may start late in the window. The steep wooden stairs inside can be cold. Spring weekends are busier.",
+    "hero": "thumbs/hero-matsumoto-castle.jpg",
     "town": "Matsumoto",
     "types": [
       "Culture",
@@ -3056,13 +2947,11 @@ window.PLACES = [
     "time": "1–2 hours, in the daytime when shops are open.",
     "cost": "Free to walk. Craft shopping and cafes extra.",
     "tips": "Often more atmospheric than the castle interior alone. Only one recent Reel showed the street itself.",
-    "reels": [
-      "https://www.instagram.com/reel/DRdpLfjibIp/",
-      "https://www.instagram.com/reel/DRJt8HUkRP5/"
-    ],
+    "reels": [],
     "headline": "Stroll merchant streets and frog-lined Nawate",
     "spring_tag": "Cool / Lingering Snow",
     "spring_note": "Matsumoto's Nakamachi and Nawate streets are chilly in late March and early April, with cold mornings and evenings. Some cherry trees along the river may bloom around early April. Many small shops close on certain days.",
+    "hero": "thumbs/hero-nakamachi.jpg",
     "town": "Matsumoto",
     "types": [
       "Local life",
@@ -3082,9 +2971,7 @@ window.PLACES = [
     "cost": "Free to walk. Shopping and cafes extra.",
     "tips": "More commercial than the onsen villages. Late March is still cold, and the spring season starts later here. The pin is Kumoba Pond.",
     "reels": [
-      "https://www.instagram.com/reel/DJ0mloqToO2/",
-      "https://www.instagram.com/reel/DN22ZgH5q5v/",
-      "https://www.instagram.com/reel/DT6ZGz8Etmy/"
+      "https://www.instagram.com/reel/DJ0mloqToO2/"
     ],
     "headline": "Stroll a mountain resort town and pond",
     "spring_tag": "Cool / Lingering Snow",
@@ -3107,13 +2994,13 @@ window.PLACES = [
     "cost": "Paths free. Bay cruises and island trips extra.",
     "tips": "Quieter in the evening after day visitors leave. Pair it with oysters on the shore.",
     "reels": [
-      "https://www.instagram.com/reel/DWBlnMJEgjx/",
-      "https://www.instagram.com/reel/DQ_jB9Hk3uA/",
-      "https://www.instagram.com/reel/DQ1L_lqkdvD/"
+      "https://www.youtube.com/watch?v=uynxHR535o0",
+      "https://www.youtube.com/watch?v=gWWiAIHA7hQ"
     ],
     "headline": "Cruise a bay of pine-covered islands",
     "spring_tag": "Great Spring Pick",
     "spring_note": "Matsushima Bay cruises run in late March and early April, though the coast can be windy and cool. A December 2026 forecast puts Sendai full bloom around 9 April, so cherry blossom may start late in the window. Check cruise times, and bring a warm layer.",
+    "hero": "thumbs/hero-matsushima.jpg",
     "town": "Matsushima",
     "types": [
       "Nature",
@@ -3133,9 +3020,7 @@ window.PLACES = [
     "cost": "Falls paths free. Onsen and stays extra.",
     "tips": "A base that combines a moderate walk and a bath. Easy to combine with the Akiu craft village. The pin is the great falls.",
     "reels": [
-      "https://www.instagram.com/reel/DYedKNRh3rj/",
-      "https://www.instagram.com/reel/DYb1APATcZF/",
-      "https://www.instagram.com/reel/DQOfWFZEvYL/"
+      "https://www.instagram.com/reel/DYedKNRh3rj/"
     ],
     "headline": "See a great waterfall and soak in onsen",
     "spring_tag": "Cool / Lingering Snow",
@@ -3255,8 +3140,8 @@ window.PLACES = [
     "cost": "Free to enter. Snacks and produce extra.",
     "tips": "Go early. It is a market, not a tourist food hall. Bring cash.",
     "reels": [
-      "https://www.instagram.com/reel/DREpOA6jx_h/",
-      "https://www.instagram.com/reel/DQQ50_fkmQh/"
+      "https://www.instagram.com/reel/DQQ50_fkmQh/",
+      "https://www.instagram.com/reel/DREpOA6jx_h/"
     ],
     "headline": "Shop a morning market near Sendai Station",
     "spring_tag": "Great Spring Pick",
@@ -3279,10 +3164,7 @@ window.PLACES = [
     "time": "45–90 minutes, best in the daytime or evening when shops are open.",
     "cost": "Free to walk. Food and shopping extra.",
     "tips": "Practical local commerce. Good in rain. The pin is the Ichibancho arcade.",
-    "reels": [
-      "https://www.instagram.com/reel/DSes2d3E1t1/",
-      "https://www.instagram.com/reel/DVPAtdSkw_6/"
-    ],
+    "reels": [],
     "headline": "Browse covered shopping arcades in central Sendai",
     "hero": "thumbs/hero-sendai-arcades.jpg",
     "spring_tag": "Great Spring Pick",
@@ -3326,9 +3208,9 @@ window.PLACES = [
     "cost": "A set often ¥1,500–3,000 per person.",
     "tips": "Several long-running shops. The pin is the station area, where several of them sit. Expect queues at lunch and dinner.",
     "reels": [
+      "https://www.instagram.com/reel/DWLr1A6EkL-/",
       "https://www.instagram.com/reel/Dgrk1QvSHRI/",
-      "https://www.instagram.com/reel/DXWYifVEbQL/",
-      "https://www.instagram.com/reel/DWLr1A6EkL-/"
+      "https://www.instagram.com/reel/DXWYifVEbQL/"
     ],
     "headline": "Eat Sendai's famous grilled beef tongue",
     "spring_tag": "Great Spring Pick",
@@ -3350,8 +3232,6 @@ window.PLACES = [
     "cost": "Zunda Saryo lists zunda mochi from ¥960, and a petit pack from ¥420.",
     "tips": "Easy inside the shopping arcades. The pin is Ichibancho. Look for Zunda Saryo counters in central Sendai as well as the airport.",
     "reels": [
-      "https://www.instagram.com/reel/DV0TEvWAFpl/",
-      "https://www.instagram.com/reel/DQJRkl4kkRa/",
       "https://www.instagram.com/reel/DNxg4kH4hgv/"
     ],
     "headline": "Try sweet green soybean mochi in Sendai",
@@ -3470,7 +3350,6 @@ window.PLACES = [
     "tips": "A practical mix of a city hotel and an onsen. Check tattoo rules for the shared bath.",
     "reels": [
       "https://www.instagram.com/reel/DO5qgvWCVZG/",
-      "https://www.instagram.com/reel/DFtr8toT0v8/",
       "https://www.instagram.com/reel/C1ULyrdP-Kv/"
     ],
     "headline": "Stay in a tatami hotel with onsen bath",
@@ -3493,9 +3372,9 @@ window.PLACES = [
     "cost": "The grove is not a ticketed garden. Tenryu-ji garden is ¥500 for high school and older, and ¥300 for elementary and middle school. Buildings add ¥300.",
     "tips": "Arrive before 8:00. The bamboo is free. The temple gardens are paid. Late March to early April is cherry blossom season, so expect crowds.",
     "reels": [
+      "https://www.instagram.com/reel/Daxg1JSpJ8C/",
       "https://www.instagram.com/reel/Df6mRJnz_I1/",
-      "https://www.instagram.com/reel/De7LpK4T2e6/",
-      "https://www.instagram.com/reel/Daxg1JSpJ8C/"
+      "https://www.instagram.com/reel/De7LpK4T2e6/"
     ],
     "headline": "Walk through Arashiyama's towering bamboo grove",
     "hero": "thumbs/hero-arashiyama.jpg",
@@ -3520,8 +3399,8 @@ window.PLACES = [
     "cost": "Free. No ticket or reservation needed.",
     "tips": "Open 24 hours. Go at dawn. The lower gates are crowded by mid-morning. Yotsutsuji is a good turnaround point with a view over Kyoto.",
     "reels": [
-      "https://www.instagram.com/reel/DgkH5R8RXZG/",
       "https://www.instagram.com/reel/DZcgotSTHaj/",
+      "https://www.instagram.com/reel/DgkH5R8RXZG/",
       "https://www.instagram.com/reel/DXPHXrhjIvP/"
     ],
     "headline": "Walk through thousands of vermilion torii gates",
@@ -3602,8 +3481,7 @@ window.PLACES = [
     "tips": "Best at dusk. These are residential streets. Do not follow geiko or maiko or take their photograph. The private lanes off Hanamikoji are closed to visitors, with a posted charge of up to ¥10,000.",
     "reels": [
       "https://www.instagram.com/reel/Dg3wXGuh9eu/",
-      "https://www.instagram.com/reel/DgKX8FPPShj/",
-      "https://www.instagram.com/reel/DerASuZS7vb/"
+      "https://www.instagram.com/reel/DgKX8FPPShj/"
     ],
     "headline": "Stroll lantern-lit geisha streets at dusk",
     "hero": "thumbs/hero-gion.jpg",
@@ -3628,8 +3506,8 @@ window.PLACES = [
     "cost": "A shared session is about ¥4,000–6,000 for 45–60 minutes. A kimono package is about ¥7,000–10,000 or more.",
     "tips": "Book an English-guided session ahead. Wear socks. The pin is central Kyoto, not one school.",
     "reels": [
-      "https://www.instagram.com/reel/DTkiQyNk8sO/",
       "https://www.instagram.com/reel/DVO9bOPkwC9/",
+      "https://www.instagram.com/reel/DTkiQyNk8sO/",
       "https://www.instagram.com/reel/DX9CvMvTW9H/"
     ],
     "headline": "Join a traditional Japanese tea ceremony",
@@ -3653,8 +3531,7 @@ window.PLACES = [
     "cost": "Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
     "tips": "Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery.",
     "reels": [
-      "https://www.instagram.com/reel/DWDA35_kzAw/",
-      "https://www.instagram.com/reel/DQKvEiVDR1M/"
+      "https://www.instagram.com/reel/DWDA35_kzAw/"
     ],
     "headline": "Taste sake in a historic brewing district",
     "hero": "thumbs/hero-fushimi-sake.jpg",
@@ -3678,9 +3555,8 @@ window.PLACES = [
     "cost": "Free to enter. Snacks are about ¥200–800. Specialty goods vary.",
     "tips": "Cash is preferred at many stalls. Buy, then step aside. Do not walk while eating. Quieter mid-morning or after 15:00.",
     "reels": [
-      "https://www.instagram.com/reel/DYoyoaHJqFq/",
-      "https://www.instagram.com/reel/DTEYKcyk5IU/",
-      "https://www.instagram.com/reel/DFUCxSIybWJ/"
+      "https://www.youtube.com/watch?v=ZWsGwToZjkY",
+      "https://www.youtube.com/watch?v=hdxjEuHO3MM"
     ],
     "headline": "Taste Kyoto specialties along Nishiki Market",
     "hero": "thumbs/hero-nishiki.jpg",
@@ -3703,10 +3579,7 @@ window.PLACES = [
     "time": "1–2 hours, flexible. Mornings are calm and local.",
     "cost": "Free. Cafes and small shops extra.",
     "tips": "Demachiyanagi, and the streets further west, are the quieter walk. Good for a slow morning away from the crowds. The pin is Demachiyanagi, one example.",
-    "reels": [
-      "https://www.instagram.com/reel/DYWLRQKgq4X/",
-      "https://www.instagram.com/reel/DR4VBAuD_IL/"
-    ],
+    "reels": [],
     "headline": "Wander quiet residential streets away from crowds",
     "hero": "thumbs/hero-kyoto-neighbourhoods.jpg",
     "spring_tag": "Great Spring Pick",
@@ -3781,7 +3654,6 @@ window.PLACES = [
     "tips": "Protect bags, maps, and snacks, and keep some distance from bucks. Buy only the official crackers, and do not feed the deer anything else. Mornings are calmer before tour groups arrive.",
     "reels": [
       "https://www.instagram.com/reel/DgKSmZGIQxo/",
-      "https://www.instagram.com/reel/DgFAxgNEjLv/",
       "https://www.instagram.com/reel/DWQ-16aEWX5/"
     ],
     "headline": "Bow with the friendly deer of Nara Park",
@@ -3807,8 +3679,7 @@ window.PLACES = [
     "tips": "Combine it with the deer park. The scale of the hall is the point. Go early, before tour groups fill the hall.",
     "reels": [
       "https://www.instagram.com/reel/DbLOs-Fhmsg/",
-      "https://www.instagram.com/reel/Da7dE_aRs6l/",
-      "https://www.instagram.com/reel/DS88WEjCfaj/"
+      "https://www.instagram.com/reel/Da7dE_aRs6l/"
     ],
     "headline": "Stand before Nara's giant bronze Buddha",
     "hero": "thumbs/hero-todaiji.jpg",
@@ -3833,8 +3704,7 @@ window.PLACES = [
     "tips": "The season is July to early September. Book the hut early. The climb is not possible in late March or April, so plan a Fuji view day instead.",
     "reels": [
       "https://www.instagram.com/reel/DRty82LE7xg/",
-      "https://www.instagram.com/reel/DMUwqR8vnUL/",
-      "https://www.instagram.com/reel/DMTSuFlTzfn/"
+      "https://www.instagram.com/reel/DMUwqR8vnUL/"
     ],
     "headline": "Climb Mount Fuji overnight to see sunrise",
     "hero": "thumbs/hero-fuji-summit.jpg",
@@ -3857,9 +3727,8 @@ window.PLACES = [
     "cost": "The adult Hakone Free Pass from Shinjuku is ¥7,100, valid for 2 days.",
     "tips": "Clear days give Fuji views. The Romancecar is the comfortable ride from Shinjuku. Better with a ryokan night. The pin is Owakudani.",
     "reels": [
-      "https://www.instagram.com/reel/DbnaLfOTzHR/",
-      "https://www.instagram.com/reel/DcYYhLixrAu/",
-      "https://www.instagram.com/reel/DRRa2hXEoN5/"
+      "https://www.instagram.com/reel/DRRa2hXEoN5/",
+      "https://www.instagram.com/reel/DcYYhLixrAu/"
     ],
     "headline": "See volcanic steam vents and Lake Ashi",
     "hero": "thumbs/hero-hakone-nature.jpg",
@@ -3882,9 +3751,7 @@ window.PLACES = [
     "cost": "Included in the adult Hakone Free Pass from Shinjuku, ¥7,100 for 2 days.",
     "tips": "Clockwise and counterclockwise both work. Start early to fit the whole loop. The pin is Lake Ashi at Moto-Hakone.",
     "reels": [
-      "https://www.instagram.com/reel/DTWh3p9k5Uo/",
-      "https://www.instagram.com/reel/DcYYhLixrAu/",
-      "https://www.instagram.com/reel/DSv1BMdkxY8/"
+      "https://www.instagram.com/reel/DcYYhLixrAu/"
     ],
     "headline": "Ride a ropeway, pirate ship, and mountain train",
     "hero": "thumbs/hero-hakone-loop.jpg",
@@ -3956,9 +3823,8 @@ window.PLACES = [
     "cost": "Adult ¥1,600 for the shrine. A combination with the museum is ¥2,400.",
     "tips": "Cash is safest. An audio guide is ¥500. Combine it with the Nikko trails and Kegon Falls for a full day from Tokyo.",
     "reels": [
-      "https://www.instagram.com/reel/DXjrpSSiSzB/",
       "https://www.instagram.com/reel/DKZO7YIybIC/",
-      "https://www.instagram.com/reel/DXo-DVLkvrD/"
+      "https://www.instagram.com/reel/DXjrpSSiSzB/"
     ],
     "headline": "See the ornate shrine of Tokugawa Ieyasu",
     "hero": "thumbs/hero-nikko-toshogu.jpg",
@@ -4008,7 +3874,6 @@ window.PLACES = [
     "cost": "Most paths are free. Kotoku-in is ¥300 for a general ticket, ¥150 for elementary students, and ¥50 to go inside the Buddha. Preschool children are free.",
     "tips": "The Enoden line is the scenic ride along the coast. Late March to early April is cherry blossom season. The pin is the Great Buddha.",
     "reels": [
-      "https://www.instagram.com/reel/DUWZfalk222/",
       "https://www.instagram.com/reel/DSZpIr8Eg_D/",
       "https://www.instagram.com/reel/DSjBad6E797/"
     ],
@@ -4036,8 +3901,7 @@ window.PLACES = [
     "cost": "Free to walk. Snacks and shopping extra.",
     "tips": "Pair the streets with the temples instead of rushing both. Weekends are crowded. The pin is Komachi-dori.",
     "reels": [
-      "https://www.instagram.com/reel/DRD3nCcksDf/",
-      "https://www.instagram.com/reel/DLrrfnNTXj0/"
+      "https://www.instagram.com/reel/DRD3nCcksDf/"
     ],
     "headline": "Snack along Kamakura's Komachi shopping street",
     "hero": "thumbs/hero-kamakura-streets.jpg",
@@ -4063,8 +3927,7 @@ window.PLACES = [
     "tips": "Best as a day trip from Takayama or Kanazawa. Book the highway bus ahead in busy seasons. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
     "reels": [
       "https://www.instagram.com/reel/DYozlnStOG7/",
-      "https://www.instagram.com/reel/DUSDQUaEuvS/",
-      "https://www.instagram.com/reel/DTbsf5BEix_/"
+      "https://www.instagram.com/reel/DUSDQUaEuvS/"
     ],
     "headline": "See steep thatched farmhouses in a mountain village",
     "hero": "thumbs/hero-shirakawa-go.jpg",
@@ -4090,7 +3953,6 @@ window.PLACES = [
     "tips": "Book buses and lodgings ahead. Shorter sections start from Kii-Tanabe or Hongu. Late March to early April is good walking weather, with cherry blossoms in places. The pin is Hongu Taisha.",
     "reels": [
       "https://www.instagram.com/reel/DZW_0n1zcg5/",
-      "https://www.instagram.com/reel/DXtbRQkTcBv/",
       "https://www.instagram.com/reel/DTPkzgwkqw6/"
     ],
     "headline": "Walk ancient pilgrimage trails through forested mountains",
@@ -4141,9 +4003,7 @@ window.PLACES = [
     "cost": "General admission, 18 and older, is ¥2,500. Himeji residents pay ¥1,000. Under 18 is free. The castle and Kokoen combination is ¥2,600.",
     "tips": "An easy stop on the train between Osaka and Hiroshima. Late March to early April is cherry blossom season, so expect crowds. The keep stairs are steep.",
     "reels": [
-      "https://www.instagram.com/reel/DhZrTglSE7J/",
-      "https://www.instagram.com/reel/Df6AP9LvLdn/",
-      "https://www.instagram.com/reel/DVay9X0E0GK/"
+      "https://www.instagram.com/reel/DhZrTglSE7J/"
     ],
     "headline": "Explore Japan's finest original white castle",
     "hero": "thumbs/hero-himeji.jpg",
@@ -4192,7 +4052,6 @@ window.PLACES = [
     "cost": "About ¥15,000–40,000 or more per person.",
     "tips": "An easy onsen break from Osaka. The pin is the town, not one inn.",
     "reels": [
-      "https://www.instagram.com/reel/De1FEiSD_dG/",
       "https://www.instagram.com/reel/DeyF38kPlN6/",
       "https://www.instagram.com/reel/DT4BTAHEnof/"
     ],
@@ -4268,9 +4127,7 @@ window.PLACES = [
     "cost": "Tours are about ¥8,000–15,000. Going independently, the ferry and gear rental are the main costs.",
     "tips": "Book the boat from Naha, and check the sea forecast the day before because crossings can be cancelled. Late March water is still cool, so a wetsuit helps. The pin is Zamami.",
     "reels": [
-      "https://www.instagram.com/reel/DdJACf3Tf16/",
-      "https://www.instagram.com/reel/DXxyOEeQLSe/",
-      "https://www.instagram.com/reel/DWNWyFnD7yx/"
+      "https://www.instagram.com/reel/DdJACf3Tf16/"
     ],
     "headline": "Snorkel clear waters around the Kerama Islands",
     "hero": "thumbs/hero-kerama.jpg",
@@ -4320,7 +4177,6 @@ window.PLACES = [
     "cost": "About ¥900–1,500 a bowl, toppings extra.",
     "tips": "Tonkotsu is the Fukuoka style. Miso is the Sapporo style. Many shops use ticket machines at the door. The pin is Hakata, one example, not the only city.",
     "reels": [
-      "https://www.instagram.com/reel/DS2RKDejFKC/",
       "https://www.instagram.com/reel/DSuIrHJkaZa/",
       "https://www.instagram.com/reel/DSHZ4gUAb2E/"
     ],
@@ -4345,8 +4201,7 @@ window.PLACES = [
     "cost": "Moriyama City’s Biwaichi rental at Misaki Park is ¥3,000 a day for residents and ¥4,000 for visitors. Other shops differ. The pin is Otsu, one example.",
     "tips": "Confirm the shop still rents before you plan the day. Late March can be cool and windy by the lake. The pin is Otsu, on the Lake Biwa route, one example.",
     "reels": [
-      "https://www.instagram.com/reel/DYGk0D6Sx4n/",
-      "https://www.instagram.com/reel/DYJKVF-CLwK/"
+      "https://www.instagram.com/reel/DYGk0D6Sx4n/"
     ],
     "headline": "Cycle the scenic shores of Lake Biwa",
     "hero": "thumbs/hero-cycling.jpg",
@@ -4397,8 +4252,6 @@ window.PLACES = [
     "cost": "A meal is often about ¥1,000–3,000.",
     "tips": "Late afternoon is when some counters discount. Good for picking up a bento before a shinkansen ride. The pin is Tokyo Station, one example.",
     "reels": [
-      "https://www.instagram.com/reel/DhShlHYu3VP/",
-      "https://www.instagram.com/reel/De25zxUu4N8/",
       "https://www.instagram.com/reel/DSwteexERvy/"
     ],
     "headline": "Pick dinner from a department-store food hall",
@@ -4449,8 +4302,7 @@ window.PLACES = [
     "tips": "Reserve on SmartEX. Hikari is covered by a JR Pass. Nozomi needs a surcharge. Seats on the Fuji side, usually E, can give Mount Fuji views between Tokyo and Nagoya on a clear day. The pin is Tokyo Station, the usual start.",
     "reels": [
       "https://www.instagram.com/reel/DcFFeC5BTiB/",
-      "https://www.instagram.com/reel/DYN7k5ESCMw/",
-      "https://www.instagram.com/reel/DU4dlVGkioE/"
+      "https://www.instagram.com/reel/DYN7k5ESCMw/"
     ],
     "headline": "Ride the bullet train between Japanese cities",
     "hero": "thumbs/hero-shinkansen.jpg",

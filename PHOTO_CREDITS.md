@@ -46,3 +46,31 @@ These 42 headline photos were added for places that had no reel thumbnail. Each 
 | tea-ceremony | [A Japanese Tea Ceremony's Host Preparing Tea - Kyoto, 2023.jpg](https://commons.wikimedia.org/wiki/File:A_Japanese_Tea_Ceremony%27s_Host_Preparing_Tea_-_Kyoto,_2023.jpg) | Atticus nguyen | CC BY-SA 4.0 |
 | todaiji | [Tōdai-ji_Kon-dō.jpg](https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Kon-d%C5%8D.jpg) | Wiiii | CC BY-SA 3.0 |
 | yakatabune | [Yakatabune-nearodaiba-jan27-2015.jpg](https://commons.wikimedia.org/wiki/File:Yakatabune-nearodaiba-jan27-2015.jpg) | Nesnad | CC BY 3.0 |
+
+## Added in the strict reel quality pass
+
+These 21 headline photos were added for places that lost all of their reel thumbnails when weak reels were removed. Each is a Wikimedia Commons image saved as `thumbs/hero-<id>.jpg`.
+
+| Place | File | Author | License |
+| --- | --- | --- | --- |
+| akihabara | [Akihabara Electric Town, Tokyo, 20240823 1617 5580.jpg](https://commons.wikimedia.org/wiki/File:Akihabara_Electric_Town,_Tokyo,_20240823_1617_5580.jpg) | Jakub Hałun | CC BY 4.0 |
+| horie | [Sakura in Tosa-Inari-Jinja.jpg](https://commons.wikimedia.org/wiki/File:Sakura_in_Tosa-Inari-Jinja.jpg) | エヴァンズの秘書 | CC BY-SA 4.0 |
+| karahori | [Osaka Karahori 20110626.jpg](https://commons.wikimedia.org/wiki/File:Osaka_Karahori_20110626.jpg) | Kyoww | CC BY-SA 3.0 |
+| kuromon | [Kuromon-ichiba in 201408.JPG](https://commons.wikimedia.org/wiki/File:Kuromon-ichiba_in_201408.JPG) | Mc681 | CC BY-SA 4.0 |
+| matsumoto-castle | [Matsumoto Castle Keep Tower.jpg](https://commons.wikimedia.org/wiki/File:Matsumoto_Castle_Keep_Tower.jpg) | Lightning toothed whale (稲妻ノ歯鯨) This photo was taken with Canon EOS 500D | CC BY-SA 4.0 |
+| matsushima | [Matsushima miyagi z.JPG](https://commons.wikimedia.org/wiki/File:Matsushima_miyagi_z.JPG) | Chensiyuan | CC BY-SA 4.0 |
+| mitaki | [Mitaki-dera - main.jpg](https://commons.wikimedia.org/wiki/File:Mitaki-dera_-_main.jpg) | Binabik155 | CC BY-SA 3.0 |
+| nakamachi | [Nakamachi street Matsumoto Nagano pref Japan01s3.jpg](https://commons.wikimedia.org/wiki/File:Nakamachi_street_Matsumoto_Nagano_pref_Japan01s3.jpg) | 663highland | CC BY 2.5 |
+| nishinari | [Nishinari in June 2019.jpg](https://commons.wikimedia.org/wiki/File:Nishinari_in_June_2019.jpg) | Cun Cun | CC BY-SA 4.0 |
+| semba | [Semba-chuo3 on Chuo-odori Osaka Japan.jpg](https://commons.wikimedia.org/wiki/File:Semba-chuo3_on_Chuo-odori_Osaka_Japan.jpg) | Mc681 | CC BY-SA 3.0 |
+| shibuya-crossing | [Shibuya Scramble Crossing (31000739560).jpg](https://commons.wikimedia.org/wiki/File:Shibuya_Scramble_Crossing_(31000739560).jpg) | Yoshikazu TAKADA from Tokyo, Japan | CC BY 2.0 |
+| shinsekai | [Shinsekai and Tsutenkaku Tower.jpg](https://commons.wikimedia.org/wiki/File:Shinsekai_and_Tsutenkaku_Tower.jpg) | Sakai Yayoi | CC0 |
+| skytree | [Tokyo Skytree 2014 Ⅲ.jpg](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg) | Kakidai | CC BY-SA 3.0 |
+| tanimachi | [Osaka Karahori 20110626.jpg](https://commons.wikimedia.org/wiki/File:Osaka_Karahori_20110626.jpg) (neighbouring Karahori shotengai lanes; no suitable Tanimachi photo found) | Kyoww | CC BY-SA 3.0 |
+| tnm | [Tokyo National Museum, Honkan 2010.jpg](https://commons.wikimedia.org/wiki/File:Tokyo_National_Museum,_Honkan_2010.jpg) | Wiiii | CC BY-SA 3.0 |
+| tsuruhashi | [鶴橋 (48858474871).jpg](https://commons.wikimedia.org/wiki/File:%E9%B6%B4%E6%A9%8B_(48858474871).jpg) | titanium22 from TOKYO, Japan | CC BY-SA 2.0 |
+| tsurumi | [Tsurumi Ryokuchi Park (55187283707).jpg](https://commons.wikimedia.org/wiki/File:Tsurumi_Ryokuchi_Park_(55187283707).jpg) | Kanesue | CC BY 4.0 |
+| ueno-zoo | [Ueno Zoo main entrance 2003.jpg](https://commons.wikimedia.org/wiki/File:Ueno_Zoo_main_entrance_2003.jpg) | Photocapy | CC BY-SA 2.0 |
+| usj | [Universal Studios Japan entrance.jpg](https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan_entrance.jpg) | Csiiiyu | CC BY-SA 4.0 |
+| yokogawa | [Yokogawa Station South Exit 2025 02 26.jpg](https://commons.wikimedia.org/wiki/File:Yokogawa_Station_South_Exit_2025_02_26.jpg) | Ricekun | CC BY 4.0 |
+| yudanaka | [Yudanaka Onsen01n4272.jpg](https://commons.wikimedia.org/wiki/File:Yudanaka_Onsen01n4272.jpg) | 663highland | CC BY 2.5 |
