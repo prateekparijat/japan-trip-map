@@ -3669,3 +3669,76 @@ body.reel-modal-open {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== EXPLORE SWITCH + ITINERARIES TAB (nav simplification) ==================== */
+.explore-switch-wrap {
+  flex-shrink: 0;
+  padding: calc(12px + var(--safe-top)) 16px 2px;
+  background: var(--bg);
+}
+
+.explore-switch {
+  display: flex;
+  width: 100%;
+}
+
+.explore-switch button {
+  flex: 1;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.explore-switch button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* The switch carries the top safe-area inset, so the header below needs less */
+.explore-switch-wrap + .view-header {
+  padding-top: 10px;
+}
+
+.nav-tab > span:not(.nav-badge):not(.itin-pending-dot) {
+  white-space: nowrap;
+}
+
+.itin-pending-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e0a100;
+  box-shadow: 0 0 0 2px rgba(224, 161, 0, 0.22);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.itin-pending-dot[hidden] {
+  display: none;
+}
+
+.nav-itin-dot {
+  position: absolute;
+  top: 7px;
+  left: calc(50% + 12px);
+}
+
+.plan-section-bar--sync-only {
+  flex-direction: row;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 900px) {
+  .explore-switch-wrap {
+    padding: 10px 16px 0;
+  }
+
+  .desktop-tab-btn {
+    white-space: nowrap;
+  }
+}

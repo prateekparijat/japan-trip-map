@@ -98,8 +98,9 @@
 
   // ==================== STATE ====================
   const state = {
-    tab: "map",                 // "map" | "locations" | "experiences" | "plan"
-    desktopTab: "locations",    // "locations" | "experiences" | "plan"
+    tab: "map",                 // mobile: "map" | "locations" | "experiences" | "plan" | "itineraries"
+    desktopTab: "locations",    // desktop sidebar: "locations" | "experiences" | "plan" | "itineraries"
+    exploreLens: "locations",   // last Explore lens: "locations" | "experiences"
     // Map filters
     area: "all",
     town: "all",
@@ -119,7 +120,7 @@
     // Selected place & itinerary
     selectedId: null,
     plan: loadPlan(),
-    // My Plan sub-view: "selected" (Shortlist + days) | "itineraries" (shared options)
+    // Legacy mirror of whether the Itineraries tab is showing (kept for history snapshots)
     planSection: "selected",
     itineraries: [],
     itineraryRequest: null,
@@ -478,6 +479,13 @@
 
     navTabs: document.querySelectorAll(".nav-tab"),
     navPlanBadge: document.getElementById("nav-plan-badge"),
+    navItinBadge: document.getElementById("nav-itin-badge"),
+    navItinDot: document.getElementById("nav-itin-dot"),
+    desktopItinBadges: document.querySelectorAll(".desktop-itin-badge"),
+    desktopItinDots: document.querySelectorAll(".desktop-itin-dot"),
+    exploreSwitchBtns: document.querySelectorAll(".explore-switch [data-explore]"),
+    planPaneTitle: document.getElementById("plan-pane-title"),
+    planActionsRow: document.querySelector("#plan-pane .plan-actions-row"),
     desktopTabs: document.querySelectorAll(".desktop-tab-btn"),
     desktopPlanBadges: document.querySelectorAll(".desktop-plan-badge"),
 
@@ -1500,10 +1508,12 @@
       }
     });
 
+    updateItineraryBadges();
+
     el.planContent.innerHTML = "";
     el.planContent.appendChild(buildPlanSectionBar());
 
-    if (state.planSection === "itineraries") {
+    if (showingItineraries()) {
       renderItineraries();
       return;
     }
@@ -2118,33 +2128,107 @@
   }
 
   // ==================== TABS & LAYOUT ====================
+  // Top-level navigation:
+  //   mobile bottom bar: Map | Explore (Locations | Experiences) | My Plan | Itineraries
+  //   desktop sidebar:        Explore (Locations | Experiences) | My Plan | Itineraries
+  // "locations" / "experiences" remain the internal pane ids; "explore" resolves
+  // to whichever lens (state.exploreLens) was last used.
+  const SIDEBAR_TABS = ["locations", "experiences", "plan", "itineraries"];
+
+  function isExplorePane(tab) {
+    return tab === "locations" || tab === "experiences";
+  }
+
+  function resolveTab(tab) {
+    if (tab === "explore") return state.exploreLens === "experiences" ? "experiences" : "locations";
+    return tab;
+  }
+
+  // Which pane the plan-pane element is currently showing depends on the
+  // viewport: itineraries live in the same pane as My Plan, with a different header.
+  function showingItineraries() {
+    return isDesktop() ? state.desktopTab === "itineraries" : state.tab === "itineraries";
+  }
+
+  function syncPlanSectionMirror() {
+    state.planSection = showingItineraries() ? "itineraries" : "selected";
+  }
+
   function setTab(nextTab) {
+    nextTab = resolveTab(nextTab);
     const changed = state.tab !== nextTab;
     state.tab = nextTab;
-    if (nextTab === "locations" || nextTab === "experiences" || nextTab === "plan") {
+    if (SIDEBAR_TABS.includes(nextTab)) {
       state.desktopTab = nextTab;
     }
+    if (isExplorePane(nextTab)) state.exploreLens = nextTab;
     applyLayout();
     if (changed) navPush("tab");
   }
 
+  function setDesktopTab(nextTab) {
+    nextTab = resolveTab(nextTab);
+    if (!SIDEBAR_TABS.includes(nextTab)) return;
+    const changed = state.desktopTab !== nextTab;
+    state.desktopTab = nextTab;
+    // Keep the mobile tab in step so rotating / resizing lands on the same view.
+    state.tab = nextTab;
+    if (isExplorePane(nextTab)) state.exploreLens = nextTab;
+    applyLayout();
+    if (changed) navPush("tab");
+  }
+
+  function setExploreLens(lens) {
+    if (!isExplorePane(lens)) return;
+    state.exploreLens = lens;
+    if (isDesktop()) setDesktopTab(lens);
+    else setTab(lens);
+  }
+
+  function updateExploreSwitch() {
+    const lens = isDesktop()
+      ? (isExplorePane(state.desktopTab) ? state.desktopTab : state.exploreLens)
+      : (isExplorePane(state.tab) ? state.tab : state.exploreLens);
+    el.exploreSwitchBtns.forEach((btn) => {
+      const on = btn.dataset.explore === lens ? "true" : "false";
+      btn.setAttribute("aria-selected", on);
+      btn.setAttribute("aria-pressed", on);
+    });
+  }
+
+  function updatePlanPaneChrome() {
+    const itin = showingItineraries();
+    if (el.planPaneTitle) el.planPaneTitle.textContent = itin ? "Itineraries" : "My Plan";
+    if (el.planActionsRow) el.planActionsRow.hidden = itin;
+    el.planPane.setAttribute("aria-label", itin ? "Itinerary options" : "My itinerary plan");
+  }
+
   function applyLayout() {
     const desktop = isDesktop();
+    const wasItin = state.planSection === "itineraries";
     if (desktop) {
       el.locationsPane.hidden = state.desktopTab !== "locations";
       el.experiencesPane.hidden = state.desktopTab !== "experiences";
-      el.planPane.hidden = state.desktopTab !== "plan";
+      el.planPane.hidden = !(state.desktopTab === "plan" || state.desktopTab === "itineraries");
       el.desktopTabs.forEach((btn) => {
-        btn.setAttribute("aria-selected", btn.dataset.desktopTab === state.desktopTab ? "true" : "false");
+        const key = btn.dataset.desktopTab;
+        const on = key === "explore" ? isExplorePane(state.desktopTab) : key === state.desktopTab;
+        btn.setAttribute("aria-selected", on ? "true" : "false");
       });
     } else {
       el.locationsPane.hidden = state.tab !== "locations";
       el.experiencesPane.hidden = state.tab !== "experiences";
-      el.planPane.hidden = state.tab !== "plan";
+      el.planPane.hidden = !(state.tab === "plan" || state.tab === "itineraries");
       el.navTabs.forEach((btn) => {
-        btn.setAttribute("aria-selected", btn.dataset.tab === state.tab ? "true" : "false");
+        const key = btn.dataset.tab;
+        const on = key === "explore" ? isExplorePane(state.tab) : key === state.tab;
+        btn.setAttribute("aria-selected", on ? "true" : "false");
       });
     }
+    updateExploreSwitch();
+    updatePlanPaneChrome();
+    syncPlanSectionMirror();
+    if (wasItin !== (state.planSection === "itineraries")) renderPlan();
     setTimeout(() => map.invalidateSize(), 60);
   }
 
@@ -2470,7 +2554,7 @@
     state.kind = "all";
     updateAll();
     fitMapToPlaces(getFilteredMapPlaces());
-    if (wasItin && state.planSection === "itineraries") renderPlan();
+    if (wasItin) renderPlan();
   });
 
   el.fabFit.addEventListener("click", () => {
@@ -2488,12 +2572,11 @@
   });
 
   el.desktopTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const changed = state.desktopTab !== btn.dataset.desktopTab;
-      state.desktopTab = btn.dataset.desktopTab;
-      applyLayout();
-      if (changed) navPush("tab");
-    });
+    btn.addEventListener("click", () => setDesktopTab(btn.dataset.desktopTab));
+  });
+
+  el.exploreSwitchBtns.forEach((btn) => {
+    btn.addEventListener("click", () => setExploreLens(btn.dataset.explore));
   });
 
   el.planCopyBtn.addEventListener("click", async () => {
@@ -2751,7 +2834,8 @@
       reelPlaceId: reelOpen && reelViewer.place ? reelViewer.place.id : null,
       area: state.area,
       town: state.town,
-      planSection: state.planSection === "itineraries" ? "itineraries" : "selected"
+      exploreLens: state.exploreLens === "experiences" ? "experiences" : "locations",
+      planSection: showingItineraries() ? "itineraries" : "selected"
     };
   }
 
@@ -2809,9 +2893,24 @@
   function applyNavState(snap) {
     isRestoringFromHistory = true;
     try {
-      const tabs = ["map", "locations", "experiences", "plan"];
-      state.tab = tabs.includes(snap.tab) ? snap.tab : "map";
-      state.desktopTab = ["locations", "experiences", "plan"].includes(snap.desktopTab) ? snap.desktopTab : "locations";
+      const tabs = ["map", "locations", "experiences", "plan", "itineraries"];
+      let snapTab = snap.tab === "explore" ? (snap.exploreLens || "locations") : snap.tab;
+      let snapDesktop = snap.desktopTab === "explore" ? (snap.exploreLens || "locations") : snap.desktopTab;
+      // Entries saved before Itineraries became its own tab stored it as
+      // My Plan + planSection "itineraries".
+      if (snap.planSection === "itineraries") {
+        if (snapTab === "plan") snapTab = "itineraries";
+        if (snapDesktop === "plan") snapDesktop = "itineraries";
+      }
+      state.tab = tabs.includes(snapTab) ? snapTab : "map";
+      state.desktopTab = SIDEBAR_TABS.includes(snapDesktop) ? snapDesktop : "locations";
+      if (snap.exploreLens === "locations" || snap.exploreLens === "experiences") {
+        state.exploreLens = snap.exploreLens;
+      } else if (isExplorePane(state.tab)) {
+        state.exploreLens = state.tab;
+      } else if (isExplorePane(state.desktopTab)) {
+        state.exploreLens = state.desktopTab;
+      }
 
       const locChanged = (state.locationDrill || null) !== (snap.locationDrill || null);
       state.locationDrill = snap.locationDrill || null;
@@ -2820,10 +2919,12 @@
       state.experienceDrill = snap.experienceDrill || null;
       state.experienceAreaFilter = snap.experienceAreaFilter || "all";
 
-      const wantSection = snap.planSection === "itineraries" ? "itineraries" : "selected";
+      const wantSection = showingItineraries() ? "itineraries" : "selected";
       if (state.planSection !== wantSection) {
         state.planSection = wantSection;
         renderPlan();
+      } else if (el.planPaneTitle) {
+        updatePlanPaneChrome();
       }
 
       const area = snap.area || "all";
@@ -3460,44 +3561,30 @@
     expandedDays: {}
   };
 
-  function setPlanSection(section, pushHistory) {
-    const next = section === "itineraries" ? "itineraries" : "selected";
-    if (state.planSection === next) return;
-    state.planSection = next;
-    renderPlan();
-    if (el.planContent) el.planContent.scrollTop = 0;
-    if (pushHistory !== false) navPush("planSection");
-  }
-
+  // My Plan and Itineraries are now separate top-level tabs, so the old
+  // Selected | Itineraries sub-switch is gone; only the shared-sync pill remains.
   function buildPlanSectionBar() {
     const wrap = document.createElement("div");
-    wrap.className = "plan-section-bar";
-
-    const seg = document.createElement("div");
-    seg.className = "segmented plan-section-toggle";
-    seg.setAttribute("role", "tablist");
-    seg.setAttribute("aria-label", "My Plan sections");
-
-    const selectedCount = getPlanStats().total;
-    const itinCount = Array.isArray(state.itineraries) ? state.itineraries.length : 0;
-    [
-      ["selected", "Selected", selectedCount],
-      ["itineraries", "Itineraries", itinCount]
-    ].forEach(([key, label, count]) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.dataset.planSection = key;
-      btn.setAttribute("aria-selected", state.planSection === key ? "true" : "false");
-      btn.setAttribute("aria-pressed", state.planSection === key ? "true" : "false");
-      btn.innerHTML = escapeHtml(label) + ' <span class="plan-section-count">' + count + "</span>";
-      btn.addEventListener("click", () => setPlanSection(key));
-      seg.appendChild(btn);
-    });
-
-    wrap.appendChild(seg);
+    wrap.className = "plan-section-bar plan-section-bar--sync-only";
     wrap.appendChild(buildSyncPill());
     return wrap;
+  }
+
+  function updateItineraryBadges() {
+    const count = Array.isArray(state.itineraries) ? state.itineraries.filter(isPlainObject).length : 0;
+    const req = state.itineraryRequest;
+    const pending = !!(req && req.status !== "fulfilled");
+    const badges = [el.navItinBadge].concat(Array.from(el.desktopItinBadges || []));
+    badges.forEach((b) => {
+      if (!b) return;
+      b.hidden = count === 0;
+      b.textContent = String(count);
+    });
+    const dots = [el.navItinDot].concat(Array.from(el.desktopItinDots || []));
+    dots.forEach((d) => {
+      if (!d) return;
+      d.hidden = !pending;
+    });
   }
 
   function formatWhen(iso) {
