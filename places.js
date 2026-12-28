@@ -4421,5 +4421,53 @@ window.PLACES = [
       "Sights",
       "Local life"
     ]
+  },
+  {
+    "id": "takayama-old-town",
+    "zone": "Gifu",
+    "name": "Takayama Sanmachi Suji & Miyagawa Market",
+    "lat": 36.1429,
+    "lng": 137.2598,
+    "pin": "exact",
+    "brief": "Stroll dark-timber Edo merchant lanes in Hida-Takayama's Sanmachi Suji district—lined with cedar-ball sake breweries, miso shops, and woodcraft studios—then browse the riverside Miyagawa Morning Market for local pickles, gohei mochi, apples, and Hida snacks.",
+    "time": "Half day to overnight. About 50 minutes by Nohi Bus from Shirakawa-go, or 2 hours 20 minutes by JR Wide View Hida from Nagoya.",
+    "cost": "Walking Sanmachi Suji and Miyagawa Morning Market is free; sake brewery tastings run ¥300–¥500 and Hida beef skewers or sushi about ¥600–¥1,200.",
+    "tips": "Visit Miyagawa Morning Market between 7:30 and 9:30 AM before tour buses arrive, then catch the Nohi Alpine Bus straight to Shirakawa-go. Great overnight hub linking the Nakasendo Kiso Valley with Shirakawa-go.",
+    "reels": [],
+    "headline": "Edo merchant lanes, sake breweries, and a riverside morning market in the Hida Alps",
+    "hero": "thumbs/hero-takayama-old-town.jpg",
+    "spring_tag": "Crisp Mountain Spring",
+    "spring_note": "Late March and early April in Hida-Takayama are crisp (2–14°C) with snow still dusting the surrounding peaks; cherry blossoms along the Miyagawa River usually bloom slightly later in mid-April, making late March wonderfully uncrowded.",
+    "town": "Takayama",
+    "types": [
+      "Local life",
+      "Food",
+      "Culture",
+      "Walks"
+    ]
+  },
+  {
+    "id": "kanazawa-chaya-omicho",
+    "zone": "Ishikawa",
+    "name": "Kanazawa Higashi Chaya & Omicho Market",
+    "lat": 36.5724,
+    "lng": 136.6669,
+    "pin": "exact",
+    "brief": "Pair a grazing lunch of Sea of Japan sweet shrimp, scallops, and kaisendon at 300-year-old Omicho Market with an afternoon wandering Higashi Chaya, Kanazawa's best-preserved Edo geisha district of latticed wooden teahouses and gold-leaf cafés.",
+    "time": "Half day to overnight. About 1 hour 15 minutes by Nohi Bus from Shirakawa-go, and ~2 hours 10 minutes to Kyoto via the Hokuriku Shinkansen and Thunderbird Express.",
+    "cost": "Walking Higashi Chaya and Omicho Market is free; seafood bowls at Omicho run ¥1,800–¥3,500 and historic teahouse entry (Shima) is ¥500.",
+    "tips": "Omicho Market is liveliest from 9:30 AM to 1:30 PM; stroll Higashi Chaya in late afternoon when the wooden latticework glows warm, and pair with nearby Kenroku-en Garden for sakura.",
+    "reels": [],
+    "headline": "300-year-old Sea of Japan seafood market and preserved Edo geisha teahouse lanes",
+    "hero": "thumbs/hero-kanazawa-chaya-omicho.jpg",
+    "spring_tag": "Early-April Sakura",
+    "spring_note": "Kanazawa's cherry blossoms around Kenroku-en and the Asano River beside Higashi Chaya typically open in early April, right at the end of a late-March to early-April trip.",
+    "town": "Kanazawa",
+    "types": [
+      "Local life",
+      "Food",
+      "Culture",
+      "Walks"
+    ]
   }
 ];
