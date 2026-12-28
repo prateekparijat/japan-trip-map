@@ -1955,3 +1955,238 @@ a {
 .card-title {
   line-height: 1.25;
 }
+
+/* ==================== REMOVE CONTROLS ==================== */
+.day-item {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.day-item-controls {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-left: 34px;
+}
+
+.day-item-controls .day-move-select {
+  height: 40px;
+  min-width: 118px;
+  font-size: 13px;
+  margin-right: auto;
+}
+
+.day-item-controls .day-item-actions {
+  margin-right: auto;
+}
+
+.day-item-controls .icon-btn-sm {
+  width: 40px;
+  height: 40px;
+}
+
+.plan-remove-btn {
+  flex-shrink: 0;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 75, 49, 0.35);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.plan-remove-btn:active {
+  background: var(--vermilion);
+  color: #ffffff;
+}
+
+.card-plan-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.card-remove-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 75, 49, 0.35);
+  background: var(--surface);
+  color: var(--vermilion);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-plan-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -8px 0 16px;
+  padding: 6px 6px 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+}
+
+.detail-remove-btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(200, 75, 49, 0.4);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.detail-plan-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.toast.has-action {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  max-width: calc(100vw - 24px);
+}
+
+.toast-action {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffd9a8;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* ==================== LATE MAR – EARLY APR CALLOUT ==================== */
+.spring-box {
+  background: #fdf3f5;
+  border: 1px solid #f3d3dc;
+  border-left: 3px solid #d9668a;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.spring-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.spring-box h3 {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #a83d63;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.spring-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.spring-box .spring-footnote {
+  margin-top: 7px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.spring-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.spring-pill--sakura { background: #fadbe4; color: #9c2f57; border-color: #f0b9c9; }
+.spring-pill--crowds { background: #fde8cf; color: #8a4b0f; border-color: #f3cfa4; }
+.spring-pill--closed { background: #b3261e; color: #ffffff; border-color: #b3261e; }
+.spring-pill--cool { background: #dde9f7; color: #234a78; border-color: #bcd2ec; }
+.spring-pill--great { background: #dcf0df; color: #1f6a35; border-color: #b9dfc1; }
+.spring-pill--warm { background: #fff1c9; color: #7a5a05; border-color: #efd98e; }
+
+.spring-box--closed {
+  background: #fdf0ee;
+  border-color: #f0c4bf;
+  border-left-color: #b3261e;
+}
+
+.spring-box--closed h3 { color: #b3261e; }
+
+.spring-box--cool {
+  background: #f1f6fc;
+  border-color: #cfdff1;
+  border-left-color: #4d7cb5;
+}
+
+.spring-box--cool h3 { color: #234a78; }
+
+.spring-box--great {
+  background: #f1f8f2;
+  border-color: #cfe6d4;
+  border-left-color: #3f9159;
+}
+
+.spring-box--great h3 { color: #1f6a35; }
+
+.spring-box--warm {
+  background: #fff9e8;
+  border-color: #f0e0ad;
+  border-left-color: #d2a51c;
+}
+
+.spring-box--warm h3 { color: #7a5a05; }
+
+.spring-box--crowds {
+  background: #fff6ec;
+  border-color: #f3dcc0;
+  border-left-color: #d98a3a;
+}
+
+.spring-box--crowds h3 { color: #8a4b0f; }
+
+.tag-chip--closed {
+  background: #fbe3e0;
+  color: #b3261e;
+  border: 1px solid #f0c4bf;
+}
