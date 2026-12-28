@@ -55,6 +55,8 @@ html, body {
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+  /* Full-bleed 100dvh app: never let a downward swipe trigger Chrome pull-to-refresh */
+  overscroll-behavior-y: none;
 }
 
 button, input, select {
@@ -1052,6 +1054,10 @@ a {
   transform: translateY(0);
 }
 
+.bottom-sheet.is-dragging {
+  transition: none !important;
+}
+
 .sheet-handle-bar {
   min-height: 46px;
   padding: 10px 16px;
@@ -1061,6 +1067,11 @@ a {
   position: relative;
   flex-shrink: 0;
   background: var(--bg);
+  /* Generous drag strip: the browser must not claim this gesture */
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .sheet-handle {
@@ -1088,6 +1099,8 @@ a {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  /* Keep overscroll inside the sheet instead of chaining to the page */
+  overscroll-behavior-y: contain;
   padding: 0 18px calc(24px + var(--safe-bottom));
 }
 
@@ -1309,6 +1322,7 @@ a {
   display: flex;
   gap: 10px;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   padding-bottom: 4px;
   scrollbar-width: none;
 }
