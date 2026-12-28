@@ -42,6 +42,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Block pull-to-refresh only while an experience card, the filter sheet,
+   or the reel viewer is open, so dragging a sheet down closes it instead
+   of reloading the page. */
+html.overlay-open,
+html.overlay-open body,
+body.overlay-open {
+  overscroll-behavior-y: none;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -55,8 +64,8 @@ html, body {
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  /* Full-bleed 100dvh app: never let a downward swipe trigger Chrome pull-to-refresh */
-  overscroll-behavior-y: none;
+  /* Pull-to-refresh stays available on normal views. It is only suppressed
+     while a bottom sheet or the reel viewer is open (see .overlay-open). */
 }
 
 button, input, select {
