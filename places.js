@@ -139,7 +139,8 @@ window.PLACES = [
     "spring_note": "Small workshop sessions have limited seats, and late March to early April is one of Tokyo's busiest visitor periods, so book your kintsugi or sushi class ahead. The classes are indoors and unaffected by spring weather. Allow extra travel time, as trains and popular areas get crowded during sakura weekends.",
     "town": "Tokyo",
     "types": [
-      "Culture"
+      "Culture",
+      "Food"
     ]
   },
   {
@@ -164,7 +165,8 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Culture",
-      "Nature"
+      "Nature",
+      "Sights"
     ]
   },
   {
@@ -381,7 +383,9 @@ window.PLACES = [
     "spring_note": "Late March to early April is a good time for Enoshima, with mild days and clear spring mornings that can give Fuji views across Sagami Bay. Weekends and holidays are busy, especially in blossom season. Bring a light jacket for the sea breeze on the island.",
     "town": "Enoshima",
     "types": [
-      "Nature"
+      "Nature",
+      "Sights",
+      "Culture"
     ]
   },
   {
@@ -430,7 +434,9 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Local life",
-      "Culture"
+      "Culture",
+      "Shopping",
+      "Food"
     ]
   },
   {
@@ -454,7 +460,10 @@ window.PLACES = [
     "spring_note": "Monzen-Nakacho's old downtown streets are pleasant in mild late-March and early-April weather, and it is generally less crowded than Tokyo's famous blossom spots. Nearby parks and canals may have cherry trees in bloom around the forecast full bloom near 27 March. Evenings are cool, so bring a light jacket.",
     "town": "Tokyo",
     "types": [
-      "Local life"
+      "Local life",
+      "Shopping",
+      "Food",
+      "Culture"
     ]
   },
   {
@@ -504,7 +513,9 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Culture",
-      "Local life"
+      "Local life",
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -529,7 +540,8 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Food",
-      "Local life"
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -554,7 +566,8 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Local life",
-      "Food"
+      "Food",
+      "Culture"
     ]
   },
   {
@@ -603,7 +616,8 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Local life",
-      "Food"
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -675,7 +689,8 @@ window.PLACES = [
     "spring_note": "Tsukiji Outer Market is very busy in late March and early April, with spring visitors and cherry blossom crowds nearby. Go early for shorter queues at popular stalls, and note that some shops close on certain days. Mornings are cool, so bring a light jacket.",
     "town": "Tokyo",
     "types": [
-      "Food"
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -748,7 +763,8 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Shopping",
-      "Local life"
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -772,7 +788,8 @@ window.PLACES = [
     "spring_note": "Nishi-Ogikubo's small shops and cafés are pleasant in mild late-March and early-April weather. Many independent shops have irregular hours, so check before a special visit. Weekends are a little busier, and evenings are cool.",
     "town": "Tokyo",
     "types": [
-      "Local life"
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -1014,7 +1031,9 @@ window.PLACES = [
     "town": "Tokyo",
     "types": [
       "Culture",
-      "Shopping"
+      "Shopping",
+      "Food",
+      "Sights"
     ]
   },
   {
@@ -1159,7 +1178,8 @@ window.PLACES = [
     "spring_note": "Ghibli Museum tickets are date-specific and sell out quickly, and late March to early April is peak demand, so buy as soon as the monthly sales open. Tickets usually go on sale around the 10th of the previous month, but check the current rule. The museum is closed on Tuesdays.",
     "town": "Mitaka",
     "types": [
-      "Sights"
+      "Sights",
+      "Culture"
     ]
   },
   {
@@ -1230,7 +1250,8 @@ window.PLACES = [
     "spring_note": "Ueno Zoo is inside Ueno Park, one of Tokyo's top cherry blossom spots, and a December 2026 forecast puts Tokyo full bloom around 27 March, though dates can shift. Expect heavy crowds and queues on blossom weekends. The zoo is closed on Mondays.",
     "town": "Tokyo",
     "types": [
-      "Sights"
+      "Sights",
+      "Animals"
     ]
   },
   {
@@ -1497,7 +1518,8 @@ window.PLACES = [
     "town": "Osaka",
     "types": [
       "Culture",
-      "Nature"
+      "Nature",
+      "Sights"
     ]
   },
   {
@@ -1711,7 +1733,9 @@ window.PLACES = [
     "spring_note": "Nakazakicho's cafés and old wooden lanes are pleasant in mild late-March and early-April weather. Many small cafés close on certain days, so check ahead. Weekends are busier, and evenings are cool.",
     "town": "Osaka",
     "types": [
-      "Local life"
+      "Local life",
+      "Shopping",
+      "Food"
     ]
   },
   {
@@ -1760,7 +1784,8 @@ window.PLACES = [
     "spring_note": "Senba and Kitahama's merchant streets are pleasant in mild spring weather. Nearby Nakanoshima has cherry blossom around Osaka's forecast full bloom near 31 March. Weekdays are quieter than weekends.",
     "town": "Osaka",
     "types": [
-      "Local life"
+      "Local life",
+      "Culture"
     ]
   },
   {
@@ -1883,7 +1908,8 @@ window.PLACES = [
     "spring_note": "Kuromon Market is busy in late March and early April, with spring visitors filling the narrow lanes. Go earlier in the day for shorter queues, and note that some stalls close on certain days. Mornings are cool.",
     "town": "Osaka",
     "types": [
-      "Food"
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -1933,7 +1959,8 @@ window.PLACES = [
     "town": "Osaka",
     "types": [
       "Shopping",
-      "Local life"
+      "Local life",
+      "Food"
     ]
   },
   {
@@ -1958,7 +1985,8 @@ window.PLACES = [
     "town": "Osaka",
     "types": [
       "Food",
-      "Local life"
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -2029,7 +2057,9 @@ window.PLACES = [
     "town": "Osaka",
     "types": [
       "Food",
-      "Local life"
+      "Local life",
+      "Shopping",
+      "Sights"
     ]
   },
   {
@@ -2148,7 +2178,8 @@ window.PLACES = [
     "spring_note": "Tennoji Zoo is pleasant in mild late-March and early-April weather, and the surrounding park may have cherry blossom around Osaka's forecast full bloom near 31 March. The zoo is closed on Mondays. Weekends and holidays are busier.",
     "town": "Osaka",
     "types": [
-      "Sights"
+      "Sights",
+      "Animals"
     ]
   },
   {
@@ -2172,7 +2203,8 @@ window.PLACES = [
     "spring_note": "Osaka Aquarium Kaiyukan is busy in late March and early April, especially on weekends and holidays, so consider buying tickets ahead. It is indoors, making it a good rainy-day choice. Weekday mornings are usually calmer.",
     "town": "Osaka",
     "types": [
-      "Sights"
+      "Sights",
+      "Animals"
     ]
   },
   {
@@ -2220,7 +2252,8 @@ window.PLACES = [
     "town": "Osaka",
     "types": [
       "Shopping",
-      "Culture"
+      "Culture",
+      "Food"
     ]
   },
   {
@@ -2317,7 +2350,9 @@ window.PLACES = [
     "town": "Miyajima",
     "types": [
       "Culture",
-      "Nature"
+      "Nature",
+      "Animals",
+      "Sights"
     ]
   },
   {
@@ -2440,7 +2475,8 @@ window.PLACES = [
     "town": "Hiroshima",
     "types": [
       "Local life",
-      "Food"
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -2536,7 +2572,8 @@ window.PLACES = [
     "spring_note": "Peace Memorial Park has many cherry trees along the river, and a December 2026 forecast puts Hiroshima full bloom around 1 April, though dates can shift. Expect hanami crowds on blossom weekends. The museum can be busy, so book or go early if timed entry applies.",
     "town": "Hiroshima",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -2610,7 +2647,8 @@ window.PLACES = [
     "town": "Onomichi",
     "types": [
       "Culture",
-      "Local life"
+      "Local life",
+      "Animals"
     ]
   },
   {
@@ -2659,7 +2697,8 @@ window.PLACES = [
     "spring_note": "Late March is the end of the snow season at Jigokudani, so the monkeys may still bathe in the hot spring, but this becomes less likely as snow melts into April. The forest trail from the car park can be icy or muddy, so wear good shoes. Mornings are cold, often near or below freezing.",
     "town": "Yudanaka",
     "types": [
-      "Animals"
+      "Animals",
+      "Nature"
     ]
   },
   {
@@ -2854,7 +2893,8 @@ window.PLACES = [
     "town": "Obuse",
     "types": [
       "Culture",
-      "Food"
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -2879,7 +2919,9 @@ window.PLACES = [
     "town": "Nagano",
     "types": [
       "Culture",
-      "Local life"
+      "Local life",
+      "Food",
+      "Shopping"
     ]
   },
   {
@@ -2999,7 +3041,8 @@ window.PLACES = [
     "spring_note": "Matsumoto Castle is chilly in late March and early April, and a December 2026 forecast puts Nagano full bloom around 9 April, so cherry blossom around the moat may start late in the window. The steep wooden stairs inside can be cold. Spring weekends are busier.",
     "town": "Matsumoto",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -3023,7 +3066,8 @@ window.PLACES = [
     "town": "Matsumoto",
     "types": [
       "Local life",
-      "Shopping"
+      "Shopping",
+      "Culture"
     ]
   },
   {
@@ -3072,7 +3116,9 @@ window.PLACES = [
     "spring_note": "Matsushima Bay cruises run in late March and early April, though the coast can be windy and cool. A December 2026 forecast puts Sendai full bloom around 9 April, so cherry blossom may start late in the window. Check cruise times, and bring a warm layer.",
     "town": "Matsushima",
     "types": [
-      "Nature"
+      "Nature",
+      "Sights",
+      "Getting around"
     ]
   },
   {
@@ -3120,7 +3166,8 @@ window.PLACES = [
     "town": "Kinkasan",
     "types": [
       "Animals",
-      "Nature"
+      "Nature",
+      "Culture"
     ]
   },
   {
@@ -3144,7 +3191,8 @@ window.PLACES = [
     "spring_note": "Tashirojima is cool and windy in late March and early April, and ferries can be cancelled in rough weather. Check the timetable, as winter schedules may still apply. The cats are present year-round.",
     "town": "Tashirojima",
     "types": [
-      "Animals"
+      "Animals",
+      "Nature"
     ]
   },
   {
@@ -3216,7 +3264,8 @@ window.PLACES = [
     "town": "Sendai",
     "types": [
       "Food",
-      "Local life"
+      "Local life",
+      "Shopping"
     ]
   },
   {
@@ -3455,7 +3504,8 @@ window.PLACES = [
     "town": "Kyoto",
     "types": [
       "Nature",
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -3480,7 +3530,9 @@ window.PLACES = [
     "spring_note": "Fushimi Inari is busy year-round and even more crowded in late March and early April. Go early morning or evening to avoid the biggest crowds. The gates are open all day, and evenings are cool.",
     "town": "Kyoto",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights",
+      "Nature"
     ]
   },
   {
@@ -3505,7 +3557,9 @@ window.PLACES = [
     "spring_note": "Kinkaku-ji is very crowded in late March and early April during cherry blossom season. Go at opening time for a calmer visit. Some cherry trees on the grounds may bloom around Kyoto's forecast full bloom near 1 April.",
     "town": "Kyoto",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights",
+      "Nature"
     ]
   },
   {
@@ -3530,7 +3584,9 @@ window.PLACES = [
     "spring_note": "Kiyomizu-dera is one of Kyoto's top cherry blossom temples, and a December 2026 forecast puts Kyoto full bloom around 1 April, though dates can shift. Expect very heavy crowds, especially on weekends. Evening illuminations are sometimes held in blossom season, so check the year's schedule.",
     "town": "Kyoto",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights",
+      "Shopping"
     ]
   },
   {
@@ -3556,7 +3612,8 @@ window.PLACES = [
     "town": "Kyoto",
     "types": [
       "Culture",
-      "Local life"
+      "Local life",
+      "Sights"
     ]
   },
   {
@@ -3681,7 +3738,8 @@ window.PLACES = [
     "spring_note": "Kyoto kaiseki restaurants are in high demand in late March and early April, so reserve well ahead, especially for dinner. Spring menus feature seasonal ingredients and sakura-themed dishes. Evenings are cool.",
     "town": "Kyoto",
     "types": [
-      "Food"
+      "Food",
+      "Culture"
     ]
   },
   {
@@ -3706,7 +3764,8 @@ window.PLACES = [
     "spring_note": "Kyoto's craft and Nishijin textile shops are pleasant in mild late-March and early-April weather. Many shops close on certain days, so check ahead. Spring crowds are usually lighter than at the major temples.",
     "town": "Kyoto",
     "types": [
-      "Shopping"
+      "Shopping",
+      "Culture"
     ]
   },
   {
@@ -3731,7 +3790,8 @@ window.PLACES = [
     "spring_note": "Nara Park is busy in late March and early April, with spring visitors and some cherry blossom. A December 2026 forecast suggests blossom around early April in the Kansai area, though dates can shift. Mornings are calmer before tour groups arrive.",
     "town": "Nara",
     "types": [
-      "Animals"
+      "Animals",
+      "Nature"
     ]
   },
   {
@@ -3756,7 +3816,8 @@ window.PLACES = [
     "spring_note": "Todai-ji is busy in late March and early April. The Great Buddha hall is open 8:00–17:00 in March and 7:30–17:30 from April. Go early for a calmer visit.",
     "town": "Nara",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -3905,7 +3966,8 @@ window.PLACES = [
     "spring_note": "Nikko Toshogu is open 9:00–16:00 in March and 9:00–17:00 from April to October. Nikko is cooler than Tokyo in late March and early April, so bring warm layers. Cherry blossom in Nikko usually comes later, around mid to late April.",
     "town": "Nikko",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -3957,7 +4019,9 @@ window.PLACES = [
     "town": "Kamakura",
     "types": [
       "Nature",
-      "Culture"
+      "Culture",
+      "Sights",
+      "Getting around"
     ]
   },
   {
@@ -3982,7 +4046,8 @@ window.PLACES = [
     "town": "Kamakura",
     "types": [
       "Local life",
-      "Shopping"
+      "Shopping",
+      "Food"
     ]
   },
   {
@@ -4008,7 +4073,8 @@ window.PLACES = [
     "town": "Shirakawa-go",
     "types": [
       "Culture",
-      "Nature"
+      "Nature",
+      "Sights"
     ]
   },
   {
@@ -4085,7 +4151,8 @@ window.PLACES = [
     "spring_note": "Himeji Castle is famous for cherry blossom, and a December 2026 forecast suggests full bloom around the start of April in the Kansai area, though dates can shift. Expect large crowds and queues for the castle keep during blossom. Spring days are mild.",
     "town": "Himeji",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -4135,7 +4202,8 @@ window.PLACES = [
     "spring_note": "Arima Onsen ryokan fill up on spring weekends, so book ahead. Late March and early April are mild, and the hot springs are pleasant on cool evenings. Some cherry trees bloom around early April.",
     "town": "Arima",
     "types": [
-      "Stays"
+      "Stays",
+      "Local life"
     ]
   },
   {
@@ -4160,7 +4228,8 @@ window.PLACES = [
     "spring_note": "Naoshima is pleasant in mild late-March and early-April weather, though ferries depend on the sea conditions. Many art museums close on Mondays, so check schedules. Spring weekends and holidays are busier, so book stays and museum slots ahead.",
     "town": "Naoshima",
     "types": [
-      "Culture"
+      "Culture",
+      "Sights"
     ]
   },
   {
@@ -4285,7 +4354,8 @@ window.PLACES = [
     "spring_note": "Cycling around Lake Biwa is pleasant in late March and early April, though it can be cool and windy by the lake. Cherry blossom around the lake often comes around early April. Bring a windproof layer.",
     "town": "",
     "types": [
-      "Getting around"
+      "Getting around",
+      "Nature"
     ]
   },
   {
@@ -4310,7 +4380,9 @@ window.PLACES = [
     "spring_note": "Late March to early April can include cherry blossom cruises on Tokyo's rivers, and a December 2026 forecast puts Tokyo full bloom around 27 March, though dates can shift. Book blossom cruises ahead, as they sell out. Evenings on the water are cool, so bring a warm layer.",
     "town": "Tokyo",
     "types": [
-      "Food"
+      "Food",
+      "Getting around",
+      "Sights"
     ]
   },
   {
@@ -4335,7 +4407,8 @@ window.PLACES = [
     "spring_note": "Department-store food halls operate as usual in late March and early April, with spring seasonal sweets and bento. They get busy in the evening before closing. They are indoors, so weather is not a concern.",
     "town": "",
     "types": [
-      "Food"
+      "Food",
+      "Shopping"
     ]
   },
   {

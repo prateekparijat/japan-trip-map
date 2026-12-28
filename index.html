@@ -170,6 +170,37 @@
       </div>
     </aside>
 
+    <!-- ==================== IN-PAGE REEL VIEWER ==================== -->
+    <div class="reel-modal" id="reel-modal" role="dialog" aria-modal="true" aria-labelledby="reel-modal-title" hidden>
+      <div class="reel-modal-backdrop" id="reel-modal-backdrop"></div>
+      <div class="reel-modal-panel">
+        <div class="reel-modal-top">
+          <div class="reel-modal-heading">
+            <div class="reel-modal-title" id="reel-modal-title"></div>
+            <div class="reel-modal-count" id="reel-modal-count"></div>
+          </div>
+          <button type="button" class="reel-modal-close" id="reel-modal-close" aria-label="Close reel viewer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="reel-modal-stage" id="reel-modal-stage">
+          <div class="reel-modal-loading" id="reel-modal-loading" aria-hidden="true"><span class="reel-spinner"></span><span>Loading reel…</span></div>
+        </div>
+        <div class="reel-modal-foot">
+          <div class="reel-modal-nav">
+            <button type="button" class="reel-nav-btn" id="reel-prev" aria-label="Previous reel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg><span>Prev</span>
+            </button>
+            <button type="button" class="reel-nav-btn" id="reel-next" aria-label="Next reel">
+              <span>Next</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+          <p class="reel-modal-note" id="reel-modal-note" hidden>This account limits logged-out viewing, so the reel may not play here. Use “Open on Instagram” if it stays blank.</p>
+          <a class="reel-modal-external" id="reel-modal-external" href="#" target="_blank" rel="noopener noreferrer">Open on Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== TOAST ==================== -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
