@@ -1,0 +1,772 @@
+{
+  "kerama": {
+    "brief": "Snorkeling and marine life in the Kerama Islands, a short ferry ride west of Naha, with clear water, coral, and sea turtles around Zamami and Aka.",
+    "time": "A full day from Naha. Ferries from Tomari Port take about 50 minutes (high-speed) to 70 minutes or more (regular ferry) each way.",
+    "cost": "Tours are about ¥8,000–15,000. Going independently, the ferry and gear rental are the main costs.",
+    "tips": "Book the boat from Naha, and check the sea forecast the day before because crossings can be cancelled. Late March water is still cool, so a wetsuit helps. The pin is Zamami."
+  },
+  "nara-deer": {
+    "brief": "Free-roaming deer in Nara Park, around Todai-ji and Kasuga Taisha. They are used to people and will bow for crackers, and they are not a zoo.",
+    "time": "1–2 hours in the park, or half a day with Todai-ji and Kasuga Taisha.",
+    "cost": "The park is free. Crackers are about ¥200.",
+    "tips": "Protect bags, maps, and snacks, and keep some distance from bucks. Buy only the official crackers, and do not feed the deer anything else. Mornings are calmer before tour groups arrive."
+  },
+  "okunoshima": {
+    "brief": "A small Inland Sea island with free-roaming rabbits, coastal paths, and old poison-gas factory ruins. The rabbits gather near the ferry pier and the hotel.",
+    "time": "Half a day to a full day. The boat from Tadanoumi takes about 15 minutes.",
+    "cost": "Adult ferry one way ¥360, round trip ¥720. Rabbit food is sold on the island.",
+    "tips": "Do not feed the rabbits human food. Weekends are busy. Check the last ferry back before you settle in, and bring rabbit pellets if you want them to come close."
+  },
+  "kinkasan": {
+    "brief": "An island off the Oshika Peninsula with free-roaming deer and monkeys, Koganeyama Shrine, and a more natural setting than the city parks.",
+    "time": "A full day from Ayukawa, not a side trip from central Sendai. The scheduled boat is about 20 minutes.",
+    "cost": "Whale boat round trip, adult ¥3,000. A water taxi for up to 5 adults is ¥17,500.",
+    "tips": "Further than Matsushima. Give it its own day. Check the boat timetable and weather before going, as sailings are limited."
+  },
+  "shiretoko": {
+    "time": "Several days for the peninsula. The Five Lakes boardwalk loop takes about 1–1.5 hours.",
+    "tips": "Go with a guide on the ground paths. Bears are the safety reason. Late March is still winter here, with snow and limited services, so check what is open. The pin is Shiretoko Five Lakes."
+  },
+  "kinkakuji": {
+    "brief": "The Golden Pavilion, a gold-leafed Zen temple reflected in its pond, seen on a one-way garden path that climbs past a small tea house.",
+    "time": "45–60 minutes. Open daily 9:00–17:00, with no regular closing day.",
+    "cost": "Adult ¥500, including high school students. Elementary and junior high ¥300.",
+    "tips": "It is crowded. Go at opening. The garden is the visit, and the route is one way, so you cannot linger long at the pond. Pair it with Ryoan-ji, a short walk or bus ride away."
+  },
+  "takehara": {
+    "brief": "A preserved merchant district, sometimes called Little Kyoto of Aki, with white-walled storehouses, lattice fronts, and a quieter pace.",
+    "time": "Half a day, including the train from Hiroshima or Mihara.",
+    "cost": "Free to walk. Small museums and tastings extra.",
+    "tips": "Lower visitor density than Miyajima or central Hiroshima. Easy to pair with a stop on the way between Hiroshima and Onomichi."
+  },
+  "fukagawa-fudo": {
+    "brief": "An active temple near Monzen-Nakacho with regular goma fire rituals, where priests burn wooden prayer sticks in a smoky, drum-accompanied ceremony.",
+    "time": "30–60 minutes. Goma fire prayers are listed at 9:00, 11:00, 13:00, 15:00, and 17:00.",
+    "cost": "Free to enter and watch. Prayer tablets are optional offerings, not tickets.",
+    "tips": "Arrive a little before a prayer time and watch quietly. No reservation is normally needed. Easy to pair with the Monzen-Nakacho walk and Tomioka Hachimangu."
+  },
+  "zenkoji-approach": {
+    "brief": "The streets leading to Zenko-ji, with shops, restaurants, soba, sweets, and older urban fabric, busiest around the temple approach.",
+    "time": "1–2 hours, best combined with the temple halls.",
+    "cost": "Free to walk. Snacks and souvenirs extra.",
+    "tips": "A stronger local rhythm than the halls alone. Many shops close by early evening, so walk it in the daytime."
+  },
+  "east-gardens": {
+    "brief": "Public gardens on the old Edo Castle site, with remaining stone walls, the old keep base, lawns, and seasonal flowers.",
+    "time": "45–90 minutes. From 1 March to 14 April it is open 9:00–17:00, last entry 16:30.",
+    "cost": "Free. No ticket or reservation needed.",
+    "tips": "Closed Mondays and Fridays, except national holidays other than the Emperor's birthday. Quieter than most central parks on a weekday. About 5 minutes from Otemachi Station."
+  },
+  "todaiji": {
+    "brief": "The Great Buddha hall, one of the largest wooden buildings in the world, housing a huge bronze Buddha, in Nara Park among the deer.",
+    "time": "45–60 minutes. The hall is open 8:00–17:00 in March and 7:30–17:30 from April.",
+    "cost": "Adult ¥800 for the Great Buddha Hall. A joint pass with the Todai-ji Museum is ¥1,200.",
+    "tips": "Combine it with the deer park. The scale of the hall is the point. Go early, before tour groups fill the hall."
+  },
+  "gion": {
+    "brief": "An evening walk through Kyoto's geisha districts, with wooden machiya, lantern-lit lanes, the Shirakawa canal, and Hanamikoji.",
+    "time": "1–2 hours in the evening, around dusk.",
+    "cost": "Free. Evening meals and drinks extra.",
+    "tips": "Best at dusk. These are residential streets. Do not follow geiko or maiko or take their photograph. The private lanes off Hanamikoji are closed to visitors, with a posted charge of up to ¥10,000."
+  },
+  "nikko-toshogu": {
+    "brief": "The Toshogu shrine complex, the lavishly carved mausoleum of Tokugawa Ieyasu, with the three wise monkeys and the Yomeimon gate.",
+    "time": "1.5–2 hours. Open 9:00–17:00 from April to October, and 9:00–16:00 from November to March.",
+    "cost": "Adult ¥1,600 for the shrine. A combination with the museum is ¥2,400.",
+    "tips": "Cash is safest. An audio guide is ¥500. Combine it with the Nikko trails and Kegon Falls for a full day from Tokyo."
+  },
+  "sumo-studio": {
+    "brief": "A small session near Shinsekai with former professionals or strong amateurs. Short demonstration and limited participation.",
+    "time": "1–1.5 hours, at scheduled session times.",
+    "cost": "About ¥3,000–6,000 per person, depending on the session.",
+    "tips": "Book ahead. This is not morning stable practice and not an official tournament. Easy to pair with Shinsekai and Tsutenkaku."
+  },
+  "kiyomizu": {
+    "brief": "The hillside temple, famous for its wooden stage over the valley, reached through the preserved lanes of Sannenzaka and Ninenzaka.",
+    "time": "60–90 minutes, plus the approach. Gates open daily at 6:00.",
+    "cost": "Adult ¥500. Child ¥200. Night openings same price.",
+    "tips": "Arrive at opening. Cash only. The two lanes are part of the visit. Late March to early April is cherry blossom season, so expect crowds."
+  },
+  "gotokuji": {
+    "brief": "A quieter temple in Setagaya, known as a home of the beckoning-cat figures, with hundreds of small maneki-neko left as offerings.",
+    "time": "30–60 minutes on site, plus the train.",
+    "cost": "Free. Small offerings and souvenirs extra.",
+    "tips": "Less crowded than central temples. The cats are the reason most people come. Weekday mornings are calmest."
+  },
+  "sensoji": {
+    "brief": "The main Asakusa temple and the shop-lined Nakamise approach. High visitor density. Side streets are a bit quieter.",
+    "time": "45–90 minutes. The grounds are open 24 hours. The main hall opens at 6:30 in March and 6:00 from April, until 17:00.",
+    "cost": "Free. Nakamise snacks and souvenirs extra.",
+    "tips": "The approach is heavily commercial. Step off it for a calmer sense of the blocks. Early morning or after dark, when the gate and pagoda are lit, is quieter."
+  },
+  "matsumoto-castle": {
+    "brief": "An original castle with a preserved black keep, one of Japan's few surviving original keeps, set by a moat with mountain views.",
+    "time": "1–2 hours. The keep itself takes about 45–60 minutes.",
+    "cost": "Adult e-ticket ¥1,200, timed. A paper ticket at the door is ¥1,300. Elementary and junior high ¥400.",
+    "tips": "The keep stairs are steep and narrow. Combine it with Nakamachi and Nawate for a fuller visit. Book the e-ticket for busy days."
+  },
+  "fushimi-inari": {
+    "brief": "The shrine of the vermilion torii, and the paths that climb Mount Inari behind it, lined with thousands of donated gates.",
+    "time": "30 minutes to more than 2 hours. The climb to the Yotsutsuji viewpoint is about 25 minutes up, and the full summit loop about 2 hours.",
+    "cost": "Free. No ticket or reservation needed.",
+    "tips": "Open 24 hours. Go at dawn. The lower gates are crowded by mid-morning. Yotsutsuji is a good turnaround point with a view over Kyoto."
+  },
+  "obuse": {
+    "brief": "A small town of chestnut sweets and a Hokusai connection, with the Hokusai Museum, old merchant houses, and a slower pace.",
+    "time": "Half a day from Nagano, including the train ride.",
+    "cost": "Free to walk. Food and small museums extra.",
+    "tips": "An easy add-on, mainly for the food and the museum. Check museum closing days before you go."
+  },
+  "onomichi": {
+    "brief": "A port town of hillside temples, cats, and coastal views, often used to start the Shimanami Kaido.",
+    "time": "Half a day to a full day.",
+    "cost": "Free to walk. Temple ropeway and ferries extra.",
+    "tips": "The slopes and Cat Alley are the character of the town. The temple walk has many steps, so wear good shoes."
+  },
+  "shibamata": {
+    "brief": "The Taishakuten approach in eastern Tokyo, still a local shopping street of grilled senbei and small shops, with the temple garden behind.",
+    "time": "Half a day including the train, about 50–60 minutes.",
+    "cost": "Free to walk. The temple garden is ticketed.",
+    "tips": "Best as its own half day, not a quick add-on. Try the grilled rice crackers on the approach."
+  },
+  "himeji": {
+    "brief": "An original castle, and one of the best preserved in Japan, with a white keep and a maze of defensive walls, beside the Kokoen garden.",
+    "time": "2–3 hours, including the keep and grounds.",
+    "cost": "General admission, 18 and older, is ¥2,500. Himeji residents pay ¥1,000. Under 18 is free. The castle and Kokoen combination is ¥2,600.",
+    "tips": "An easy stop on the train between Osaka and Hiroshima. Late March to early April is cherry blossom season, so expect crowds. The keep stairs are steep."
+  },
+  "meiji-jingu": {
+    "tips": "Enter from Harajuku. Weekday mornings are quieter. The grounds open at sunrise and close at sunset, and the shrine itself is free."
+  },
+  "mitaki": {
+    "tips": "A compact nature and temple combination. Quieter than Miyajima, and easy to reach by JR from central Hiroshima."
+  },
+  "edo-tokyo-museum": {
+    "cost": "About ¥400. Park entry is free.",
+    "tips": "Closed Mondays. Pair it with a walk in the park. Some buildings have steep stairs."
+  },
+  "katsuoji": {
+    "tips": "Weekday buses from Minoh-kayano are listed from 9:00 to 15:00. Easy to combine with the falls and Minoh Onsen. Buy a daruma as a souvenir.",
+    "cost": "Mountain-entry offering, adult ¥500. Daruma extra."
+  },
+  "shirakawa-go": {
+    "time": "2–3 hours on site, plus the bus from Takayama or Kanazawa.",
+    "tips": "Best as a day trip from Takayama or Kanazawa. Book the highway bus ahead in busy seasons. The viewpoint shuttle is ¥300 each way. The pin is Ogimachi.",
+    "brief": "The thatched-village landscape of Shirakawa-go, with steep gassho-zukuri farmhouses, and Gokayama in the same valley."
+  },
+  "zenkoji-hall": {
+    "tips": "On 28 December the inner hall closed at 8:30. The dark passage is the distinctive part. Early-morning visitors can join the morning service.",
+    "brief": "The main temple hall of Zenko-ji, including the dark passage, the okaidan, under the altar."
+  },
+  "osaka-basho": {
+    "brief": "The official Osaka basho, the March grand sumo tournament, when it is scheduled.",
+    "tips": "A 2027 guide lists the next Osaka tournament as 14–28 March 2027, just before a late-March trip, so check the dates. Do not treat the March 2026 price table as the next tournament until a new one is posted. Different from Sumo Studio. The pin is the arena."
+  },
+  "naoshima": {
+    "tips": "Plan the ferries before the day. Chichu Museum is the highlight and needs a timed ticket, so book ahead. The pin is Chichu.",
+    "brief": "Contemporary art and architecture on Naoshima, including the Chichu Art Museum and Yayoi Kusama's pumpkins, with Teshima and Inujima nearby.",
+    "time": "A full day, or overnight to see more museums."
+  },
+  "okonomimura": {
+    "brief": "A multi-storey building of Hiroshima-style okonomiyaki shops, where each counter cooks the layered pancake on a teppan in front of you.",
+    "time": "45–90 minutes, including a possible queue at popular counters.",
+    "cost": "Food usually ¥1,000–2,000 per person, drinks extra.",
+    "tips": "Convenient, and more visitor-oriented than a single neighbourhood shop. Go outside the lunch peak to avoid queues."
+  },
+  "tsuruhashi": {
+    "brief": "Korea Town market streets. Specialty ingredients, prepared food, kimchi, and restaurants, with a busy market atmosphere.",
+    "time": "1–2 hours, best around lunch or early evening.",
+    "cost": "Free to walk. Street snacks often a few hundred yen. Meals vary.",
+    "tips": "A different food neighbourhood from Dotonbori or Kuromon. Try Korean street snacks as you walk."
+  },
+  "dotonbori": {
+    "brief": "The neon canal, street food, and the shopping streets beside it, with the Glico sign and giant crab and octopus signs.",
+    "time": "1–3 hours, best after dark when the neon is lit.",
+    "cost": "Free to walk. Street food often ¥500–1,500.",
+    "tips": "Extremely busy. Better as a short high-energy stop. Try takoyaki or kushikatsu, and walk the quieter side streets."
+  },
+  "kobe-wagyu": {
+    "brief": "A Kobe beef tasting, from teppanyaki counters to steak houses, in the city that gave the beef its name.",
+    "time": "1–1.5 hours, at lunch or dinner.",
+    "cost": "About ¥5,000–15,000 or more per person.",
+    "tips": "Easy from Osaka. Many of the restaurants are near Sannomiya. Lunch sets usually cost less than dinner. Book popular counters ahead. The pin is Sannomiya, not one restaurant."
+  },
+  "kuromon": {
+    "brief": "A covered market of about 580 metres near Namba. Seafood, produce, and cooked food, mixed local and visitor.",
+    "time": "1–2 hours, in the morning or around lunch.",
+    "cost": "Free to enter. Snacks often ¥500–2,000.",
+    "tips": "It gets crowded. More visitor-oriented than Kizu. Many stalls close by late afternoon."
+  },
+  "kaiseki": {
+    "brief": "A traditional multi-course meal in a Kyoto setting, with seasonal dishes served in a set order.",
+    "time": "1.5–2.5 hours, at a reserved lunch or dinner time.",
+    "cost": "About ¥10,000–30,000 or more per person.",
+    "tips": "Book well ahead. A lunch set costs less than dinner. Tell the restaurant about dietary needs when booking. The pin is Pontocho, one example street."
+  },
+  "kita-senju": {
+    "tips": "Go for ordinary commercial life. The market is utilitarian. The pin is Kita-Senju. Weekday mornings show the market at work.",
+    "time": "1–2 hours, best on a weekday morning for the market.",
+    "cost": "Free to walk. Food and shopping extra."
+  },
+  "kissaten": {
+    "brief": "Showa-era coffee shops that still operate as ordinary local rooms, not as attractions, with siphon coffee, morning sets, and retro interiors.",
+    "time": "30–60 minutes. Mornings are good for a breakfast set.",
+    "cost": "Coffee often ¥500–1,500. Morning sets extra.",
+    "tips": "Many are cash only. Morning sets with toast and egg are good value. The pin is a Dotonbori kissaten used as one example."
+  },
+  "asaichi": {
+    "brief": "A morning market for produce, pickles, and prepared food, a few minutes from Sendai Station.",
+    "time": "A morning visit, about 30–60 minutes.",
+    "cost": "Free to enter. Snacks and produce extra.",
+    "tips": "Go early. It is a market, not a tourist food hall. Bring cash."
+  },
+  "depachika": {
+    "brief": "A department-store basement of prepared food, sweets, and bento, in any large city. Good for picnic food or a train meal.",
+    "time": "30–60 minutes. Late afternoon is best for discounts.",
+    "cost": "A meal is often about ¥1,000–3,000.",
+    "tips": "Late afternoon is when some counters discount. Good for picking up a bento before a shinkansen ride. The pin is Tokyo Station, one example."
+  },
+  "shinshu-soba": {
+    "time": "30–60 minutes, usually at lunch. Queues possible at popular shops.",
+    "tips": "An everyday food of the region. The pin is central Nagano. One Reel is specifically Togakushi soba-making. Togakushi is known for its soba, so pair it with the shrine avenue.",
+    "cost": "Often ¥800–1,500 per person, toppings extra."
+  },
+  "ramen": {
+    "brief": "A meal built around a regional ramen style, from Hakata tonkotsu to Sapporo miso.",
+    "time": "30–60 minutes, including a possible queue.",
+    "cost": "About ¥900–1,500 a bowl, toppings extra.",
+    "tips": "Tonkotsu is the Fukuoka style. Miso is the Sapporo style. Many shops use ticket machines at the door. The pin is Hakata, one example, not the only city."
+  },
+  "gyutan": {
+    "time": "45–90 minutes, including a possible queue at meal times.",
+    "tips": "Several long-running shops. The pin is the station area, where several of them sit. Expect queues at lunch and dinner.",
+    "cost": "A set often ¥1,500–3,000 per person."
+  },
+  "tsukiji": {
+    "tips": "Go early. It is crowded by mid-morning and more visitor-oriented than Toyosu. Many stalls close by early afternoon.",
+    "time": "1–2 hours. Go early, as many stalls close by early afternoon."
+  },
+  "hiroshima-okonomi": {
+    "time": "45–90 minutes, including a possible queue.",
+    "tips": "Okonomimura concentrates many shops. A single neighbourhood counter is less of a visitor stop. The pin is a central counter area.",
+    "cost": "Usually ¥1,000–2,000 per person, drinks extra."
+  },
+  "toyosu": {
+    "time": "A morning visit, about 1–2 hours. The visitor walkway is open 5:00–17:00 on market days.",
+    "cost": "Public areas free. Sushi breakfast extra.",
+    "tips": "Closed Sundays, most holidays, and some Wednesdays. The tuna auction viewing deck needs a monthly lottery application. Yurikamome to Shijo-mae."
+  },
+  "kizu": {
+    "time": "A morning on a public day, about 1–2 hours.",
+    "tips": "Check the Saturday schedule. The public morning market is on the second and last Saturday, with tuna filleting shows. This is wholesale rhythm, not a casual browse."
+  },
+  "fushimi-sake": {
+    "brief": "Brewery tasting in Fushimi, a working sake district with canals, old storehouses, and the Gekkeikan Okura Sake Museum.",
+    "time": "1–2 hours, in the daytime when breweries and museums are open.",
+    "cost": "Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
+    "tips": "Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery."
+  },
+  "yakatabune": {
+    "brief": "Dinner on a covered boat on a Tokyo river, often with tempura or a set meal, passing under the bridges and past the lit skyline.",
+    "time": "About 2 hours, on an evening departure.",
+    "cost": "Funayado Tsurishin in Asakusa prints ¥13,000 per adult, tax included, for its basic 2.5-hour shared cruise. Other boats differ.",
+    "tips": "It is seasonal. Book the evening. Late March to early April can include cherry blossom cruises. The pin is Asakusa, one boarding area."
+  },
+  "matsushima-oysters": {
+    "time": "Flexible around the meal, about 1–1.5 hours.",
+    "tips": "A coastal food of the season. Late March is near the end of the oyster season, so check the huts are still serving. The pin is the shore near Matsushima-Kaigan.",
+    "brief": "Seasonal oysters, roughly October to March, at waterfront grilling huts where you grill them yourself at the table."
+  },
+  "hiroshima-oysters": {
+    "time": "Flexible around the meal, about 1–1.5 hours.",
+    "tips": "Strongest in the winter months. Late March is near the end of the season, so check before going. The pin is a grill on Miyajima.",
+    "brief": "Seasonal oyster grills, especially around Miyajima and the bay, where oysters are grilled, fried, or served raw."
+  },
+  "zunda": {
+    "tips": "Easy inside the shopping arcades. The pin is Ichibancho. Look for Zunda Saryo counters in central Sendai as well as the airport."
+  },
+  "hakone-loop": {
+    "brief": "The scenic circuit: ropeway, pirate ship, and train, linking Hakone-Yumoto, Owakudani, and Lake Ashi.",
+    "time": "A full day. Start early to complete the whole circuit.",
+    "tips": "Clockwise and counterclockwise both work. Start early to fit the whole loop. The pin is Lake Ashi at Moto-Hakone."
+  },
+  "shimanami": {
+    "tips": "Shorter segments are possible. Electric bikes are widely available. Book bikes ahead on weekends and holidays. The pin is the Onomichi start.",
+    "brief": "A cycling route across Seto Inland Sea islands, over long bridges, usually started from Onomichi."
+  },
+  "horie": {
+    "brief": "A creative residential district west of Shinsaibashi, with independent cafes, vintage and design shops, and quiet streets.",
+    "time": "1–2 hours, best in the afternoon when small shops are open.",
+    "cost": "Free to walk. Coffee and shopping extra.",
+    "tips": "Quieter than Dotonbori. Many small shops open late morning. The pin is Kita-Horie."
+  },
+  "kyoto-neighbourhoods": {
+    "brief": "Residential streets away from the main temples, with canals, small shrines, local shops, and everyday Kyoto life.",
+    "time": "1–2 hours, flexible. Mornings are calm and local.",
+    "cost": "Free. Cafes and small shops extra.",
+    "tips": "Demachiyanagi, and the streets further west, are the quieter walk. Good for a slow morning away from the crowds. The pin is Demachiyanagi, one example."
+  },
+  "semba": {
+    "brief": "The old merchant quarter, with early 20th-century commercial buildings, Tekijuku, and quiet back streets.",
+    "time": "1–2 hours, best on a weekday when the offices are busy.",
+    "cost": "Free to walk. Cafes and museums extra.",
+    "tips": "Lower visitor density. The pin is Kitahama. Weekends are quieter because it is a business district."
+  },
+  "sendai-sento": {
+    "brief": "Ordinary public baths in residential Sendai. Wash at the stations first, then soak. Routine and local, not a performance.",
+    "time": "45–90 minutes, usually in the evening.",
+    "cost": "Usually ¥500–800 entry. Towel rental extra.",
+    "tips": "No public Reel of a neighbourhood bath passed. Hits were an izakaya, super-sento, or hotel baths. Bring or rent a small towel, and check tattoo rules."
+  },
+  "sugamo": {
+    "brief": "Jizo-dori, often called the older residents’ shopping street. Everyday goods, red underwear said to bring luck, food, and a local pace.",
+    "time": "45–90 minutes, in the daytime when shops are open.",
+    "cost": "Free to walk. Snacks and small purchases extra.",
+    "tips": "A clear contrast with youth shopping districts. The 4th, 14th, and 24th of each month are market days at Kogan-ji, when the street is busiest."
+  },
+  "koenji": {
+    "brief": "A stronger underground music and punk history than Shimokitazawa, with independent shops, vintage clothing, and small venues.",
+    "time": "1–2 hours, best afternoon into evening.",
+    "cost": "Free to walk. Shopping and food extra.",
+    "tips": "Distinct from the more fashion-led vintage areas. The covered arcades north and south of the station are the core."
+  },
+  "tanimachi": {
+    "brief": "Older machiya townhouses and small workshops just off the Karahori arcade, a quiet pocket of old Osaka.",
+    "time": "About an hour, best in the daytime.",
+    "cost": "Free to walk. Small cafes extra.",
+    "tips": "Low visitor presence. Only one recent Reel showed the lane itself. Easy to pair with Karahori Shotengai."
+  },
+  "kamakura-streets": {
+    "brief": "The smaller shops and streets of the coastal town, especially Komachi-dori, with snacks, crafts, and cafes.",
+    "time": "Half a day, including the temples along the way.",
+    "cost": "Free to walk. Snacks and shopping extra.",
+    "tips": "Pair the streets with the temples instead of rushing both. Weekends are crowded. The pin is Komachi-dori."
+  },
+  "kagurazaka": {
+    "brief": "Cobblestone side lanes with a remaining geisha-district character, ryotei, and French-leaning cafes.",
+    "time": "1–2 hours. Evening feels different from daytime.",
+    "cost": "Free to walk. Cafes and meals extra.",
+    "tips": "Less crowded than Yanaka or Asakusa. The side lanes off the main slope are the most atmospheric."
+  },
+  "nishi-ogi": {
+    "brief": "Antique shops, odd lots, and independent cafes, with less visitor traffic than the central vintage streets.",
+    "time": "1–2 hours, in the afternoon when small shops are open.",
+    "cost": "Free to browse. Antique prices vary by shop.",
+    "tips": "Shops are small. A quieter specialty stop. Many shops have irregular hours, so go on a weekend afternoon or check ahead."
+  },
+  "shimokitazawa": {
+    "brief": "Independent thrift and vintage clothing, small music rooms, and a counter-culture street.",
+    "time": "1–3 hours, best afternoon into evening.",
+    "cost": "Free to walk. Shopping and food extra.",
+    "tips": "A local creative rhythm, less polished than the big shopping districts. Many vintage shops open around midday."
+  },
+  "yokogawa": {
+    "brief": "A local neighbourhood of ordinary shopping streets, away from the Peace Park and the main arcade.",
+    "time": "1–2 hours, best around lunch or early evening.",
+    "cost": "Free to walk. Local food and shopping extra.",
+    "tips": "Higher local-life density than the memorial core. A short tram ride from central Hiroshima."
+  },
+  "osaka-sento": {
+    "brief": "Ordinary public baths still used as neighbourhood facilities. Wash at the stations first, then soak.",
+    "time": "45–90 minutes, usually in the evening.",
+    "cost": "Often about ¥600 entry. Towel rental extra.",
+    "tips": "Rules differ by bath. Bring or rent a small towel, and check tattoo rules. The pin is a sento in the Namba wholesale-market area, one example."
+  },
+  "nishinari": {
+    "brief": "Residential and shopping-street fabric south of Shinsekai, with a higher local-life density.",
+    "time": "1–2 hours, flexible. Daytime is best for the shopping streets.",
+    "cost": "Free to walk. Cheap local eateries.",
+    "tips": "Walk the streets rather than hunting a single sight. The pin is Haginochaya."
+  },
+  "nakamachi": {
+    "brief": "Merchant streets and the frog street beside the castle, with white-walled storehouses, craft shops, and cafes.",
+    "time": "1–2 hours, in the daytime when shops are open.",
+    "cost": "Free to walk. Craft shopping and cafes extra.",
+    "tips": "Often more atmospheric than the castle interior alone. Only one recent Reel showed the street itself."
+  },
+  "nakazaki": {
+    "tips": "Weekdays are quieter. The houses are still lived in. Many cafes open late morning.",
+    "time": "1–2 hours, best in the afternoon when cafes are open."
+  },
+  "monzen-nakacho": {
+    "tips": "Easy to combine with Fukagawa Fudo. Weekdays are quieter. Try the old tea rooms and the shopping street snacks.",
+    "time": "1–2 hours, best in the daytime when shops are open.",
+    "cost": "Free to walk. Snacks and tea extra."
+  },
+  "kuramae": {
+    "tips": "Slower than Asakusa’s main street. Good for browsing. Many small shops close on certain weekdays, so check ahead.",
+    "time": "1–2 hours, best in the afternoon when small shops are open.",
+    "cost": "Free to walk. Coffee and shopping extra."
+  },
+  "ningyocho": {
+    "brief": "An older neighbourhood with small shops, traditional sweets, and a quieter pace than the main tourist streets.",
+    "time": "About an hour, best in the daytime when shops are open.",
+    "cost": "Free to walk. Sweets and snacks extra.",
+    "tips": "Best combined with nearby Ningyocho lanes and Amazake Yokocho, not treated as a full-day destination."
+  },
+  "shinsekai": {
+    "tips": "Grittier than the central tourist zone. Easy to combine with the tower. Kushikatsu rule: do not double-dip in the sauce.",
+    "time": "1–2 hours, best around lunch or early evening for kushikatsu."
+  },
+  "spa-world": {
+    "brief": "A large themed bath complex in Shinsekai, with floors of baths styled after different countries.",
+    "tips": "Tattoos are refused, including cover stickers. More commercial than a neighbourhood sento. Bring or rent towels."
+  },
+  "nozawa": {
+    "tips": "More village-like than a large resort. Late March is still ski season in the village. The public baths are small, so keep voices low.",
+    "time": "Overnight is the right length. Day visitors can use the larger bath houses."
+  },
+  "tokyo-sento": {
+    "tips": "Quieter outside the evening peak. Cash is still common. Tattoo rules differ by bath. Bring or rent a small towel. The pin is Denkiyu in Kyojima, one real example.",
+    "time": "45–90 minutes, usually in the evening when locals bathe.",
+    "cost": "Usually ¥500–800 entry. Towel rental extra."
+  },
+  "yanaka": {
+    "tips": "Pair it with Nezu Shrine. Many shops close by early evening. Yuyake Dandan is the sunset stair. Late March to early April brings cherry blossoms along the cemetery paths."
+  },
+  "shibu": {
+    "tips": "Buy a ticket at the tourist office, then a key-holder unlocks the bath. Book peak nights early. Staying guests can try the nine-bath tour.",
+    "time": "Half a day, or overnight. Day visitors can use bath 9 from 10:00 to 17:00."
+  },
+  "nakanoshima": {
+    "brief": "A narrow park on the river island between the Dojima and Tosabori rivers, with rose gardens, riverside paths, and views of old brick buildings.",
+    "time": "30–60 minutes. Pleasant at dusk when the riverside buildings are lit.",
+    "cost": "Free. No ticket needed. Nearby museums extra.",
+    "tips": "A short break between central stops. Late March to early April is cherry blossom season along the river."
+  },
+  "shiga": {
+    "brief": "A high plateau of trails, ponds, and open mountain scenery, with marshlands and views across the northern Alps.",
+    "time": "A full day or overnight. Late March is still ski season here.",
+    "cost": "Transport, plus optional lifts. Trails free.",
+    "tips": "Check seasonal road access. Late March is still winter at this altitude, with snow on the trails."
+  },
+  "tsurumi": {
+    "brief": "A large outer park with open lawns, seasonal flowers, and a windmill, built on a former landfill.",
+    "time": "1–2 hours. Spring brings cherry blossoms and flowers.",
+    "cost": "Free. Some gardens inside the park are ticketed.",
+    "tips": "Worth it when you want space rather than a historic garden. Cherry blossoms and nemophila are spring draws."
+  },
+  "sendai-walks": {
+    "brief": "Short city walks, especially the zelkova trees of Jozenji-dori and the Hirose riverbank.",
+    "time": "30–90 minutes. Pleasant in the evening when Jozenji-dori is lit.",
+    "cost": "Free. No ticket needed. Cafes extra.",
+    "tips": "Green space without leaving the city. Sendai's cherry blossoms usually arrive in early April, later than Tokyo. The pin is Jozenji-dori."
+  },
+  "karuizawa": {
+    "brief": "A resort town of shops, cafes, and easy access to scenery, with Kumoba Pond and the old Karuizawa streets.",
+    "time": "Half a day to a full day.",
+    "cost": "Free to walk. Shopping and cafes extra.",
+    "tips": "More commercial than the onsen villages. Late March is still cold, and the spring season starts later here. The pin is Kumoba Pond."
+  },
+  "takedao": {
+    "brief": "A gentle walk on a closed rail line, through tunnels and over bridges, on the border toward Hyogo.",
+    "time": "Half a day including access from central Osaka.",
+    "cost": "Free. Train fare to the trailhead extra.",
+    "tips": "Check seasonal closures. Bring a torch for the tunnels. Late March to early April is cherry blossom season. The pin is the Takedao end."
+  },
+  "togakushi": {
+    "brief": "A shrine complex approached by a long avenue of old cedars, with five shrines spread along the mountain.",
+    "time": "Half a day from Nagano, including the bus from Nagano Station.",
+    "cost": "Walking the avenue is free. Soba lunch extra.",
+    "tips": "The avenue is the visit. Local soba pairs naturally with it. Late March can still have snow on the upper paths. The pin is Okusha."
+  },
+  "matsushima": {
+    "brief": "A bay of pine-covered islands, seen from coastal paths and from boats, one of Japan's three famous views.",
+    "time": "Half a day to a full day. About 40 minutes by train from Sendai.",
+    "cost": "Paths free. Bay cruises and island trips extra.",
+    "tips": "Quieter in the evening after day visitors leave. Pair it with oysters on the shore."
+  },
+  "okutama": {
+    "tips": "Carry a bear bell on deeper trails and read the notices. Check bus times from Okutama Station. The pin is Hatonosu Gorge.",
+    "cost": "Train fare from central Tokyo. Trails free."
+  },
+  "shinjuku-gyoen": {
+    "tips": "Weekday mornings are quieter. Peak sakura weekends may use timed entry. A 2027 forecast puts Tokyo full bloom around 28 March.",
+    "cost": "¥500 adult entry. Book ahead on peak sakura days."
+  },
+  "akiu": {
+    "tips": "A base that combines a moderate walk and a bath. Easy to combine with the Akiu craft village. The pin is the great falls.",
+    "time": "Half a day, or overnight at an onsen inn."
+  },
+  "hamarikyu": {
+    "brief": "A waterfront garden with a teahouse and a tidal pond that rises and falls with Tokyo Bay, once a shogun's retreat.",
+    "tips": "Closed 29 Dec–1 Jan. The seawater pond is the point. Pets are not allowed. Matcha and sweets at the teahouse cost extra.",
+    "cost": "Adult ¥300. Matcha at the teahouse extra."
+  },
+  "hakone-nature": {
+    "brief": "Owakudani, the volcanic valley with steam vents and black eggs, and the shores of Lake Ashi.",
+    "tips": "Clear days give Fuji views. The Romancecar is the comfortable ride from Shinjuku. Better with a ryokan night. The pin is Owakudani.",
+    "time": "A full day, usually as part of the Hakone loop."
+  },
+  "nikko-trails": {
+    "brief": "Park trails and waterfalls, including Kegon Falls, Lake Chuzenji, and the mountain roads above Nikko.",
+    "tips": "Easy to combine with Toshogu. Late March can still be wintry around Lake Chuzenji. The pin is Kegon Falls."
+  },
+  "sandankyo": {
+    "tips": "Fits a moderate walk. Check the season and the weather. Late March can still be cool, and the Kurobuchi boat usually starts in late April."
+  },
+  "urato": {
+    "tips": "Less visited than the primary Matsushima stops. Check the ferry timetable before you go. The pin is Katsurashima.",
+    "brief": "Islands near Matsushima with a quieter coast than the main viewpoints, reached by small ferries from Shiogama."
+  },
+  "enoshima": {
+    "tips": "Weekends are busy. The island has a lot of stairs. Clear winter and spring days give the best Fuji views."
+  },
+  "arashiyama": {
+    "time": "1.5–3 hours. The Sagano Romantic Train and river boats add more.",
+    "tips": "Arrive before 8:00. The bamboo is free. The temple gardens are paid. Late March to early April is cherry blossom season, so expect crowds."
+  },
+  "hakuba": {
+    "tips": "The pin is Hakuba Goryu, where the recent hiking Reels were filmed. Lifts can stop for weather. Late March is still ski season, before the green season opens.",
+    "time": "A full day or overnight. The green season starts in late April."
+  },
+  "kamakura": {
+    "tips": "The Enoden line is the scenic ride along the coast. Late March to early April is cherry blossom season. The pin is the Great Buddha.",
+    "brief": "Coastal and hillside paths, with the Great Buddha at Kotoku-in and Hasedera nearby, linked by the Enoden line."
+  },
+  "fuji-summit": {
+    "time": "A full overnight climb. The climbing season runs only from early July to early September.",
+    "tips": "The season is July to early September. Book the hut early. The climb is not possible in late March or April, so plan a Fuji view day instead."
+  },
+  "kamikochi": {
+    "tips": "One of the strongest nature days in this zone. Book peak dates early. The valley opens in mid-April, so it is closed for a late-March trip. The pin is Kappa Bridge."
+  },
+  "karahori": {
+    "brief": "A covered arcade of antiques, second-hand goods, and independent shops, in an old merchant neighbourhood.",
+    "time": "45–90 minutes, in the daytime when shops are open.",
+    "cost": "Free to walk. Antique and shop purchases vary.",
+    "tips": "Specialty shopping rather than everyday groceries. Easy to pair with the Tanimachi lanes."
+  },
+  "jimbocho": {
+    "brief": "A few streets of new, used, and specialist bookshops, plus old kissaten and curry shops.",
+    "time": "1–2 hours, in the daytime when shops are open.",
+    "cost": "Free to browse. Book prices vary by shop.",
+    "tips": "Many shops close early. Better as a slow browse. Try a curry lunch, as the area is known for curry."
+  },
+  "sendai-arcades": {
+    "brief": "Covered shopping streets of everyday shops and casual food, linking Sendai Station with the city centre.",
+    "time": "45–90 minutes, best in the daytime or evening when shops are open.",
+    "cost": "Free to walk. Food and shopping extra.",
+    "tips": "Practical local commerce. Good in rain. The pin is the Ichibancho arcade."
+  },
+  "akihabara": {
+    "brief": "Anime, manga, electronics, arcades, and figure shops packed into a few blocks.",
+    "time": "1–3 hours. Most shops open around 10:00–11:00.",
+    "cost": "Free to walk. Shopping and arcade games extra.",
+    "tips": "It works better with a specific interest. On Sundays the main street is closed to cars in the afternoon."
+  },
+  "nippori-fabric": {
+    "brief": "About a kilometre of fabric, trim, and sewing shops used by makers more than by general visitors.",
+    "time": "1–2 hours. About 3 minutes from JR Nippori South Exit.",
+    "cost": "Free to browse. Tomato Arch lists discounted fabric at ¥100–300 per metre.",
+    "tips": "Shops are small and specialised. Tomato, the largest building, closes on Sundays and public holidays, so go on a weekday."
+  },
+  "shitennoji-market": {
+    "brief": "A monthly antiques market at the temple, usually on the 21st and 22nd, with hundreds of stalls selling antiques, crafts, and food.",
+    "time": "A morning on market days. Stalls run about 8:30–16:00.",
+    "cost": "Free entry. Stall purchases vary, cash preferred.",
+    "tips": "Check the dates: it runs on the 21st and 22nd of each month, so a late-March trip can catch it. Good for second-hand finds. Bring cash."
+  },
+  "ginza": {
+    "brief": "Department stores, luxury shopping, flagship boutiques, galleries, and the Kabukiza theatre area.",
+    "time": "1–3 hours. Weekend afternoons the main street becomes a pedestrian zone.",
+    "cost": "Free to walk. Shopping and dining prices vary.",
+    "tips": "More polished than a neighbourhood shopping street. Weekend afternoons close the main avenue to cars."
+  },
+  "nakano-broadway": {
+    "brief": "A 1960s complex of anime, manga, vintage toys, and Mandarake. Dense and maze-like.",
+    "time": "1–2 hours. Most shops open around midday.",
+    "cost": "Free to enter. Collectible prices vary by shop.",
+    "tips": "Better if you already collect something. It is easy to get lost."
+  },
+  "hondori": {
+    "brief": "The covered shopping arcade in the centre, with everyday shops and casual food.",
+    "time": "45–90 minutes, best in the daytime or evening when shops are open.",
+    "cost": "Free to walk. Food and shopping extra.",
+    "tips": "A practical commercial street, about 577 metres from the park side toward Parco. Good in rain."
+  },
+  "takeshita": {
+    "brief": "Youth fashion and a dense commercial strip in front of Harajuku Station.",
+    "time": "45–90 minutes. Weekday mornings are least crowded.",
+    "cost": "Free to walk. Snacks and shopping extra.",
+    "tips": "Weekends are extremely crowded. Side streets are slightly calmer. Go on a weekday morning if you can. Only one recent Reel clearly showed the street."
+  },
+  "kyoto-craft": {
+    "brief": "Craft and textile shops off the main temple streets, with Nishijin textiles, ceramics, and traditional goods.",
+    "time": "1–2 hours, flexible. Best in the daytime when shops are open.",
+    "cost": "Free to browse. Craft and textile purchases vary.",
+    "tips": "Nishijin and the side streets near Nishiki are a better start than the lanes below Kiyomizu. The pin is Nishijin, one example."
+  },
+  "mashiko": {
+    "brief": "A pottery town where the kilns and workshops are open to visitors, known for its folk-style Mashiko ware.",
+    "time": "Half a day to a full day from Tokyo.",
+    "cost": "Free to visit. Pottery purchases and workshops vary.",
+    "tips": "Many kilns welcome visitors. Go for the workshops, not a single shop. Check kiln opening days before you go."
+  },
+  "tenjinbashi": {
+    "brief": "The longest shopping street in Japan, about 2.6 km of everyday goods and food.",
+    "time": "1–3 hours, usually in sections. Best in the daytime when shops are open.",
+    "cost": "Free to walk. Food and shopping extra.",
+    "tips": "Walk a section rather than forcing the full length. The pin is the Tenma end."
+  },
+  "akiu-craft": {
+    "brief": "A cluster of makers of kokeshi, pottery, wood, washi, and dyed cloth. Some hands-on sessions.",
+    "time": "1–2 hours, in the daytime when workshops are open.",
+    "cost": "Free to browse. Hands-on workshops extra.",
+    "tips": "Easy to combine with the Akiu valley. Check workshop days and book hands-on sessions ahead. No Reel named this village in the search."
+  },
+  "kappabashi": {
+    "brief": "About 800 metres of kitchenware, knives, tableware, plastic food samples, and restaurant equipment between Asakusa and Ueno.",
+    "time": "1–2 hours. Shops mostly open about 10:00–17:00.",
+    "cost": "Free to browse. The food sample workshop is about ¥3,300.",
+    "tips": "Weekday mornings are best. Only about 30% of shops open on Sundays. Bring some cash. Knife shops may allow a test cut."
+  },
+  "shibuya-crossing": {
+    "brief": "The scramble crossing and the Hachiko statue, where crowds cross from all sides at once under giant screens.",
+    "time": "15–30 minutes. After dark the screens and lights are at their best.",
+    "cost": "Free. No ticket needed. Nearby viewpoints may charge.",
+    "tips": "Crowded at most hours. A short stop. For a view from above, try the Shibuya Sky deck or a cafe overlooking the crossing."
+  },
+  "shibuya-sky": {
+    "brief": "An open-air deck at about 229 metres on Shibuya Scramble Square, with views over the crossing, Tokyo, and Fuji on a clear day.",
+    "time": "45–90 minutes. Timed entry in 20-minute windows.",
+    "cost": "Adult online ¥2,700 for entry before 15:00, ¥3,400 from 15:00. The counter is ¥300 more.",
+    "tips": "Sunset slots sell out. Tickets go on sale two weeks ahead. Bags, hats, and tripods must go in lockers before the roof."
+  },
+  "tmg": {
+    "brief": "Free observation decks in the Shinjuku government building, with views over Tokyo and Fuji on a clear day.",
+    "time": "30–60 minutes. The South Observatory is open 9:30–22:00.",
+    "cost": "Free. No ticket or reservation needed.",
+    "tips": "A practical alternative to a paid deck. The South Observatory usually closes on the 1st and 3rd Tuesday, and the North on the 2nd and 4th Monday. Check for a temporary closure."
+  },
+  "odaiba": {
+    "brief": "Reclaimed waterfront with Rainbow Bridge views and a mix of leisure buildings.",
+    "time": "Half a day, or an evening for the lit Rainbow Bridge.",
+    "cost": "Free to walk. Attractions and dining extra.",
+    "tips": "Easy to combine with teamLab Planets. More developed than an old neighbourhood. Evening views of the lit bridge are popular."
+  },
+  "teamlab-borderless": {
+    "tips": "Book ahead. Shoes stay on. It feels larger and more maze-like than Planets.",
+    "time": "2–3 hours. Timed entry, so arrive in your slot.",
+    "cost": "About ¥3,800–4,800 per adult, varying by date."
+  },
+  "umeda-sky": {
+    "brief": "The floating-garden observatory in Umeda, an open-air rooftop ring linking the two towers.",
+    "tips": "Sunset slots are popular. The web ticket is cheaper if bought by the day before."
+  },
+  "ueno-zoo": {
+    "brief": "The city zoo inside Ueno Park, home to giant pandas and a wide range of animals.",
+    "tips": "Closed Mondays, and also 28 Dec 2026 through 1 Jan 2027. It is a city zoo, not a wild enclosure. Ueno Park is a major cherry blossom spot in late March."
+  },
+  "teamlab-planets": {
+    "tips": "Book weeks ahead. Feet get wet. Lockers are on site. The water rooms are the difference from Borderless.",
+    "time": "1.5–2.5 hours. Timed entry, so arrive in your slot.",
+    "cost": "About ¥3,800–4,800 per adult, varying by date."
+  },
+  "ghibli": {
+    "brief": "The Mitaka museum of the studio’s work. Tickets are timed and sell out.",
+    "time": "Half a day with travel. About 15 minutes on foot from Mitaka Station.",
+    "cost": "Adult ¥1,000. Children pay less by age.",
+    "tips": "There are no same-day tickets. Book when the system opens. Indoor photography is restricted."
+  },
+  "warner": {
+    "tips": "Buy the date you will go. There is no single flat price. Allow plenty of time, as most visitors spend several hours.",
+    "brief": "A studio tour of the Harry Potter films, in Nerima, with original sets, props, and costumes."
+  },
+  "disney": {
+    "tips": "Tickets for the date two months ahead go on sale at 14:00. Book ahead for busy spring dates. The pin sits between the two gates.",
+    "brief": "Two large theme parks in Urayasu, Disneyland and DisneySea. Each is its own day.",
+    "time": "A full day per park, from opening to closing."
+  },
+  "usj": {
+    "brief": "A full-day theme park on the bay, with movie-themed areas and seasonal events.",
+    "tips": "There is no walk-up ticket window. Buy on the web, including on the day. Express passes cost extra and sell out on busy days."
+  },
+  "benesse": {
+    "brief": "A night at Benesse House, where the hotel is part of the museum, with artworks in the rooms and grounds.",
+    "time": "Overnight. Hotel guests can see the museum after day visitors leave.",
+    "cost": "From about ¥50,000 a night, varying by date.",
+    "tips": "Book far ahead. The stay includes museum access. Plan the ferry from Uno or Takamatsu."
+  },
+  "capsule": {
+    "brief": "A night in a capsule hotel, a compact pod bed with shared baths, found in most big cities.",
+    "time": "One night. Check-in is usually in the afternoon or evening.",
+    "cost": "About ¥3,000–6,000 per person per night.",
+    "tips": "Clean and simple, and a reasonable option if you are traveling alone. Many capsule hotels separate men and women by floor. The pin is Shinjuku, one example."
+  },
+  "hakone-ryokan": {
+    "brief": "A ryokan night in Hakone with an onsen, tatami rooms, yukata, and usually dinner and breakfast.",
+    "time": "Overnight. Check-in is usually mid-afternoon, with dinner included in many plans.",
+    "cost": "About ¥20,000–50,000 or more per person.",
+    "tips": "Book early. A room with a private onsen costs more. Check tattoo rules for shared baths. The pin is Hakone-Yumoto, one example."
+  },
+  "arima": {
+    "brief": "A night in a ryokan at Arima Onsen, above Kobe, known for its iron-rich golden water and clear spring water.",
+    "time": "Overnight, or a day trip for the baths.",
+    "cost": "About ¥15,000–40,000 or more per person.",
+    "tips": "An easy onsen break from Osaka. The pin is the town, not one inn."
+  },
+  "koyasan": {
+    "brief": "A night in a temple lodging on Mount Koya. This is separate from the Zenko-ji shukubo in Nagano.",
+    "time": "Overnight, or a long day trip from Osaka.",
+    "cost": "About ¥10,000–20,000 per person, usually with meals.",
+    "tips": "Meals are usually vegetarian. Book on the temple's own site. Morning prayers are often open to guests."
+  },
+  "yudanaka": {
+    "tips": "A practical base for the monkeys. Late March is the end of the snow season, so the monkeys may still be bathing."
+  },
+  "miyajima-stay": {
+    "tips": "Book early. Staying on the island is quieter after the day boats leave. Spring weekends fill up.",
+    "time": "Overnight. Check-in is usually mid-afternoon, with dinner served early."
+  },
+  "zenkoji-shukubo": {
+    "tips": "Book ahead. The verified stay is Fuchinobo. Morning prayers are a highlight of the stay.",
+    "time": "Overnight, with morning prayers early the next day."
+  },
+  "hands-on": {
+    "time": "Usually 1.5–3 hours, at booked session times.",
+    "cost": "About ¥5,000–15,000 per person, depending on the class."
+  },
+  "tokyo-tower": {
+    "brief": "The red lattice tower and its observation decks, a Tokyo landmark since 1958, with views over the city and Tokyo Bay."
+  },
+  "sumo-basho": {
+    "brief": "The official tournaments at Ryogoku Kokugikan in January, May, and September, with 15 days of bouts from morning to evening."
+  },
+  "kabuki": {
+    "brief": "Kabuki in Ginza, at the Kabukiza theatre, with elaborate costumes, makeup, and stage effects. Single-act tickets exist for a shorter visit."
+  },
+  "golden-gai": {
+    "time": "An evening, usually from about 20:00 into the night."
+  },
+  "minoh-onsen": {
+    "brief": "Day-use baths with city views, convenient after the forest walk, with indoor and open-air baths."
+  },
+  "tsutenkaku": {
+    "brief": "The tower in the middle of Shinsekai, an Osaka landmark rebuilt in 1956, with indoor and outdoor observation decks."
+  },
+  "tennoji-zoo": {
+    "brief": "The city zoo inside Tennoji Park, one of Japan's older zoos, next to Keitakuen garden."
+  },
+  "kaiyukan": {
+    "brief": "The large aquarium on Osaka Bay, built around a huge central tank with a whale shark, on a spiral route through Pacific Rim habitats."
+  },
+  "solaniwa": {
+    "brief": "A deep-source spring complex in the Osaka Bay Tower, with a garden-style open-air bath and foot baths."
+  },
+  "tanabata": {
+    "brief": "Large hanging decorations across the shopping streets during the August festival, held every year on 6–8 August.",
+    "tips": "Only if the dates overlap. A late-March trip will not see the festival. The pin is the arcade where the streamers hang.",
+    "cost": "Free to view. Festival food stalls extra."
+  },
+  "tea-ceremony": {
+    "brief": "A participatory tea ceremony. Most first-timer sessions are in Kyoto, where a host prepares matcha and a sweet in front of you.",
+    "time": "45–90 minutes, at booked session times."
+  },
+  "nishiki": {
+    "time": "45–90 minutes. Most stalls open around 9:00–10:00 and close by 17:00–18:00."
+  },
+  "tashirojima": {
+    "tips": "Follow the local feeding rules. The transit is longer than for central Miyagi. Check the ferry timetable and the last boat back."
+  }
+}
