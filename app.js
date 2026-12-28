@@ -3,6 +3,7 @@
   "use strict";
 
   const PLACES = window.PLACES || [];
+  const ITIN_MEDIA = window.ITINERARY_MEDIA || { stopPhotos: {}, options: {}, days: {} };
   const AVAILABLE_THUMBS = new Set(["C1ULyrdP-Kv","C4ik0LXr7Sb","C6yI11dPqBn","C8ZDxWTKkRJ","DDba6kMydB-","DFBUX40I6pr","DFFbM4Oz55R","DFHEd0QKSgI","DFUCxSIybWJ","DFtr8toT0v8","DJ0mloqToO2","DJlpzq_Kgis","DK6Pgb-MvjF","DK7Pu_dvFX_","DKCK_W2zvDF","DKRueXHpUBV","DKZO7YIybIC","DKi_yLozaIb","DL0uXWhzi6i","DL2FiNHyY7o","DL4oUt8zrDr","DL7LchcP-Ba","DL7maOxRblZ","DL9sjPjzexW","DLIufSmxQI-","DLS2eCDzMra","DLUWdG7t12z","DLg-kqKTbX6","DLgnz05yalp","DLrrfnNTXj0","DLzXfS8T88y","DM-czXdyN0-","DMCe-ECyr93","DMDJFFHyAJe","DMO1hQKq6yk","DMPkoObvZJe","DMTSuFlTzfn","DMUwqR8vnUL","DMWl_fPSoEO","DMXbdu1BnHF","DMhIaG2Tg2a","DMkcCyITRFh","DMorDyWvy25","DMwaZfCz-iU","DN20eDz5h1J","DN22ZgH5q5v","DN6ihzDk4Df","DN9sLjrk36g","DNH_Ke7y5a5","DNKJFIJvvV8","DNLlr87Tr8R","DNNfLfeT-yQ","DNRVallzk6P","DNZav41z9dd","DNkRNJEuadB","DNpVmq3p-Jy","DNpuOuuS3D8","DNsiH6lQta8","DNxNFzt5NhX","DNxg4kH4hgv","DO5qgvWCVZG","DOBDDnMAafW","DONozbVj0ZH","DOcxE6VgT42","DOfIF6Xjd-C","DOfqeBdgRiK","DOhis3bjzvF","DOi0-CcEwDn","DOk7rgwEt_e","DOlJwa1ge9O","DOnXI-lgego","DOr_-Pukjrn","DP47QfzkvTC","DP55Cstk-te","DP57xStEbCb","DP8rv6jERpa","DPDVlknjti_","DPLn8AbDJhn","DPNXonrkrNM","DPQkqLOjh6K","DPTZIXHD5ZV","DPWDn6VDKpF","DPk-A4Uklmt","DQ1L_lqkdvD","DQ3ANL8Ejfv","DQ5FZTMEs_1","DQ6vRHsEW5q","DQ9VlReiZOF","DQB-Eo-k8im","DQJPdAsE1MH","DQJRkl4kkRa","DQKvEiVDR1M","DQNu5f4kuNR","DQOfWFZEvYL","DQQ50_fkmQh","DQWOF_nEsJK","DQ_cEDjCXUE","DQ_jB9Hk3uA","DQiR0oBEn75","DQnEBPCk8Bf","DQqRO8CkmG8","DQrB5KVj737","DQrO8WYD1FI","DQwJ4CiEmpg","DR1bwb3D4b3","DR3UB0JFO5H","DR4UOz8E8iE","DR4VBAuD_IL","DRD3nCcksDf","DREpOA6jx_h","DRHAQIAjySt","DRJt8HUkRP5","DRMJsZZE5kn","DRPFTtMkhGM","DRRa2hXEoN5","DRS5WsqEwYh","DRTXtpcFKsk","DRUh3hsD1IU","DRVs2Jcj9b0","DRdpLfjibIp","DRg09yXD2Rz","DRmTSWYEVY8","DRty82LE7xg","DS00x1dEsA6","DS2MHIYksxR","DS2RKDejFKC","DS4ZD7Lj8fO","DS4pk60gZrY","DS6YdHSkrQS","DS8gQwhEyeL","DSCW6iKknof","DSDHR1rkoOH","DSEMvGmEyui","DSEZLZ2ki_a","DSFqaDCEi-3","DSGUKL6j1mf","DSHZ4gUAb2E","DSHhDdvExfT","DSJcSW_E1ka","DSJxeOHEZxd","DSKM_7MERML","DSKOJbvE-pV","DSNJwECCWwb","DSUU4QQiTkU","DSW88g6iaJs","DSZWp5xEl3w","DSZpIr8Eg_D","DSdsuFMksSb","DSeCptpk7pW","DSes2d3E1t1","DSjBad6E797","DSmhxKqErFA","DSq90jYEksi","DSuIrHJkaZa","DSv1BMdkxY8","DSv43S6Eu9O","DSw5L3LD24c","DSwhcjEkiRk","DSwteexERvy","DT-rSuACCTr","DT2jXTxEmEg","DT2nPrOk5oG","DT36Z4sgsgP","DT4BTAHEnof","DT6ZGz8Etmy","DT72OqlCV4P","DT7GpcdkWjt","DT97zUpCW1n","DT9T45QAYmK","DTAFD_vE2rj","DTAQmpqkQr-","DTEYKcyk5IU","DTIE2PeEitw","DTIQJkmEYKf","DTJ3mWhkxe_","DTKEPLGkWck","DTNP9sAEoOf","DTPkzgwkqw6","DTQg8iQE8w_","DTWh3p9k5Uo","DTZU_Crj8Wy","DTaBIEHiS5H","DTbsf5BEix_","DTdV2F4CAbX","DTfYUbhkxbW","DTg2JbyEoX0","DTkiQyNk8sO","DToRptok9ee","DTrYRcHiWzB","DTrp-DJkluR","DTukWFSE3TZ","DTysAs3kshT","DTz33W3j6J2","DU2XzIMieXy","DU4dlVGkioE","DU8Ol44kjm5","DUAiLleEYhS","DUDKmXQko8-","DUDSy2GAUc9","DULAQI6kfKy","DUM2prpgd-g","DUSDQUaEuvS","DUSWVCjEYQm","DUThdspFIHy","DUULOilEsIN","DUWZfalk222","DUZM5-kE881","DUbGQHICfS1","DUgxpTrEXjo","DUhRObVgZ5a","DUnSUkkkmUG","DUnXwpUk_Id","DUnbJnKEmNo","DUpu0ZdE8Ym","DUshS2zkpJp","DUv8mkKk0D0","DUvL7nUkqEk","DUxv3DlEuyE","DV-T1dcAe51","DV0TEvWAFpl","DV0gv6vAYeR","DV3AXuCE5G0","DV5P41aOxrm","DV5m13ME0nS","DV8IQDCj6qi","DVADu9BEjFx","DVAPVQMknj3","DVGe19kEobU","DVGhDpyk3mo","DVGvYigCUNP","DVIxxy6D_2c","DVJYfAxjbJi","DVM3nkkEvgC","DVO9bOPkwC9","DVPAtdSkw_6","DVQWrDhE0WR","DVRsYzRk9pC","DVS7pCcE2DK","DVUae3LEmvF","DVUboc7kflV","DVVsowgkQvC","DVXXBSBErSt","DVYHKqRAAou","DVYmDDAj0gk","DVZWd38jy-6","DVay9X0E0GK","DVbMsAPk3VX","DVfcJ3OEmzn","DVgSFv7kZpA","DVhYJABEt_Y","DVihqVwj2LU","DVku0RgkfGv","DVlK4Dkki8X","DVlMoh9yps1","DVlb3hgkvkq","DVmWXBpk45V","DVn3GoZk9xi","DVnNnOZE2s8","DVssjuOE0wn","DVuYJiZCeol","DW54Z-EisG4","DW8XjCjiU6a","DWBlnMJEgjx","DWD0z0zDiI8","DWDA35_kzAw","DWDHW8clast","DWDNYBWvMVq","DWEacXLEgPe","DWEcubBiSZ_","DWFxpJFgXoS","DWIx6PSkuL7","DWKta82kUF8","DWL5nYgBo_P","DWLe7YCk67X","DWLr1A6EkL-","DWNWyFnD7yx","DWP838eAcgb","DWQ-16aEWX5","DWQtsfVktmg","DWTG239ksVN","DWTUbxzE8BH","DWTUmoxEsxB","DWTn5yTE-WT","DWU7KS8E4IH","DWV1T2fikBr","DWYaGynjGZg","DWYvb7QjRMN","DWbq7J2E1m0","DWceN3wEwP8","DWdkFKzD24F","DWfUhtKCvry","DWi3CVdhcsK","DWkrjffErWe","DWlXOSPShnN","DWm827zAV4n","DWyNEeJE4RF","DX-jdklhjkl","DX6O8RlzThn","DX6Vm-WhNBN","DX9CvMvTW9H","DXBTl4fRKW1","DXEpuzGjwK-","DXJzcmXk3VJ","DXKrMn-k7ZG","DXLR_lXkS3q","DXPHXrhjIvP","DXRi46VDwAv","DXT6OaLDTkv","DXT7shbEmpT","DXWYifVEbQL","DXbfZx_gKLW","DXd37THDtYj","DXeTHxwT5fy","DXgfQRSzxj-","DXgwP_3kosd","DXjrpSSiSzB","DXl0jq9iaGA","DXlw4EmCUZJ","DXmEAB2E3ud","DXo-DVLkvrD","DXoUGaMv_QN","DXq9ao-DiQ7","DXq_ckPkRaD","DXtbRQkTcBv","DXx05h1git6","DXxyOEeQLSe","DXyBIGnPDEh","DXyf59oKlrh","DY0_PnRmx5O","DY4DGIwzfAX","DY4R_eUvU-2","DYD73NhJhhF","DYGk0D6Sx4n","DYJ28tOgfRk","DYJKVF-CLwK","DYJyoP6sp3r","DYLrpPQSBkP","DYMZkxxzkQL","DYMwypIxyrl","DYN7k5ESCMw","DYO5iyjyv-1","DYPP5SOBaIM","DYRcMRgRw3D","DYRfc3MSeZM","DYRyo9ZvfJT","DYUGny1zXEP","DYVV1fHzyfU","DYWLRQKgq4X","DYb1APATcZF","DYcBEHUvvZI","DYdb212Tln5","DYeJHCRxa1S","DYedKNRh3rj","DYhPvXsyjPl","DYi5q8TBb3-","DYjhXG4SBbi","DYmHy2TRFXp","DYoyoaHJqFq","DYozlnStOG7","DYrZOxThmdX","DYrcBUmlZ-Y","DYtGaSmT08B","DYwGWMLKhk7","DYyzInlSH_p","DYzlZ_mvnYw","DZ01kFBThE1","DZ9br-azbM5","DZACWIOTc18","DZASOr8vEfF","DZRhQWWTTja","DZV30zRyneI","DZW8t0ETBSf","DZW_0n1zcg5","DZcgotSTHaj","DZj7Ty8JnGA","DZpK_3uNqgO","DZsAdRrJ_Mf","DZtvPvsxvNA","DZzK-ABPT_Y","Da24oc9TpqC","Da4TrNaPTnS","Da7Wpfvhwpo","Da7dE_aRs6l","DaCcz1nydBf","DaPHFABJ3mB","Dab3KVeRO-2","Dacq-DUhv-H","DapwMs8PLpn","Daxg1JSpJ8C","DazJgpkvXq3","Db-onUTBdmE","DbA8xofTCIH","DbDBY97SyCg","DbIS1UNzdGA","DbLOs-Fhmsg","DbLVDQzgW-5","DbNSMNXTOQU","DbR2A11FJmq","DbV-UT2tnuM","Dbc5MywhsZo","DbnaLfOTzHR","DbssegjTnuU","Dbwa3BWTFZ5","DbxmVTfiH9D","DcFFeC5BTiB","DcLFFWGT002","DcYYhLixrAu","DcnE-TDRQNd","DcvZb9lERQp","DcvaKV8J85L","Dd2zH2qRpU4","Dd3ip9APXF0","Dd8YqdnBlDZ","DdDrDnJT7SO","DdFsSEfRuHc","DdG1u1hSR_l","DdJACf3Tf16","DdNnJc-TXQr","DdVYM5Ik107","Dd_i3Zyznr8","Dddy57mzKya","DdrS21vvfTh","Ddyu6G1JH2D","De08OvZETK_","De0U9l1lVEB","De1FEiSD_dG","De1QULbzRdZ","De1zIWKPlDB","De25zxUu4N8","De7LpK4T2e6","De9TNXXgnDJ","DeCUUqyS9PC","DeHS-6JhsbI","DeIef96Srm0","DeIjgk4hIAt","DeJv3a_yPVm","DeJxhoOPk92","DeLOnxTTlRw","DeLeuahjsZq","DeWzo_dN5h1","DeboxyNsmY9","DeeOmQyjV3r","DeeX6DvzYZv","DeecT9dASqd","Deguf4gBAah","DejJzBIJmCl","DeojZg1oqrq","DepCuKGTcvn","DeqYMfsyPdx","DerASuZS7vb","DetYk80y6zB","Dey-gQCPP_o","DeyF38kPlN6","Df6AP9LvLdn","Df6mRJnz_I1","Df8pfqaDN-_","Df9muUJuZ0r","DfA_f1fDztz","DfB9AfEMYxV","DfBawYSAhfZ","DfEMfChIshB","DfHg4TRxNcC","DfIE4GORrEP","DfN3SsuSQ8n","DfNp7s5xlbm","DfZSpAommez","Df_HhZWRj6o","DfjwNL2jLnX","Dfqx-VPRLZR","DftUIF5p_3N","DfwptvXSLtm","Dfybw4VypI4","DfzNne5zVRe","Dg0C60xziUm","Dg3wXGuh9eu","Dg8BBpftjDv","DgFAxgNEjLv","DgKSmZGIQxo","DgKX8FPPShj","DgTf-FABpom","DggUsyETj5-","DghwfCPJcuN","DgkH5R8RXZG","DgkVRmbNLyM","Dgm42AjN6c7","DgmWlLftFPf","DgorzvfJXmP","DgpChYSMOAh","DgqxjT_hJUm","Dgrk1QvSHRI","DhHom6JRinh","DhHzp7QRpU_","DhMyHsOTL9s","DhShlHYu3VP","DhU-JPIBGx1","DhZ36eptshS","DhZrTglSE7J"]);
 
   const ZONES = [
@@ -249,7 +250,7 @@
   }
 
   function youtubeId(url) {
-    const m = String(url || "").match(/^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/);
+    const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : "";
   }
 
@@ -263,14 +264,86 @@
   }
 
   function getPrimaryThumb(place) {
-    // A Wikimedia Commons hero photo fills in for places with no reel thumbnail.
+    if (!place) return null;
     if (place.hero) return place.hero;
+    const curated = ITIN_MEDIA.stopPhotos && ITIN_MEDIA.stopPhotos[place.id];
+    if (curated && curated.photo) return curated.photo;
     if (!place.reels || !place.reels.length) return null;
     for (const r of place.reels) {
       const t = reelThumbPath(r);
       if (t) return t;
     }
     return null;
+  }
+
+  function getItinOptionMedia(opt) {
+    if (!opt || !opt.id || !ITIN_MEDIA.options) return null;
+    return ITIN_MEDIA.options[opt.id] || null;
+  }
+
+  function getItinStopPhoto(ref, place) {
+    const id = (place && place.id) || (typeof ref === "string" ? ref : (ref && (ref.placeId || ref.id))) || "";
+    const sp = id && ITIN_MEDIA.stopPhotos && ITIN_MEDIA.stopPhotos[id];
+    if (sp && sp.photo) return sp.photo;
+    return place ? getPrimaryThumb(place) : null;
+  }
+
+  function getStayPhoto(stay) {
+    const raw = [stay && stay.city, stay && stay.area, stay && stay.neighbourhood, stay && stay.name].filter(Boolean).join(" ").toLowerCase();
+    if (raw.includes("shirakawa")) return "thumbs/hero-shirakawa-go.jpg";
+    if (raw.includes("takayama")) return "thumbs/hero-takayama-old-town.jpg";
+    if (raw.includes("kanazawa")) return "thumbs/hero-kanazawa-chaya-omicho.jpg";
+    if (raw.includes("sasayama")) return "thumbs/hero-sasayama-castle-town.jpg";
+    if (raw.includes("fukuyama")) return "thumbs/hero-fukuyama-castle-stay.jpg";
+    if (raw.includes("ozu")) return "thumbs/hero-ozu-castle-stay.jpg";
+    if (raw.includes("shima")) return "thumbs/hero-shima-onsen.jpg";
+    if (raw.includes("hakone")) return "thumbs/hero-hakone-ryokan.jpg";
+    if (raw.includes("matsumoto")) return "thumbs/hero-matsumoto-castle.jpg";
+    if (raw.includes("nakasendo") || raw.includes("kiso") || raw.includes("magome") || raw.includes("tsumago")) return "thumbs/hero-nakasendo.jpg";
+    if (raw.includes("kyoto")) return "thumbs/hero-gion.jpg";
+    if (raw.includes("osaka")) return "thumbs/hero-kuromon.jpg";
+    if (raw.includes("tokyo") || raw.includes("yanaka") || raw.includes("kuramae")) return "thumbs/itin-yanaka.jpg";
+    if (raw.includes("nara")) return "thumbs/hero-nara-deer.jpg";
+    if (raw.includes("onomichi")) return "thumbs/itin-onomichi.jpg";
+    return "thumbs/hero-gion.jpg";
+  }
+
+  function getItinDayMedia(opt, dayNum, d) {
+    const key = (opt && opt.id ? opt.id : "") + ":" + dayNum;
+    if (ITIN_MEDIA.days && ITIN_MEDIA.days[key]) return ITIN_MEDIA.days[key];
+    const photos = [];
+    const seen = new Set();
+    const stops = Array.isArray(d && d.stops) ? d.stops : [];
+    stops.forEach((ref) => {
+      const p = findPlaceLoose(ref);
+      const ph = getItinStopPhoto(ref, p);
+      if (ph && !seen.has(ph)) {
+        seen.add(ph);
+        photos.push({ photo: ph, caption: stopLabel(ref, p), placeId: p ? p.id : undefined });
+      }
+    });
+    return { photos, videos: [] };
+  }
+
+  function openItinVideoModal(videos, startIndex, title, trigger) {
+    if (!Array.isArray(videos) || !videos.length) return;
+    const urls = videos.map((v) => v.url).filter(Boolean);
+    if (!urls.length) return;
+    openReelViewer({ name: title || "Trip Preview", headline: title || "Trip Preview", reels: urls }, startIndex || 0, trigger);
+  }
+
+  function compactFlightSummary(leg) {
+    if (!leg) return "";
+    if (typeof leg === "string") return leg;
+    const route = textOf(leg.route || [leg.from, leg.to].filter(Boolean).join(" → "));
+    const shortRoute = route
+      .replace(/Bengaluru\s*\(BLR\)/gi, "BLR")
+      .replace(/Tokyo Haneda \/ Narita\s*\(HND\/NRT\)/gi, "HND/NRT")
+      .replace(/Tokyo\s*\(HND\/NRT\)/gi, "HND/NRT")
+      .replace(/Osaka Kansai\s*\(KIX\)/gi, "KIX");
+    const stops = leg.stops !== undefined && leg.stops !== "" ? (Number(leg.stops) === 0 ? "Non-stop" : leg.stops + " stop") : "";
+    const dur = textOf(leg.duration);
+    return [shortRoute, stops, dur].filter(Boolean).join(" · ");
   }
 
   function getDistinctThumbs(list, maxCount) {
@@ -4138,9 +4211,10 @@
 
     list.forEach((opt, i) => {
       const active = i === state.itineraryOption;
+      const om = getItinOptionMedia(opt);
       const btn = document.createElement("div");
       btn.tabIndex = 0;
-      btn.className = "itin-compare-card" + (active ? " is-active" : "");
+      btn.className = "itin-compare-card itin-compare-card--visual" + (active ? " is-active" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.dataset.itinOption = String(i);
@@ -4148,17 +4222,24 @@
       const days = opt.durationDays || (Array.isArray(opt.days) ? opt.days.length : "");
       const dates = shortDateLabel(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "));
       const budget = shortBudgetLabel(opt.budgetInr || opt.budget || opt.estimatedBudgetInr);
-      const highlight = optionHighlightLine(opt);
+      const title = (om && om.shortTitle) || shortOptionTitle(opt, i);
+      const tagline = (om && om.tagline) || optionHighlightLine(opt);
+      const heroSrc = (om && om.hero) || "thumbs/hero-gion.jpg";
 
       btn.innerHTML =
+        '<img class="itin-compare-hero-img" src="' + escapeHtml(heroSrc) + '" alt="' + escapeHtml(title) + '" loading="eager">' +
+        '<div class="itin-compare-scrim"></div>' +
         '<div class="itin-compare-top">' +
-          '<span class="itin-compare-num">Option ' + (i + 1) + "</span>" +
-          (days ? '<span class="itin-compare-days">' + escapeHtml(String(days)) + "d</span>" : "") +
+          '<span class="itin-compare-num">Option ' + (i + 1) + (days ? " · " + escapeHtml(String(days)) + "d" : "") + "</span>" +
         "</div>" +
-        '<div class="itin-compare-title">' + escapeHtml(shortOptionTitle(opt, i)) + "</div>" +
-        (dates ? '<div class="itin-compare-dates">' + escapeHtml(dates) + "</div>" : "") +
-        (budget ? '<div class="itin-compare-budget">' + escapeHtml(budget) + "</div>" : "") +
-        (highlight ? '<div class="itin-compare-hi">' + escapeHtml(highlight) + "</div>" : "");
+        '<div class="itin-compare-overlay">' +
+          '<div class="itin-compare-title">' + escapeHtml(title) + "</div>" +
+          '<div class="itin-compare-pills">' +
+            (dates ? '<span class="itin-compare-pill">' + escapeHtml(dates) + "</span>" : "") +
+            (budget ? '<span class="itin-compare-pill is-budget">' + escapeHtml(budget) + "</span>" : "") +
+          "</div>" +
+          (tagline ? '<div class="itin-compare-hi">' + escapeHtml(tagline) + "</div>" : "") +
+        "</div>";
 
       const selectThis = () => {
         if (state.itineraryOption === i) return;
@@ -4188,8 +4269,9 @@
           e.stopPropagation();
           showOptionRoute(i, true);
         });
-        btn.appendChild(mapBtn);
+        btn.querySelector(".itin-compare-top").appendChild(mapBtn);
       }
+
       strip.appendChild(btn);
     });
 
@@ -4352,17 +4434,17 @@
     const days = Array.isArray(opt.days) ? opt.days : [];
     const skipData = getSkippedItems(opt.skipped);
     const skipCount = skipData.items.length;
+    const om = getItinOptionMedia(opt);
 
-    // Option Header
+    // Compact Visual Header (eliminates dense prose wall before the fold)
     const head = document.createElement("header");
-    head.className = "itin-option-head";
+    head.className = "itin-option-head itin-option-head--compact";
     head.innerHTML =
       '<div class="itin-option-kicker">Option ' + (idx + 1) + (opt.theme ? " · " + escapeHtml(textOf(opt.theme)) : "") + "</div>" +
-      '<h2 class="itin-option-title">' + escapeHtml(textOf(opt.title) || "Itinerary option " + (idx + 1)) + "</h2>" +
-      (opt.subtitle ? '<p class="itin-option-sub">' + escapeHtml(textOf(opt.subtitle)) + "</p>" : "");
+      '<h2 class="itin-option-title">' + escapeHtml((om && om.shortTitle) || textOf(opt.title) || "Itinerary option " + (idx + 1)) + "</h2>";
     card.appendChild(head);
 
-    // Sticky Sub-Tabs: Overview | Day-by-Day | Skipped
+    // Sticky Sub-Tabs: Overview | Day-by-Day | Skipped + Map pill
     const subtabs = document.createElement("div");
     subtabs.className = "itin-subtabs";
     subtabs.setAttribute("role", "tablist");
@@ -4383,30 +4465,31 @@
       b.type = "button";
       b.className = "itin-subtab-btn";
       b.dataset.itinSubtab = t.id;
+      const active = itinUi.subtab === t.id;
+      if (active) b.classList.add("is-active");
       b.setAttribute("role", "tab");
-      b.setAttribute("aria-selected", itinUi.subtab === t.id ? "true" : "false");
-      b.innerHTML = "<span>" + escapeHtml(t.label) + "</span>" +
-        (t.count !== null ? '<span class="itin-subtab-badge">' + t.count + "</span>" : "");
+      b.setAttribute("aria-selected", active ? "true" : "false");
+      b.innerHTML = escapeHtml(t.label) + (t.count !== null ? '<span class="itin-subtab-count">' + t.count + "</span>" : "");
       b.addEventListener("click", () => {
+        if (itinUi.subtab === t.id) return;
         itinUi.subtab = t.id;
         renderPlan();
       });
       subtabs.appendChild(b);
     });
 
-    const subRouteStops = getOptionRouteStops(opt);
-    if (subRouteStops.length) {
-      const subActive = isItinRouteActive(idx, null);
+    if (getOptionRouteStops(opt).length) {
+      const onMap = isItinRouteActive(idx, null);
       const subMap = document.createElement("button");
       subMap.type = "button";
-      subMap.className = "itin-subtab-map-btn" + (subActive ? " is-active" : "");
-      subMap.id = "itin-subtab-map";
-      subMap.setAttribute("aria-pressed", subActive ? "true" : "false");
-      subMap.setAttribute("aria-label", subActive ? "Option " + (idx + 1) + " route is on the map. Tap to clear" : "View Option " + (idx + 1) + " route on the map");
-      subMap.innerHTML = subActive
+      subMap.className = "itin-subtab-map" + (onMap ? " is-active" : "");
+      subMap.dataset.itinSubtabMap = String(idx);
+      subMap.setAttribute("aria-pressed", onMap ? "true" : "false");
+      subMap.innerHTML = onMap
         ? '<span aria-hidden="true">✓</span><span>On Map</span>'
         : '<span aria-hidden="true">🗺</span><span>Map</span>';
       subMap.addEventListener("click", (e) => {
+        e.preventDefault();
         e.stopPropagation();
         showOptionRoute(idx, true);
       });
@@ -4432,7 +4515,7 @@
     const updated = opt.updatedAt || state.itinerariesUpdatedAt;
     foot.textContent = [
       updated ? "Updated " + formatWhen(updated) : "",
-      builtFrom !== undefined && builtFrom !== null ? "Built from " + builtFrom + " selected experience" + (Number(builtFrom) === 1 ? "" : "s") : ""
+      builtFrom !== undefined && builtFrom !== null ? "Built from " + builtFrom + " shortlisted experiences" : ""
     ].filter(Boolean).join(" · ");
     if (foot.textContent) card.appendChild(foot);
 
@@ -4443,28 +4526,89 @@
     const frag = document.createDocumentFragment();
     const routeStops = getOptionRouteStops(opt);
     const routeActive = isItinRouteActive(idx, null);
+    const om = getItinOptionMedia(opt);
 
-    // 1. Stippl-style Visual Route Spine + One-tap "Show full route on map"
-    const spineSec = document.createElement("section");
-    spineSec.className = "itin-block itin-spine-block";
-    const spineHead = document.createElement("div");
-    spineHead.className = "itin-spine-head";
-    spineHead.innerHTML = '<h3 class="itin-block-title">Route spine</h3>';
+    // 1. Visual Route Photo Strip (peeking horizontal photo cards)
+    const gallery = (om && Array.isArray(om.routeGallery) && om.routeGallery.length) ? om.routeGallery : [];
+    if (gallery.length) {
+      const galSec = document.createElement("section");
+      galSec.className = "itin-block itin-visual-block";
+      const galHead = document.createElement("div");
+      galHead.className = "itin-spine-head";
+      galHead.innerHTML = '<h3 class="itin-block-title">Route highlights</h3>';
+      if (routeStops.length) {
+        const mapBtn = document.createElement("button");
+        mapBtn.type = "button";
+        mapBtn.className = "itin-map-pill" + (routeActive ? " is-active" : "");
+        mapBtn.id = "itin-show-full-route";
+        mapBtn.innerHTML = routeActive
+          ? '<span aria-hidden="true">✓</span><span>On map</span>'
+          : '<span aria-hidden="true">🗺</span><span>Full route</span>';
+        mapBtn.addEventListener("click", () => {
+          showItinRouteOnMap(idx, null, "Option " + (idx + 1) + " · Full Route", routeStops);
+        });
+        galHead.appendChild(mapBtn);
+      }
+      galSec.appendChild(galHead);
 
-    if (routeStops.length) {
-      const mapBtn = document.createElement("button");
-      mapBtn.type = "button";
-      mapBtn.className = "itin-map-pill" + (routeActive ? " is-active" : "");
-      mapBtn.id = "itin-show-full-route";
-      mapBtn.innerHTML = routeActive
-        ? '<span aria-hidden="true">✓</span><span>On map · Clear</span>'
-        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>Show full route on map</span>';
-      mapBtn.addEventListener("click", () => {
-        showItinRouteOnMap(idx, null, "Option " + (idx + 1) + " · Full Route", routeStops);
+      const strip = document.createElement("div");
+      strip.className = "itin-route-strip";
+      gallery.forEach((g) => {
+        const p = g.placeId ? findPlaceLoose(g.placeId) : null;
+        const tile = document.createElement(p ? "button" : "div");
+        tile.className = "itin-route-card" + (p ? " is-link" : "");
+        if (p) {
+          tile.type = "button";
+          tile.addEventListener("click", () => openPlaceDetail(p.id, false));
+        }
+        tile.innerHTML =
+          '<div class="itin-route-img-wrap">' +
+            '<img src="' + escapeHtml(g.photo) + '" alt="' + escapeHtml(g.label) + '" loading="eager">' +
+            '<span class="itin-route-day-badge">D' + escapeHtml(String(g.day)) + "</span>" +
+            (g.bloom ? '<span class="itin-route-bloom-badge">🌸 ' + escapeHtml(g.bloom) + "</span>" : "") +
+          "</div>" +
+          '<div class="itin-route-meta">' +
+            '<div class="itin-route-label">' + escapeHtml(g.label) + "</div>" +
+            (g.sublabel ? '<div class="itin-route-sub">' + escapeHtml(g.sublabel) + "</div>" : "") +
+          "</div>";
+        strip.appendChild(tile);
       });
-      spineHead.appendChild(mapBtn);
+      galSec.appendChild(strip);
+      frag.appendChild(galSec);
     }
-    spineSec.appendChild(spineHead);
+
+    // 2. Curated Watch & Preview Horizontal Video Strip
+    const videos = (om && Array.isArray(om.videos) && om.videos.length) ? om.videos : [];
+    if (videos.length) {
+      const vidSec = document.createElement("section");
+      vidSec.className = "itin-block itin-visual-block";
+      vidSec.innerHTML = '<div class="itin-spine-head"><h3 class="itin-block-title">Watch & preview</h3><span class="itin-section-hint">' + videos.length + " videos · swipe →</span></div>";
+      const vStrip = document.createElement("div");
+      vStrip.className = "itin-watch-strip";
+      videos.forEach((v, vi) => {
+        const vCard = document.createElement("button");
+        vCard.type = "button";
+        vCard.className = "itin-watch-card";
+        vCard.innerHTML =
+          '<div class="itin-watch-thumb-wrap">' +
+            '<img src="' + escapeHtml(v.thumb) + '" alt="' + escapeHtml(v.label || v.title) + '" loading="eager">' +
+            '<span class="itin-watch-play" aria-hidden="true">▶</span>' +
+          "</div>" +
+          '<div class="itin-watch-meta">' +
+            '<div class="itin-watch-title">' + escapeHtml(v.label || v.title) + "</div>" +
+            (v.channel ? '<div class="itin-watch-ch">' + escapeHtml(v.channel) + "</div>" : "") +
+          "</div>";
+        vCard.addEventListener("click", () => openItinVideoModal(videos, vi, (om.shortTitle || "Itinerary") + " · Videos", vCard));
+        vStrip.appendChild(vCard);
+      });
+      vidSec.appendChild(vStrip);
+      frag.appendChild(vidSec);
+    }
+
+    // 3. Compact At-a-Glance Grid + Route Spine
+    const glanceSec = document.createElement("section");
+    glanceSec.className = "itin-block itin-spine-block";
+    glanceSec.innerHTML = '<div class="itin-spine-head"><h3 class="itin-block-title">At a glance</h3></div>';
 
     const hubs = deriveRouteSpine(opt);
     if (hubs.length) {
@@ -4483,68 +4627,67 @@
           chain.appendChild(arr);
         }
       });
-      spineSec.appendChild(chain);
+      glanceSec.appendChild(chain);
     }
 
-    // Quick Summary Facts (Dates, Budget, Best for)
     const duration = opt.durationDays || (Array.isArray(opt.days) ? opt.days.length : "");
-    const dates = textOf(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "));
-    const budget = textOf(opt.budgetInr || opt.budget || opt.estimatedBudgetInr);
-    const bestFor = textOf(opt.bestFor);
+    const dates = shortDateLabel(opt.dates || [opt.startDate, opt.endDate].filter(Boolean).join(" – "));
+    const budget = shortBudgetLabel(opt.budgetInr || opt.budget || opt.estimatedBudgetInr);
+    const outSummary = opt.flights && isPlainObject(opt.flights) ? compactFlightSummary(opt.flights.outbound || opt.flights.there) : "";
+    const retSummary = opt.flights && isPlainObject(opt.flights) ? compactFlightSummary(opt.flights.return || opt.flights.back) : "";
+    const stays = Array.isArray(opt.stays) ? opt.stays : [];
+    const specialStays = stays.filter((s) => parseStayBadges(s.name || s.hotel || s.property || "").badges.length > 0).length;
 
     const facts = document.createElement("div");
-    facts.className = "itin-overview-facts";
+    facts.className = "itin-overview-facts itin-glance-grid";
     facts.innerHTML =
-      (dates || duration ? '<div class="itin-fact"><dt>Dates & length</dt><dd>' + escapeHtml([dates, duration ? duration + " days" : ""].filter(Boolean).join(" · ")) + "</dd></div>" : "") +
-      (budget ? '<div class="itin-fact"><dt>Est. budget</dt><dd>' + escapeHtml(budget) + "</dd></div>" : "") +
-      (bestFor ? '<div class="itin-fact itin-fact--wide"><dt>Why pick this option</dt><dd>' + escapeHtml(bestFor) + "</dd></div>" : "");
-    if (facts.innerHTML) spineSec.appendChild(facts);
-    frag.appendChild(spineSec);
+      (dates || duration ? '<div class="itin-fact"><dt>📅 Dates</dt><dd>' + escapeHtml([dates, duration ? duration + "d" : ""].filter(Boolean).join(" · ")) + "</dd></div>" : "") +
+      (budget ? '<div class="itin-fact"><dt>💴 Est. budget</dt><dd>' + escapeHtml(budget) + "</dd></div>" : "") +
+      (outSummary ? '<div class="itin-fact"><dt>✈ Outbound</dt><dd>' + escapeHtml(outSummary) + "</dd></div>" : "") +
+      (retSummary ? '<div class="itin-fact"><dt>✈ Return</dt><dd>' + escapeHtml(retSummary) + "</dd></div>" : "") +
+      (stays.length ? '<div class="itin-fact itin-fact--wide"><dt>🏯 Stays</dt><dd>' + stays.length + " hubs" + (specialStays ? " · " + specialStays + " Castle / Nature heritage stay" + (specialStays > 1 ? "s" : "") : "") + "</dd></div>" : "");
+    glanceSec.appendChild(facts);
 
-    // 2. Compact Flights Card
-    if (opt.flights) {
-      const sec = document.createElement("section");
-      sec.className = "itin-block";
-      let html = '<h3 class="itin-block-title">Flights & rail</h3>';
-      if (isPlainObject(opt.flights)) {
-        html += '<div class="itin-flight-grid">' +
+    // Optional collapsed flight details disclosure (zero prose wall by default)
+    if (opt.flights && isPlainObject(opt.flights)) {
+      const det = document.createElement("details");
+      det.className = "itin-disclosure";
+      det.innerHTML =
+        "<summary>Flight & fare details</summary>" +
+        '<div class="itin-flight-grid">' +
           flightLegHtml("Outbound", opt.flights.outbound || opt.flights.there) +
           flightLegHtml("Return", opt.flights.return || opt.flights.back) +
-          "</div>";
-        const extra = [opt.flights.totalFareInr || opt.flights.totalFare, opt.flights.note].map(textOf).filter(Boolean).join(" — ");
-        if (extra) html += '<p class="itin-note">' + escapeHtml(extra) + "</p>";
-      } else {
-        html += '<p class="itin-note">' + escapeHtml(textOf(opt.flights)) + "</p>";
-      }
-      sec.innerHTML = html;
-      frag.appendChild(sec);
+        "</div>";
+      glanceSec.appendChild(det);
     }
+    frag.appendChild(glanceSec);
 
-    // 3. Stays Card (with Castle Stay / Nature Stay badges)
-    const stays = Array.isArray(opt.stays) ? opt.stays : [];
+    // 4. Visual Peeking Stays Strip
     if (stays.length) {
       const sec = document.createElement("section");
-      sec.className = "itin-block";
-      sec.innerHTML = '<h3 class="itin-block-title">Stays (' + stays.length + " hubs)</h3>" +
-        '<ul class="itin-stay-cards">' +
+      sec.className = "itin-block itin-visual-block";
+      sec.innerHTML =
+        '<div class="itin-spine-head"><h3 class="itin-block-title">Stays (' + stays.length + ' hubs)</h3><span class="itin-section-hint">swipe →</span></div>' +
+        '<ul class="itin-stay-cards itin-stay-cards--strip">' +
         stays.map((s) => {
           const parsed = parseStayBadges(s.name || s.hotel || s.property || "");
           const nights = s.nights ? s.nights + "n" : "";
           const rate = textOf(s.nightlyRateInr || s.rateInr || s.pricePerNight);
+          const photo = getStayPhoto(s);
           const badgesHtml = parsed.badges.map((b) =>
             '<span class="itin-stay-badge is-' + b.kind + '">' + escapeHtml(b.label) + "</span>"
           ).join("");
-          return '<li class="itin-stay-card">' +
-            '<div class="itin-stay-card-top">' +
-              '<div class="itin-stay-hub"><strong>' + escapeHtml(textOf(s.city || s.area || "")) + "</strong>" +
-                (nights ? '<span class="itin-stay-nights">' + escapeHtml(nights) + "</span>" : "") +
-              "</div>" +
-              (rate ? '<div class="itin-stay-rate">' + escapeHtml(rate) + "<small>/night</small></div>" : "") +
+          return '<li class="itin-stay-card itin-stay-card--visual">' +
+            '<div class="itin-stay-img-wrap">' +
+              '<img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(textOf(s.city || parsed.name)) + '" loading="eager">' +
+              (nights ? '<span class="itin-stay-nights-pill">' + escapeHtml(nights) + "</span>" : "") +
+              (rate ? '<span class="itin-stay-rate-pill">' + escapeHtml(rate) + "/n</span>" : "") +
             "</div>" +
-            '<div class="itin-stay-name">' + escapeHtml(parsed.name) + "</div>" +
-            (badgesHtml ? '<div class="itin-stay-badges">' + badgesHtml + "</div>" : "") +
-            (s.neighbourhood || s.area ? '<div class="itin-stay-area">' + escapeHtml(textOf(s.neighbourhood || s.area)) + "</div>" : "") +
-            (s.note ? '<div class="itin-stay-note">' + escapeHtml(textOf(s.note)) + "</div>" : "") +
+            '<div class="itin-stay-body">' +
+              '<div class="itin-stay-hub"><strong>' + escapeHtml(textOf(s.city || s.area || "")) + "</strong></div>" +
+              '<div class="itin-stay-name">' + escapeHtml(parsed.name) + "</div>" +
+              (badgesHtml ? '<div class="itin-stay-badges">' + badgesHtml + "</div>" : "") +
+            "</div>" +
           "</li>";
         }).join("") + "</ul>";
       frag.appendChild(sec);
@@ -4558,57 +4701,44 @@
     wrap.className = "itin-days-wrap";
 
     if (!days.length) {
-      wrap.innerHTML = '<p class="itin-note" style="padding:16px">No day-by-day schedule available yet.</p>';
+      wrap.innerHTML = '<div class="itin-block"><p class="itin-note">No day-by-day schedule in this option yet.</p></div>';
       return wrap;
     }
 
     const expandedSet = getExpandedDaySet(idx, days);
-    const allExpanded = days.every((d, i) => expandedSet.has(d.day || i + 1));
+    const allOpen = days.every((d, di) => expandedSet.has(d.day || di + 1));
 
-    // Toolbar: Expand/Collapse all + Full route on map
+    // Compact Toolbar: Day count + Expand/Collapse all
     const bar = document.createElement("div");
     bar.className = "itin-days-toolbar";
     const meta = document.createElement("span");
     meta.className = "itin-days-meta";
-    meta.textContent = days.length + " days · Tap any day to expand";
+    meta.textContent = days.length + " days · tap photos to explore";
 
     const actions = document.createElement("div");
     actions.className = "itin-days-actions";
 
-    const toggleAllBtn = document.createElement("button");
-    toggleAllBtn.type = "button";
-    toggleAllBtn.className = "itin-text-btn";
-    toggleAllBtn.id = "itin-toggle-all-days";
-    toggleAllBtn.textContent = allExpanded ? "Collapse all" : "Expand all";
-    toggleAllBtn.addEventListener("click", () => {
-      if (allExpanded) {
-        itinUi.expandedDays[idx] = new Set();
+    const toggleAll = document.createElement("button");
+    toggleAll.type = "button";
+    toggleAll.className = "itin-text-btn";
+    toggleAll.textContent = allOpen ? "Collapse all" : "Expand all";
+    toggleAll.addEventListener("click", () => {
+      if (allOpen) {
+        expandedSet.clear();
+        expandedSet.add(days[0].day || 1);
       } else {
-        itinUi.expandedDays[idx] = new Set(days.map((d, i) => d.day || i + 1));
+        days.forEach((d, di) => expandedSet.add(d.day || di + 1));
       }
       renderPlan();
     });
-    actions.appendChild(toggleAllBtn);
-
-    const fullStops = getOptionRouteStops(opt);
-    if (fullStops.length) {
-      const active = isItinRouteActive(idx, null);
-      const mapBtn = document.createElement("button");
-      mapBtn.type = "button";
-      mapBtn.className = "itin-map-pill itin-map-pill--sm" + (active ? " is-active" : "");
-      mapBtn.textContent = active ? "✓ Route on map" : "📍 Full route";
-      mapBtn.addEventListener("click", () => {
-        showItinRouteOnMap(idx, null, "Option " + (idx + 1) + " · Full Route", fullStops);
-      });
-      actions.appendChild(mapBtn);
-    }
-
+    actions.appendChild(toggleAll);
     bar.append(meta, actions);
     wrap.appendChild(bar);
 
-    // Quick Day Jump Strip (D1, D2, ... D13)
+    // Quick Day Jump Pills (D1..D13)
     const jump = document.createElement("div");
     jump.className = "itin-day-jump";
+    jump.setAttribute("role", "navigation");
     jump.setAttribute("aria-label", "Jump to day");
     days.forEach((d, di) => {
       const num = d.day || di + 1;
@@ -4629,7 +4759,7 @@
     });
     wrap.appendChild(jump);
 
-    // Collapsible Day Cards
+    // Visual Day Cards
     const listEl = document.createElement("div");
     listEl.className = "itin-day-list";
 
@@ -4639,21 +4769,25 @@
       const dayStops = getDayRouteStops(d);
       const dayMapped = isItinRouteActive(idx, num);
       const transit = detectDayTransit(d);
+      const dm = getItinDayMedia(opt, num, d);
+      const leadPhoto = (dm.photos && dm.photos[0] && dm.photos[0].photo) || "";
 
       const card = document.createElement("div");
       card.className = "itin-day-card" + (isOpen ? " is-open" : "") + (dayMapped ? " is-mapped" : "");
       card.id = "itin-day-card-" + idx + "-" + num;
 
-      // Header Row
+      // Header Row with crisp lead thumbnail
       const hdr = document.createElement("div");
       hdr.className = "itin-day-card-head";
       hdr.setAttribute("role", "button");
       hdr.setAttribute("tabindex", "0");
       hdr.setAttribute("aria-expanded", isOpen ? "true" : "false");
 
-      const badge = document.createElement("div");
-      badge.className = "itin-day-badge";
-      badge.textContent = "D" + num;
+      const thumbWrap = document.createElement("div");
+      thumbWrap.className = "itin-day-head-thumb";
+      thumbWrap.innerHTML =
+        (leadPhoto ? '<img src="' + escapeHtml(leadPhoto) + '" alt="Day ' + num + '" loading="eager">' : "") +
+        '<span class="itin-day-badge-overlay">D' + num + "</span>";
 
       const main = document.createElement("div");
       main.className = "itin-day-head-main";
@@ -4661,7 +4795,7 @@
         '<div class="itin-day-meta-row">' +
           (d.city ? '<span class="itin-day-city">' + escapeHtml(textOf(d.city)) + "</span>" : "") +
           (d.date ? '<span class="itin-day-date">' + escapeHtml(shortDateLabel(d.date)) + "</span>" : "") +
-          (transit ? '<span class="itin-transit-badge">' + transit.icon + " " + escapeHtml(transit.label) + "</span>" : "") +
+          (transit ? '<span class="itin-day-transit">' + escapeHtml(typeof transit === 'string' ? transit : [transit.icon, transit.label].filter(Boolean).join(' ')) + "</span>" : "") +
         "</div>" +
         '<div class="itin-day-title">' + escapeHtml(textOf(d.title) || "Day " + num) + "</div>";
 
@@ -4672,9 +4806,9 @@
         const dMapBtn = document.createElement("button");
         dMapBtn.type = "button";
         dMapBtn.className = "itin-day-map-btn" + (dayMapped ? " is-active" : "");
-        dMapBtn.dataset.dayMap = String(num);
-        dMapBtn.setAttribute("aria-label", "Show Day " + num + " stops on map");
-        dMapBtn.textContent = dayMapped ? "✓ Map" : "📍 Map";
+        dMapBtn.title = dayMapped ? "Clear Day " + num + " route" : "Show Day " + num + " on map";
+        dMapBtn.setAttribute("aria-label", dMapBtn.title);
+        dMapBtn.innerHTML = dayMapped ? "✓" : "🗺";
         dMapBtn.addEventListener("click", (e) => {
           e.stopPropagation();
           showItinRouteOnMap(idx, num, "Option " + (idx + 1) + " · Day " + num, dayStops);
@@ -4688,7 +4822,7 @@
       chev.textContent = isOpen ? "▾" : "▸";
       right.appendChild(chev);
 
-      hdr.append(badge, main, right);
+      hdr.append(thumbWrap, main, right);
       const toggleDay = () => {
         if (expandedSet.has(num)) expandedSet.delete(num);
         else expandedSet.add(num);
@@ -4703,36 +4837,58 @@
       });
       card.appendChild(hdr);
 
-      // Expanded Body
+      // Visual-First Expanded Body
       if (isOpen) {
         const body = document.createElement("div");
         body.className = "itin-day-card-body";
 
+        // 1. Peeking Horizontal Stop Photo Strip
+        if (dm.photos && dm.photos.length) {
+          const pStrip = document.createElement("div");
+          pStrip.className = "itin-day-photos";
+          dm.photos.forEach((item) => {
+            const place = item.placeId ? findPlaceLoose(item.placeId) : null;
+            const bloomTxt = place ? bloomStatusText(place, d.date) : "";
+            const tile = document.createElement(place ? "button" : "div");
+            tile.className = "itin-day-photo-tile" + (place ? " is-link" : "");
+            if (place) {
+              tile.type = "button";
+              tile.addEventListener("click", () => openPlaceDetail(place.id, false));
+            }
+            tile.innerHTML =
+              '<img src="' + escapeHtml(item.photo) + '" alt="' + escapeHtml(item.caption) + '" loading="eager">' +
+              '<div class="itin-day-photo-scrim"></div>' +
+              (bloomTxt ? '<span class="itin-day-photo-bloom">' + escapeHtml((bloomTxt.indexOf('🌸') === 0 ? '' : '🌸 ') + bloomTxt.split("·")[0].trim()) + "</span>" : "") +
+              '<span class="itin-day-photo-cap">' + escapeHtml(item.caption) + "</span>";
+            pStrip.appendChild(tile);
+          });
+          body.appendChild(pStrip);
+        }
+
+        // 2. Compact Watch Video Chips
+        if (dm.videos && dm.videos.length) {
+          const vRow = document.createElement("div");
+          vRow.className = "itin-day-videos";
+          dm.videos.forEach((v, vi) => {
+            const vBtn = document.createElement("button");
+            vBtn.type = "button";
+            vBtn.className = "itin-video-chip";
+            vBtn.innerHTML = '<span class="itin-video-chip-play" aria-hidden="true">▶</span><span>' + escapeHtml(v.label || "Watch preview") + "</span>";
+            vBtn.addEventListener("click", () => openItinVideoModal(dm.videos, vi, "Day " + num + " · " + (d.city || "Preview"), vBtn));
+            vRow.appendChild(vBtn);
+          });
+          body.appendChild(vRow);
+        }
+
+        // 3. Concise 1-line summary (clamped)
         if (d.summary) {
           const sum = document.createElement("p");
-          sum.className = "itin-day-summary";
+          sum.className = "itin-day-summary itin-day-summary--tight";
           sum.textContent = textOf(d.summary);
           body.appendChild(sum);
         }
 
-        const slots = [
-          ["Morning", textOf(d.morning)],
-          ["Afternoon", textOf(d.afternoon)],
-          ["Evening", textOf(d.evening)]
-        ].filter((s) => s[1]);
-
-        if (slots.length) {
-          const tl = document.createElement("div");
-          tl.className = "itin-day-timeline";
-          slots.forEach(([label, txt]) => {
-            const row = document.createElement("div");
-            row.className = "itin-day-slot-row";
-            row.innerHTML = '<span class="itin-slot-lbl">' + label + "</span><p>" + escapeHtml(txt) + "</p>";
-            tl.appendChild(row);
-          });
-          body.appendChild(tl);
-        }
-
+        // 4. Tappable Stop Chips
         const rawStops = Array.isArray(d.stops) ? d.stops : [];
         if (rawStops.length) {
           const stopsEl = document.createElement("div");
@@ -4751,6 +4907,7 @@
           body.appendChild(stopsEl);
         }
 
+        // 5. Stay Chip
         const nightStay = d.stay || findStayForDay(opt, di, days.length);
         if (nightStay) {
           const stayRow = document.createElement("div");
@@ -4758,6 +4915,26 @@
           const sName = isPlainObject(nightStay) ? parseStayBadges(nightStay.name).name : textOf(nightStay);
           stayRow.innerHTML = '<span class="itin-day-stay-lbl">🌙 Stay</span><span>' + escapeHtml(sName) + "</span>";
           body.appendChild(stayRow);
+        }
+
+        // 6. Optional collapsed "Read full day notes" disclosure for Morning/Afternoon/Evening prose
+        const slots = [
+          ["Morning", textOf(d.morning)],
+          ["Afternoon", textOf(d.afternoon)],
+          ["Evening", textOf(d.evening)]
+        ].filter((s) => s[1]);
+
+        if (slots.length) {
+          const det = document.createElement("details");
+          det.className = "itin-day-details";
+          det.innerHTML =
+            "<summary>Read full day notes</summary>" +
+            '<div class="itin-day-timeline">' +
+              slots.map(([label, txt]) =>
+                '<div class="itin-day-slot-row"><span class="itin-slot-lbl">' + label + "</span><p>" + escapeHtml(txt) + "</p></div>"
+              ).join("") +
+            "</div>";
+          body.appendChild(det);
         }
 
         card.appendChild(body);
@@ -4782,16 +4959,24 @@
       html += '<ul class="itin-skip-cards">' + skipData.items.map((item) => {
         if (!isPlainObject(item)) {
           const p = findPlaceLoose(item);
-          return '<li class="itin-skip-card"><strong>' + escapeHtml(stopLabel(item, p)) + "</strong></li>";
+          const ph = getItinStopPhoto(item, p);
+          return '<li class="itin-skip-card itin-skip-card--visual">' +
+            (ph ? '<img class="itin-skip-thumb" src="' + escapeHtml(ph) + '" alt="" loading="eager">' : "") +
+            '<div class="itin-skip-body"><strong>' + escapeHtml(stopLabel(item, p)) + "</strong></div>" +
+          "</li>";
         }
         const p = findPlaceLoose(item.placeId || item.id || item.name);
         const name = item.name || (p ? p.name : item.placeId || item.id) || "Experience";
         const reason = textOf(item.reason || item.why);
+        const ph = getItinStopPhoto(item.placeId || item.id, p);
         const pid = p ? ' data-place-id="' + escapeHtml(p.id) + '"' : "";
-        return '<li class="itin-skip-card">' +
-          "<strong" + (p ? ' class="itin-skip-link"' + pid + ' role="button" tabindex="0"' : "") + ">" + escapeHtml(textOf(name)) + "</strong>" +
-          (reason ? "<p>" + escapeHtml(reason) + "</p>" : "") +
-          "</li>";
+        return '<li class="itin-skip-card itin-skip-card--visual">' +
+          (ph ? '<img class="itin-skip-thumb" src="' + escapeHtml(ph) + '" alt="' + escapeHtml(textOf(name)) + '" loading="eager">' : "") +
+          '<div class="itin-skip-body">' +
+            "<strong" + (p ? ' class="itin-skip-link"' + pid + ' role="button" tabindex="0"' : "") + ">" + escapeHtml(textOf(name)) + "</strong>" +
+            (reason ? '<p class="itin-skip-reason">' + escapeHtml(reason) + "</p>" : "") +
+          "</div>" +
+        "</li>";
       }).join("") + "</ul>";
     }
     sec.innerHTML = html;
