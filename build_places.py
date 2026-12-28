@@ -1115,8 +1115,17 @@ if missing or extra:
 # be overridden, and a hero photo or a reel removal can be set. Coordinates,
 # pins, towns, and types always come from above, and reels can only be removed,
 # never added, so no reel is ever invented here.
-ENRICH_FIELDS = ("headline", "brief", "time", "cost", "tips")
+ENRICH_FIELDS = ("headline", "brief", "time", "cost", "tips", "spring_note", "spring_tag")
 ENRICH_KEYS = ENRICH_FIELDS + ("hero", "reels_remove")
+# Late March – early April status pills. Keep this a small, fixed set.
+SPRING_TAGS = {
+    "Peak Sakura Window",
+    "High Spring Crowds",
+    "Closed / Limited",
+    "Cool / Lingering Snow",
+    "Great Spring Pick",
+    "Warm / Early Spring",
+}
 enrich_path = Path(__file__).with_name("place_enrichments.json")
 ENRICHMENTS = json.loads(enrich_path.read_text(encoding="utf-8")) if enrich_path.exists() else {}
 unknown = sorted(set(ENRICHMENTS) - set(ids))
@@ -1134,9 +1143,15 @@ for item in P:
             continue
         if not isinstance(value, str) or not value.strip():
             raise SystemExit(f"bad enrichment for {item['id']}: {field}")
+        if field == "spring_tag" and value not in SPRING_TAGS:
+            raise SystemExit(f"unknown spring_tag for {item['id']}: {value}")
         if field == "hero" and not (Path(__file__).parent / value).exists():
             raise SystemExit(f"hero image missing for {item['id']}: {value}")
         item[field] = value
+
+no_spring = [item["id"] for item in P if not item.get("spring_note") or not item.get("spring_tag")]
+if no_spring:
+    raise SystemExit(f"missing spring_note/spring_tag: {no_spring}")
 
 for item in P:
     town, kinds = TAGS[item["id"]]

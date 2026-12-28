@@ -435,13 +435,90 @@
 
   // ==================== TOAST ====================
   let toastTimer = null;
-  function showToast(msg) {
-    el.toast.textContent = msg;
-    el.toast.classList.add("is-visible");
+  function showToast(msg, action) {
     clearTimeout(toastTimer);
+    el.toast.textContent = "";
+    const text = document.createElement("span");
+    text.className = "toast-text";
+    text.textContent = msg;
+    el.toast.appendChild(text);
+    if (action) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-action";
+      btn.textContent = action.label;
+      btn.addEventListener("click", () => {
+        clearTimeout(toastTimer);
+        el.toast.classList.remove("is-visible", "has-action");
+        action.onClick();
+      });
+      el.toast.appendChild(btn);
+    }
+    el.toast.classList.toggle("has-action", Boolean(action));
+    el.toast.classList.add("is-visible");
     toastTimer = setTimeout(() => {
-      el.toast.classList.remove("is-visible");
-    }, 2200);
+      el.toast.classList.remove("is-visible", "has-action");
+    }, action ? 4000 : 2200);
+  }
+
+  // ==================== REMOVE FROM PLAN (with undo) ====================
+  const REMOVE_ICON =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
+
+  function assignmentLabel(asgn) {
+    if (!asgn || asgn.type === "none") return "My Plan";
+    return asgn.type === "day" ? "Day " + asgn.day : "Shortlist";
+  }
+
+  function restoreAssignment(placeId, asgn) {
+    if (!asgn || asgn.type === "none") return;
+    removePlaceFromPlan(placeId);
+    if (asgn.type === "shortlist") {
+      const idx = Math.min(asgn.index ?? state.plan.shortlist.length, state.plan.shortlist.length);
+      state.plan.shortlist.splice(idx, 0, placeId);
+    } else {
+      const key = String(asgn.day);
+      if (!state.plan.days[key]) state.plan.days[key] = [];
+      const arr = state.plan.days[key];
+      const idx = Math.min(asgn.index ?? arr.length, arr.length);
+      arr.splice(idx, 0, placeId);
+    }
+    savePlan();
+    updateAll();
+  }
+
+  function removeWithUndo(placeId, afterRemove) {
+    const asgn = getPlaceAssignment(placeId);
+    if (asgn.type === "none") return;
+    if (asgn.type === "shortlist") asgn.index = state.plan.shortlist.indexOf(placeId);
+    removePlaceFromPlan(placeId);
+    savePlan();
+    updateAll();
+    if (afterRemove) afterRemove();
+    showToast("Removed from " + assignmentLabel(asgn), {
+      label: "Undo",
+      onClick: () => {
+        restoreAssignment(placeId, asgn);
+        if (state.selectedId === placeId && el.detailSheet.classList.contains("is-open")) {
+          openPlaceDetail(placeId, false);
+        }
+        showToast("Restored to " + assignmentLabel(asgn));
+      }
+    });
+  }
+
+  function createRemoveButton(place, where) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "plan-remove-btn";
+    btn.setAttribute("aria-label", "Remove " + placeTitle(place) + " from " + where);
+    btn.title = "Remove";
+    btn.innerHTML = REMOVE_ICON + "<span>Remove</span>";
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      removeWithUndo(place.id);
+    });
+    return btn;
   }
 
   // ==================== MAP INIT ====================
@@ -709,6 +786,12 @@
       ex.textContent = "Example";
       tags.appendChild(ex);
     }
+    if (place.spring_tag === "Closed / Limited") {
+      const closed = document.createElement("span");
+      closed.className = "tag-chip tag-chip--closed";
+      closed.textContent = "⚠ Closed / Limited late Mar";
+      tags.appendChild(closed);
+    }
 
     const planBtn = document.createElement("button");
     planBtn.type = "button";
@@ -735,7 +818,23 @@
       }
     });
 
-    footer.append(tags, planBtn);
+    const planWrap = document.createElement("div");
+    planWrap.className = "card-plan-wrap";
+    planWrap.appendChild(planBtn);
+    if (asgn.type !== "none") {
+      const rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "card-remove-btn";
+      rm.setAttribute("aria-label", "Remove " + placeTitle(place) + " from " + assignmentLabel(asgn));
+      rm.title = "Remove from plan";
+      rm.innerHTML = "&#10005;";
+      rm.addEventListener("click", (e) => {
+        e.stopPropagation();
+        removeWithUndo(place.id);
+      });
+      planWrap.appendChild(rm);
+    }
+    footer.append(tags, planWrap);
     body.append(title, meta, brief, footer);
     card.append(thumbDiv, body);
 
@@ -1323,12 +1422,20 @@
         moveSel.setAttribute("aria-label", "Move " + place.name);
         moveSel.innerHTML = createDaySelectOptions("day:" + dayNum);
         moveSel.addEventListener("change", () => {
+          if (moveSel.value === "none") {
+            removeWithUndo(place.id);
+            return;
+          }
           assignPlace(place.id, moveSel.value);
-          showToast(moveSel.value === "none" ? "Removed from plan" : "Moved " + place.name);
+          showToast("Moved " + place.name);
         });
 
         actions.append(upBtn, downBtn, moveSel);
-        row.append(num, main, actions);
+
+        const controls = document.createElement("div");
+        controls.className = "day-item-controls";
+        controls.append(actions, createRemoveButton(place, "Day " + dayNum));
+        row.append(num, main, controls);
         itemsWrap.appendChild(row);
       });
 
@@ -1383,11 +1490,18 @@
         moveSel.setAttribute("aria-label", "Assign " + place.name + " to a day");
         moveSel.innerHTML = createDaySelectOptions("shortlist");
         moveSel.addEventListener("change", () => {
+          if (moveSel.value === "none") {
+            removeWithUndo(place.id);
+            return;
+          }
           assignPlace(place.id, moveSel.value);
-          showToast(moveSel.value === "none" ? "Removed from Shortlist" : "Updated plan");
+          showToast("Updated plan");
         });
 
-        row.append(dot, main, moveSel);
+        const controls = document.createElement("div");
+        controls.className = "day-item-controls";
+        controls.append(moveSel, createRemoveButton(place, "Shortlist"));
+        row.append(dot, main, controls);
         itemsWrap.appendChild(row);
       }
 
@@ -1411,6 +1525,30 @@
     el.planContent.appendChild(addDayWrap);
   }
 
+  const SPRING_TAG_CLASS = {
+    "Peak Sakura Window": "sakura",
+    "High Spring Crowds": "crowds",
+    "Closed / Limited": "closed",
+    "Cool / Lingering Snow": "cool",
+    "Great Spring Pick": "great",
+    "Warm / Early Spring": "warm"
+  };
+
+  function springCalloutHtml(place) {
+    if (!place.spring_note) return "";
+    const tag = place.spring_tag || "";
+    const kind = SPRING_TAG_CLASS[tag] || "great";
+    return (
+      '<div class="spring-box spring-box--' + kind + '">' +
+      '<div class="spring-box-head"><h3><span aria-hidden="true">🌸</span> Late Mar – Early Apr</h3>' +
+      (tag ? '<span class="spring-pill spring-pill--' + kind + '">' + (kind === "closed" ? "⚠ " : "") + escapeHtml(tag) + "</span>" : "") +
+      "</div>" +
+      "<p>" + escapeHtml(place.spring_note) + "</p>" +
+      '<p class="spring-footnote">Seasonal expectations, not guarantees. Blossom dates are forecasts and can shift by days.</p>' +
+      "</div>"
+    );
+  }
+
   // ==================== PLACE DETAIL SHEET ====================
   function openPlaceDetail(id, panMap) {
     const place = placeById.get(id);
@@ -1423,7 +1561,7 @@
     const asgnVal = asgn.type === "day" ? "day:" + asgn.day : asgn.type === "shortlist" ? "shortlist" : "none";
     const selectClass = asgn.type === "day" ? "" : asgn.type === "shortlist" ? " is-shortlist" : " is-unassigned";
 
-    let dayOptions = '<option value="none"' + (asgnVal === "none" ? " selected" : "") + ">+ Add to My Plan</option>";
+    let dayOptions = '<option value="none"' + (asgnVal === "none" ? " selected" : "") + ">" + (asgn.type === "none" ? "+ Add to My Plan" : "Remove from plan") + "</option>";
     dayOptions += '<option value="shortlist"' + (asgnVal === "shortlist" ? " selected" : "") + ">&#9733; Shortlist</option>";
     for (let d = 1; d <= state.plan.dayCount; d++) {
       const val = "day:" + d;
@@ -1498,10 +1636,16 @@
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>' +
       "</button>" +
       "</div>" +
+      (asgn.type !== "none"
+        ? '<div class="detail-plan-row"><span class="detail-plan-status">In ' + escapeHtml(assignmentLabel(asgn)) + '</span>' +
+          '<button type="button" class="detail-remove-btn" id="detail-remove-btn" aria-label="Remove from ' + escapeHtml(assignmentLabel(asgn)) + '">' +
+          REMOVE_ICON + "<span>Remove from " + escapeHtml(assignmentLabel(asgn)) + "</span></button></div>"
+        : "") +
       '<div class="info-tiles">' +
       '<div class="info-tile"><div class="info-tile-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Time</div><div class="info-tile-value">' + escapeHtml(place.time || "Flexible") + "</div></div>" +
       '<div class="info-tile"><div class="info-tile-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M6 6l6 6 6-6M7 14h10M7 18h10"></path></svg>Cost</div><div class="info-tile-value">' + escapeHtml(place.cost || "Varies") + "</div></div>" +
       "</div>" +
+      springCalloutHtml(place) +
       (place.brief ? '<div class="detail-section"><h3>What it is</h3><p>' + escapeHtml(place.brief) + "</p></div>" : "") +
       (place.tips ? '<div class="tips-box"><h3>Traveler Notes</h3><p>' + escapeHtml(place.tips) + "</p></div>" : "") +
       reelsHtml +
@@ -1512,11 +1656,21 @@
     const daySel = document.getElementById("detail-day-select");
     daySel.addEventListener("change", () => {
       const val = daySel.value;
+      if (val === "none") {
+        removeWithUndo(place.id, () => openPlaceDetail(place.id, false));
+        return;
+      }
       assignPlace(place.id, val);
-      const label = val === "none" ? "Removed from plan" : val === "shortlist" ? "Saved to Shortlist" : "Added to Day " + val.slice(4);
-      showToast(label);
+      showToast(val === "shortlist" ? "Saved to Shortlist" : "Added to Day " + val.slice(4));
       openPlaceDetail(place.id, false);
     });
+
+    const detailRemove = document.getElementById("detail-remove-btn");
+    if (detailRemove) {
+      detailRemove.addEventListener("click", () => {
+        removeWithUndo(place.id, () => openPlaceDetail(place.id, false));
+      });
+    }
 
     document.getElementById("detail-share-btn").addEventListener("click", async () => {
       const shareUrl = location.origin + location.pathname + "#" + encodeURIComponent(place.id);
