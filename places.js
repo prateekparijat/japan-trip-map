@@ -100,8 +100,7 @@ window.PLACES = [
     "tips": "Closed Mondays. Pair it with a walk in the park. Some buildings have steep stairs.",
     "reels": [
       "https://www.instagram.com/reel/DWfUhtKCvry/",
-      "https://www.instagram.com/reel/DK6Pgb-MvjF/",
-      "https://www.instagram.com/reel/DX6p1tKTGxP/"
+      "https://www.instagram.com/reel/DK6Pgb-MvjF/"
     ],
     "headline": "Step inside old Tokyo houses and shops",
     "town": "Tokyo",
@@ -524,7 +523,6 @@ window.PLACES = [
     "cost": "Free to walk. Snacks and small purchases extra.",
     "tips": "A clear contrast with youth shopping districts. The 4th, 14th, and 24th of each month are market days at Kogan-ji, when the street is busiest.",
     "reels": [
-      "https://www.instagram.com/reel/DXyroPFhBRT/",
       "https://www.instagram.com/reel/DYVV1fHzyfU/",
       "https://www.instagram.com/reel/DUhRObVgZ5a/"
     ],
@@ -726,7 +724,6 @@ window.PLACES = [
     "tips": "A local creative rhythm, less polished than the big shopping districts. Many vintage shops open around midday.",
     "reels": [
       "https://www.instagram.com/reel/DW54Z-EisG4/",
-      "https://www.instagram.com/reel/DUw5fM0AWxa/",
       "https://www.instagram.com/reel/DWEacXLEgPe/"
     ],
     "headline": "Hunt vintage clothes and tiny live-music bars",
@@ -995,8 +992,7 @@ window.PLACES = [
     "tips": "It works better with a specific interest. On Sundays the main street is closed to cars in the afternoon.",
     "reels": [
       "https://www.instagram.com/reel/DgkVRmbNLyM/",
-      "https://www.instagram.com/reel/Dgm42AjN6c7/",
-      "https://www.instagram.com/reel/DSl0BO1k0WU/"
+      "https://www.instagram.com/reel/Dgm42AjN6c7/"
     ],
     "headline": "Dive into anime, arcades, and electronics shops",
     "town": "Tokyo",
@@ -1127,7 +1123,6 @@ window.PLACES = [
     "tips": "Closed Mondays, and also 28 Dec 2026 through 1 Jan 2027. It is a city zoo, not a wild enclosure. Ueno Park is a major cherry blossom spot in late March.",
     "reels": [
       "https://www.instagram.com/reel/Dey-gQCPP_o/",
-      "https://www.instagram.com/reel/DbD3V9LNOV2/",
       "https://www.instagram.com/reel/DT-rSuACCTr/"
     ],
     "headline": "See giant pandas at Tokyo's oldest zoo",
@@ -1192,7 +1187,6 @@ window.PLACES = [
     "cost": "That programme: a full seat is ¥5,000–¥20,000. A single act on the 4th floor is ¥1,800 or ¥2,100, plus a ¥110 fee.",
     "tips": "Single-act tickets go on sale at noon the day before, at the left-hand door. You stay on the 4th floor.",
     "reels": [
-      "https://www.instagram.com/reel/DZjCaH4th_E/",
       "https://www.instagram.com/reel/DYJ28tOgfRk/",
       "https://www.instagram.com/reel/DTz33W3j6J2/"
     ],
@@ -1373,8 +1367,7 @@ window.PLACES = [
     "tips": "The keep is closed 28 Dec–1 Jan, then 9:00–18:00. Bags are held for ¥100. Busy in cherry-blossom season, and late March to early April is peak bloom in Osaka.",
     "reels": [
       "https://www.instagram.com/reel/DgTf-FABpom/",
-      "https://www.instagram.com/reel/DVJYfAxjbJi/",
-      "https://www.instagram.com/reel/DWpzgJEESLG/"
+      "https://www.instagram.com/reel/DVJYfAxjbJi/"
     ],
     "headline": "Walk castle park lawns and climb the keep",
     "town": "Osaka",
@@ -1528,9 +1521,7 @@ window.PLACES = [
     "cost": "No admission figure was published for the park. The cable says a child pays half the adult fare, without printing the adult fare.",
     "tips": "The pin is the Ikoma ridge above Hiraoka. Treat the cable price as something to check at the station. Clear days give views over the Osaka plain.",
     "reels": [
-      "https://www.instagram.com/reel/DapwMs8PLpn/",
-      "https://www.instagram.com/reel/DXl4kECEYyU/",
-      "https://www.instagram.com/reel/DO0Tkb6k3PP/"
+      "https://www.instagram.com/reel/DapwMs8PLpn/"
     ],
     "headline": "Hike gentle hills with views east of Osaka",
     "town": "Ikoma",
@@ -1573,8 +1564,7 @@ window.PLACES = [
     "tips": "Weekdays are quieter. The houses are still lived in. Many cafes open late morning.",
     "reels": [
       "https://www.instagram.com/reel/DeIjgk4hIAt/",
-      "https://www.instagram.com/reel/DWLe7YCk67X/",
-      "https://www.instagram.com/reel/DSAU_f9Exy4/"
+      "https://www.instagram.com/reel/DWLe7YCk67X/"
     ],
     "headline": "Explore cafés in pre-war wooden lanes",
     "town": "Osaka",
@@ -1931,7 +1921,6 @@ window.PLACES = [
     "tips": "A clear day is the point. Sunset shows the city lights coming on. On the 15th, visitors 65 and older pay ¥1,000 at the counter.",
     "reels": [
       "https://www.instagram.com/reel/DfHg4TRxNcC/",
-      "https://www.instagram.com/reel/DS9uJu7kkAX/",
       "https://www.instagram.com/reel/DSDHR1rkoOH/"
     ],
     "headline": "See all of Osaka from its tallest tower",
@@ -2152,7 +2141,6 @@ window.PLACES = [
     "tips": "A compact nature and temple combination. Quieter than Miyajima, and easy to reach by JR from central Hiroshima.",
     "reels": [
       "https://www.instagram.com/reel/DYcBEHUvvZI/",
-      "https://www.instagram.com/reel/DXJrpKrgVXM/",
       "https://www.instagram.com/reel/DSR1nekEu0_/"
     ],
     "headline": "Visit a quiet temple beside three waterfalls",
@@ -2513,7 +2501,6 @@ window.PLACES = [
     "tips": "A practical base for the monkeys. Late March is the end of the snow season, so the monkeys may still be bathing.",
     "reels": [
       "https://www.instagram.com/reel/DZACWIOTc18/",
-      "https://www.instagram.com/reel/DTNJD3OD6M8/",
       "https://www.instagram.com/reel/DRg09yXD2Rz/"
     ],
     "headline": "Stay in the onsen town by snow monkeys",
@@ -2580,7 +2567,6 @@ window.PLACES = [
     "tips": "One of the strongest nature days in this zone. Book peak dates early. The valley opens in mid-April, so it is closed for a late-March trip. The pin is Kappa Bridge.",
     "reels": [
       "https://www.instagram.com/reel/DaPHFABJ3mB/",
-      "https://www.instagram.com/reel/DXi8Z3zE28J/",
       "https://www.instagram.com/reel/DXoUGaMv_QN/"
     ],
     "headline": "Walk a pristine alpine valley beside clear rivers",
@@ -2759,7 +2745,6 @@ window.PLACES = [
     "cost": "Adult e-ticket ¥1,200, timed. A paper ticket at the door is ¥1,300. Elementary and junior high ¥400.",
     "tips": "The keep stairs are steep and narrow. Combine it with Nakamachi and Nawate for a fuller visit. Book the e-ticket for busy days.",
     "reels": [
-      "https://www.instagram.com/reel/DU9N7rSDVQ2/",
       "https://www.instagram.com/reel/DUDKmXQko8-/",
       "https://www.instagram.com/reel/DTZU_Crj8Wy/"
     ],
@@ -2870,7 +2855,6 @@ window.PLACES = [
     "cost": "Whale boat round trip, adult ¥3,000. A water taxi for up to 5 adults is ¥17,500.",
     "tips": "Further than Matsushima. Give it its own day. Check the boat timetable and weather before going, as sailings are limited.",
     "reels": [
-      "https://www.instagram.com/reel/DdcydobyRuP/",
       "https://www.instagram.com/reel/DYtGaSmT08B/",
       "https://www.instagram.com/reel/DPQkqLOjh6K/"
     ],
@@ -2938,7 +2922,6 @@ window.PLACES = [
     "tips": "Green space without leaving the city. Sendai's cherry blossoms usually arrive in early April, later than Tokyo. The pin is Jozenji-dori.",
     "reels": [
       "https://www.instagram.com/reel/DYeJHCRxa1S/",
-      "https://www.instagram.com/reel/DWvmMZ7JgfO/",
       "https://www.instagram.com/reel/DVku0RgkfGv/"
     ],
     "headline": "Stroll tree-lined boulevards and the riverbank",
@@ -2961,8 +2944,7 @@ window.PLACES = [
     "tips": "Go early. It is a market, not a tourist food hall. Bring cash.",
     "reels": [
       "https://www.instagram.com/reel/DREpOA6jx_h/",
-      "https://www.instagram.com/reel/DQQ50_fkmQh/",
-      "https://www.instagram.com/reel/DMyx36rTZB-/"
+      "https://www.instagram.com/reel/DQQ50_fkmQh/"
     ],
     "headline": "Shop a morning market near Sendai Station",
     "town": "Sendai",
@@ -3318,7 +3300,6 @@ window.PLACES = [
     "cost": "Tastings run from free to about ¥1,000. A tour costs more, and the price depends on the brewery.",
     "tips": "Easy from Kyoto Station. Many small breweries take walk-ins. The pin is Fushimi, not one brewery.",
     "reels": [
-      "https://www.instagram.com/reel/DVskxGjCDis/",
       "https://www.instagram.com/reel/DWDA35_kzAw/",
       "https://www.instagram.com/reel/DQKvEiVDR1M/"
     ],
@@ -3573,8 +3554,7 @@ window.PLACES = [
     "tips": "Easy to combine with Toshogu. Late March can still be wintry around Lake Chuzenji. The pin is Kegon Falls.",
     "reels": [
       "https://www.instagram.com/reel/DeLeuahjsZq/",
-      "https://www.instagram.com/reel/DVRsYzRk9pC/",
-      "https://www.instagram.com/reel/DQGrq3iExVk/"
+      "https://www.instagram.com/reel/DVRsYzRk9pC/"
     ],
     "headline": "See Kegon Falls and Nikko's mountain trails",
     "hero": "thumbs/hero-nikko-trails.jpg",
@@ -3947,8 +3927,7 @@ window.PLACES = [
     "tips": "Confirm the shop still rents before you plan the day. Late March can be cool and windy by the lake. The pin is Otsu, on the Lake Biwa route, one example.",
     "reels": [
       "https://www.instagram.com/reel/DYGk0D6Sx4n/",
-      "https://www.instagram.com/reel/DYJKVF-CLwK/",
-      "https://www.instagram.com/reel/DWG5B5JARCn/"
+      "https://www.instagram.com/reel/DYJKVF-CLwK/"
     ],
     "headline": "Cycle the scenic shores of Lake Biwa",
     "hero": "thumbs/hero-cycling.jpg",
