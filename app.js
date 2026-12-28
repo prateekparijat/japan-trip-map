@@ -126,7 +126,8 @@
     itineraryRequest: null,
     itinerariesUpdatedAt: null,
     itineraryOption: 0,
-    itinMapRoute: null          // null | { optionIdx, dayNum, label, stops }
+    itinMapRoute: null,         // null | { optionIdx, dayNum, label, stops }
+    bloomMode: false            // Sakura Blooming Calendar layer on the map
   };
 
   function loadPlan() {
@@ -534,7 +535,7 @@
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>';
 
   function assignmentLabel(asgn) {
-    if (!asgn || asgn.type === "none") return "My Plan";
+    if (!asgn || asgn.type === "none") return "Shortlist";
     return asgn.type === "day" ? "Day " + asgn.day : "Shortlist";
   }
 
@@ -630,6 +631,105 @@
   const dayRouteLayer = L.layerGroup().addTo(map);
   const markers = new Map();
 
+
+  // ---- Sakura Blooming Calendar (late March – early April 2027) ----
+  const BLOOM_STAGES = {
+    peak: { icon: "🌸", label: "Peak Bloom", window: "Late Mar–Early Apr", color: "#e0457b" },
+    opening: { icon: "🌷", label: "Opening / Early Bloom", window: "Early Apr", color: "#f08fb0" },
+    pre: { icon: "🏔", label: "Pre-Bloom / Spring Snow", window: "Mid–Late Apr bloom", color: "#5b8fd6" }
+  };
+
+  function bloomStageOf(place) {
+    if (!place) return "peak";
+    const town = String(place.town || "");
+    const zone = String(place.zone || "");
+    const id = String(place.id || "");
+    const text = (id + " " + String(place.name || "") + " " + town).toLowerCase();
+    if (id === "fuji-summit") return "pre";
+    if (/kanazawa|takayama/.test(text) && /kanazawa/.test(text)) return "opening";
+    if (town === "Hakone" || town === "Kawaguchiko" || zone === "Fuji") return "opening";
+    if (/takayama|shirakawa|nakasendo|tsumago|magome|kiso/.test(text)) return /takayama/.test(text) ? "pre" : "pre";
+    if (["Nagano", "Gunma", "Gifu", "Miyagi", "Hokkaido", "Nikko", "Tochigi"].includes(zone)) return "pre";
+    if (town === "Koyasan" || town === "Sandankyo" || town === "Okutama" || town === "Hinohara") return "pre";
+    return "peak";
+  }
+
+  function bloomIsAlps(place) {
+    const text = (String(place.id || "") + " " + String(place.name || "") + " " + String(place.town || "") + " " + String(place.zone || "")).toLowerCase();
+    return /shirakawa|takayama|nakasendo|tsumago|magome|kiso|nagano|matsumoto|alps|hakuba|kamikochi|gifu/.test(text);
+  }
+
+  function parseTripDate(raw) {
+    const m = String(raw || "").match(/(\d{1,2})\s+(Mar|Apr)/i);
+    if (!m) return null;
+    return { day: Number(m[1]), month: m[2].toLowerCase() === "mar" ? 3 : 4 };
+  }
+
+  function shortTripDate(raw) {
+    const d = parseTripDate(raw);
+    if (!d) return "";
+    return (d.month === 3 ? "Mar " : "Apr ") + d.day;
+  }
+
+  // Expected status on the visit date (falls back to late March when no date).
+  function bloomStatusText(place, dateRaw) {
+    const stage = bloomStageOf(place);
+    const d = parseTripDate(dateRaw) || { day: 28, month: 3 };
+    const md = d.month * 100 + d.day;
+    if (stage === "peak") {
+      if (md <= 328) return "🌸 Opening → Peak Bloom";
+      if (md <= 406) return "🌸 Peak Bloom";
+      return "🌸 Peak → Late Bloom";
+    }
+    if (stage === "opening") {
+      if (md <= 331) return "🌷 Buds Opening → Early Bloom";
+      return "🌷 Opening / Early Bloom";
+    }
+    const tail = bloomIsAlps(place) ? "Crisp Alps" : "Spring Snow";
+    if (md >= 410) return "🏔 Early Bloom / " + tail;
+    return "🏔 Pre-Bloom / " + tail;
+  }
+
+  function bloomActive() {
+    return !!state.bloomMode || !!(state.itinMapRoute && state.itinMapRoute.stops && state.itinMapRoute.stops.length);
+  }
+
+  function bloomRingClass(place) {
+    return bloomActive() ? " bloom-ring bloom-ring--" + bloomStageOf(place) : "";
+  }
+
+  function bloomBadgeHtml(place) {
+    if (!bloomActive()) return "";
+    return '<span class="bloom-badge bloom-badge--' + bloomStageOf(place) + '" aria-hidden="true">' + BLOOM_STAGES[bloomStageOf(place)].icon + "</span>";
+  }
+
+  function routeStopBloomTip(stop, idx) {
+    const dayBit = stop.routeDay ? "Day " + stop.routeDay + (stop.routeDate ? " (" + shortTripDate(stop.routeDate) + ")" : "") + " · " : "";
+    return "<strong>" + (idx + 1) + ". " + escapeHtml(stop.name || "Stop") + "</strong><br>" + escapeHtml(dayBit) + bloomStatusText(stop, stop.routeDate);
+  }
+
+  let bloomLegendCollapsed = true;
+  function renderBloomLegend() {
+    const box = document.getElementById("bloom-legend");
+    if (!box) return;
+    const show = bloomActive();
+    box.hidden = !show;
+    if (!show) return;
+    box.classList.toggle("is-collapsed", bloomLegendCollapsed);
+    const body = box.querySelector(".bloom-legend-body");
+    const toggle = box.querySelector(".bloom-legend-toggle");
+    toggle.setAttribute("aria-expanded", bloomLegendCollapsed ? "false" : "true");
+    if (body.childElementCount) return;
+    body.innerHTML = ["peak", "opening", "pre"].map((k) => {
+      const st = BLOOM_STAGES[k];
+      return '<div class="bloom-legend-row"><span class="bloom-legend-dot bloom-ring--' + k + '">' + st.icon + '</span><span><strong>' + st.label + '</strong> <em>(' + st.window + ')</em><br><span class="bloom-legend-places">' +
+        (k === "peak" ? "Tokyo, Yokohama, Kamakura, Kyoto, Osaka, Nara, Himeji, Hiroshima/Setouchi, Fukuoka, Kyushu"
+          : k === "opening" ? "Kanazawa, Hakone, Fuji Five Lakes, Izu, Nagoya/Gifu lowlands"
+          : "Nakasendo (Kiso Valley), Takayama, Shirakawa-go, Nagano/Shima Onsen, Tohoku, Hokkaido") +
+        "</span></span></div>";
+    }).join("");
+  }
+
   function buildMarkerIcon(place, dayOrderIndex) {
     const color = COLORS[place.zone] || "#5b564e";
     const isSelected = state.selectedId === place.id;
@@ -637,7 +737,7 @@
     if (typeof dayOrderIndex === "number") {
       return L.divIcon({
         className: "",
-        html: '<div class="map-pin map-pin--day-order' + (isSelected ? " map-pin--selected" : "") + '">' + (dayOrderIndex + 1) + "</div>",
+        html: '<div class="map-pin map-pin--day-order' + (isSelected ? " map-pin--selected" : "") + bloomRingClass(place) + '">' + (dayOrderIndex + 1) + bloomBadgeHtml(place) + "</div>",
         iconSize: [30, 30],
         iconAnchor: [15, 15]
       });
@@ -647,7 +747,7 @@
     if (asgn.type === "day") {
       return L.divIcon({
         className: "",
-        html: '<div class="map-pin map-pin--planned' + (isSelected ? " map-pin--selected" : "") + '" style="background:' + color + '">D' + asgn.day + "</div>",
+        html: '<div class="map-pin map-pin--planned' + (isSelected ? " map-pin--selected" : "") + bloomRingClass(place) + '" style="background:' + color + '">D' + asgn.day + bloomBadgeHtml(place) + "</div>",
         iconSize: [28, 28],
         iconAnchor: [14, 14]
       });
@@ -655,7 +755,7 @@
     if (asgn.type === "shortlist") {
       return L.divIcon({
         className: "",
-        html: '<div class="map-pin map-pin--planned' + (isSelected ? " map-pin--selected" : "") + '" style="background:' + color + '"><span class="map-pin-star">&#9733;</span></div>',
+        html: '<div class="map-pin map-pin--planned' + (isSelected ? " map-pin--selected" : "") + bloomRingClass(place) + '" style="background:' + color + '"><span class="map-pin-star">&#9733;</span>' + bloomBadgeHtml(place) + "</div>",
         iconSize: [28, 28],
         iconAnchor: [14, 14]
       });
@@ -663,7 +763,7 @@
 
     return L.divIcon({
       className: "",
-      html: '<div class="map-pin' + (isSelected ? " map-pin--selected" : "") + '" style="background:' + color + '"></div>',
+      html: '<div class="map-pin' + (isSelected ? " map-pin--selected" : "") + bloomRingClass(place) + '" style="background:' + color + '">' + bloomBadgeHtml(place) + "</div>",
       iconSize: [24, 24],
       iconAnchor: [12, 12]
     });
@@ -699,7 +799,7 @@
     const isSelected = stop.id && state.selectedId === stop.id;
     return L.divIcon({
       className: "",
-      html: '<div class="map-pin map-pin--itin-route' + (isSelected ? " map-pin--selected" : "") + '">' + (orderIdx + 1) + "</div>",
+      html: '<div class="map-pin map-pin--itin-route' + (isSelected ? " map-pin--selected" : "") + bloomRingClass(stop) + '">' + (orderIdx + 1) + bloomBadgeHtml(stop) + "</div>",
       iconSize: [30, 30],
       iconAnchor: [15, 15]
     });
@@ -721,6 +821,7 @@
           title: (idx + 1) + ". " + (stop.name || "Stop"),
           zIndexOffset: 500 + idx
         });
+        m.bindTooltip(routeStopBloomTip(stop, idx), { direction: "top", offset: [0, -14], className: "bloom-tip", opacity: 0.97 });
         if (stop.id && placeById.has(stop.id)) {
           m.on("click", () => openPlaceDetail(stop.id, true));
         }
@@ -741,15 +842,18 @@
       }
       el.dayFocusBanner.hidden = false;
       el.dayFocusBanner.classList.add("is-itin-route");
-      el.dayFocusText.textContent = "Showing " + route.label + " · " + route.stops.length + (route.stops.length === 1 ? " stop" : " stops");
+      el.dayFocusText.textContent = route.label.replace(" · Full Route", "") + " · " + route.stops.length + (route.stops.length === 1 ? " stop" : " stops");
       el.dayFocusClear.textContent = "× Clear route";
+      renderItinRouteSwitch(route);
       el.mapCountPill.textContent = route.stops.length + (route.stops.length === 1 ? " route stop" : " route stops");
       el.fabPlanToggle.classList.remove("is-active");
       el.fabPlanToggle.setAttribute("aria-pressed", "false");
+      renderBloomLegend();
       return;
     }
 
     el.dayFocusBanner.classList.remove("is-itin-route");
+    renderItinRouteSwitch(null);
     el.dayFocusClear.textContent = "Show all";
 
     if (typeof state.dayFocus === "number") {
@@ -774,7 +878,7 @@
       list.forEach((place) => {
         const m = markers.get(place.id);
         m.setIcon(buildMarkerIcon(place));
-        clusterGroup.addLayer(m);
+        (state.bloomMode ? dayRouteLayer : clusterGroup).addLayer(m);
       });
       el.dayFocusBanner.hidden = false;
       el.dayFocusText.textContent = "Shortlist · " + list.length + (list.length === 1 ? " place" : " places");
@@ -782,7 +886,7 @@
       list.forEach((place) => {
         const m = markers.get(place.id);
         m.setIcon(buildMarkerIcon(place));
-        clusterGroup.addLayer(m);
+        (state.bloomMode ? dayRouteLayer : clusterGroup).addLayer(m);
       });
       if (state.kind !== "all") {
         el.dayFocusBanner.hidden = false;
@@ -806,10 +910,139 @@
     const fabLabel = el.fabPlanToggle.querySelector("span");
     if (fabLabel) fabLabel.textContent = selOnly ? "Showing Selections · Show All" : "Selections (" + selCount + ")";
     el.fabPlanToggle.setAttribute("aria-label", selOnly ? "Showing only my selections. Show all places" : "Show my " + selCount + " selections on the map");
+    renderBloomLegend();
+  }
+
+
+  // ---- Itinerary route quick access (map chips, banner switcher, card/sub-tab buttons) ----
+  function optionRouteName(opt, i) {
+    const t = textOf(opt && (opt.title || opt.theme || opt.shortLabel));
+    return "Option " + (i + 1) + (t ? " · " + t : "");
+  }
+
+  function clearItinRoute() {
+    state.itinMapRoute = null;
+    renderMapAreaPills();
+    renderMap();
+    fitMapToPlaces(getFilteredMapPlaces());
+    renderPlan();
+  }
+
+  // Plot an option's full route. With toggle=true, tapping the option that is
+  // already fully on the map clears it again.
+  function showOptionRoute(i, toggle) {
+    const opt = state.itineraries[i];
+    if (!opt) return;
+    if (toggle && isItinRouteActive(i, null)) {
+      clearItinRoute();
+      return;
+    }
+    const stops = getOptionRouteStops(opt);
+    if (!stops.length) {
+      showToast("No mappable coordinates for this option yet");
+      return;
+    }
+    state.itineraryOption = i;
+    state.dayFocus = null;
+    state.itinMapRoute = {
+      optionIdx: i,
+      dayNum: null,
+      label: "Option " + (i + 1) + " · Full Route",
+      stops: stops
+    };
+    if (!isDesktop() && state.tab !== "map") setTab("map");
+    renderMapAreaPills();
+    renderMap();
+    renderPlan();
+    setTimeout(() => {
+      map.invalidateSize();
+      fitMapToPlaces(stops);
+    }, isDesktop() ? 20 : 120);
+  }
+
+  function appendItineraryRouteChips() {
+    const list = Array.isArray(state.itineraries) ? state.itineraries : [];
+    if (!list.length) return;
+    list.forEach((opt, i) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const active = isItinRouteActive(i, null) || (!!state.itinMapRoute && state.itinMapRoute.optionIdx === i);
+      chip.className = "area-pill area-pill--itin-route" + (active ? " is-active" : "");
+      chip.dataset.itinRouteChip = String(i);
+      chip.setAttribute("aria-pressed", active ? "true" : "false");
+      const name = optionRouteName(opt, i);
+      chip.title = name + (active ? " — tap to clear route" : " — show route on map");
+      chip.setAttribute("aria-label", name + (active ? ". Showing on map, tap to clear" : ". Show route on map"));
+      const icon = document.createElement("span");
+      icon.className = "pill-route-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.textContent = "🗺";
+      const lbl = document.createElement("span");
+      lbl.textContent = "Opt " + (i + 1);
+      chip.append(icon, lbl);
+      chip.addEventListener("click", () => showOptionRoute(i, true));
+      el.mapAreaPills.appendChild(chip);
+    });
+  }
+
+  function appendBloomPill() {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "map-bloom-pill";
+    btn.className = "area-pill area-pill--bloom" + (state.bloomMode ? " is-active" : "");
+    btn.setAttribute("aria-pressed", state.bloomMode ? "true" : "false");
+    btn.title = "Sakura Blooming Calendar · late March – early April";
+    btn.setAttribute("aria-label", state.bloomMode ? "Hide sakura bloom stages" : "Show sakura bloom stages for late March to early April");
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "🌸";
+    const lbl = document.createElement("span");
+    lbl.textContent = "Bloom";
+    btn.append(icon, lbl);
+    btn.addEventListener("click", () => {
+      state.bloomMode = !state.bloomMode;
+      
+      renderMapAreaPills();
+      renderMap();
+    });
+    el.mapAreaPills.appendChild(btn);
+  }
+
+  function renderItinRouteSwitch(route) {
+    let sw = document.getElementById("itin-route-switch");
+    const list = Array.isArray(state.itineraries) ? state.itineraries : [];
+    if (!route || list.length < 2) {
+      if (sw) sw.remove();
+      return;
+    }
+    if (!sw) {
+      sw = document.createElement("div");
+      sw.id = "itin-route-switch";
+      sw.className = "itin-route-switch";
+      sw.setAttribute("role", "group");
+      sw.setAttribute("aria-label", "Switch itinerary route");
+      el.dayFocusText.insertAdjacentElement("afterend", sw);
+    }
+    sw.innerHTML = "";
+    list.forEach((opt, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "itin-route-switch-btn";
+      b.dataset.itinRouteSwitch = String(i);
+      const on = route.optionIdx === i;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.title = optionRouteName(opt, i);
+      b.setAttribute("aria-label", "Show " + optionRouteName(opt, i) + " on map");
+      b.textContent = String(i + 1);
+      b.addEventListener("click", () => { if (!on || route.dayNum !== null) showOptionRoute(i, false); });
+      sw.appendChild(b);
+    });
   }
 
   function renderMapAreaPills() {
+    const pillsScroll = el.mapAreaPills.scrollLeft;
     el.mapAreaPills.innerHTML = "";
+    queueMicrotask(() => { el.mapAreaPills.scrollLeft = pillsScroll; });
     const counts = { all: PLACES.length };
     for (const a of AREAS) {
       counts[a.id] = PLACES.filter((p) => a.zones.includes(p.zone)).length;
@@ -838,10 +1071,12 @@
         btn.append(star, sl, sc);
         btn.addEventListener("click", toggleSelectionsOnMap);
         el.mapAreaPills.appendChild(btn);
+        appendItineraryRouteChips();
+        appendBloomPill();
         continue;
       }
       btn.className = "area-pill";
-      btn.setAttribute("aria-pressed", state.area === item.id && state.dayFocus === null && !selOnly ? "true" : "false");
+      btn.setAttribute("aria-pressed", state.area === item.id && state.dayFocus === null && !selOnly && !state.itinMapRoute ? "true" : "false");
 
       if (item.color) {
         const dot = document.createElement("span");
@@ -983,7 +1218,7 @@
       rm.type = "button";
       rm.className = "card-remove-btn";
       rm.setAttribute("aria-label", "Remove " + placeTitle(place) + " from " + assignmentLabel(asgn));
-      rm.title = "Remove from plan";
+      rm.title = "Remove from Shortlist";
       rm.innerHTML = "&#10005;";
       rm.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -1211,7 +1446,7 @@
         imgsHtml +
         '<div class="region-mosaic-scrim">' +
         '<span class="region-count-pill"><span class="zone-dot" style="background:' + area.color + '"></span>' + areaPlaces.length + " places</span>" +
-        (savedCount > 0 ? '<span class="region-saved-pill">' + savedCount + " in plan</span>" : "") +
+        (savedCount > 0 ? '<span class="region-saved-pill">' + savedCount + " in Shortlist</span>" : "") +
         "</div></div>" +
         '<div class="region-card-body">' +
         '<div class="region-card-head">' +
@@ -1424,7 +1659,7 @@
         '<div class="exp-card-body">' +
         '<h2 class="exp-card-title">' + escapeHtml(meta.name) + "</h2>" +
         '<p class="exp-card-cities">' + escapeHtml(topCities.join(", ")) + "</p>" +
-        (savedCount > 0 ? '<div class="exp-card-saved">' + savedCount + " in My Plan</div>" : "") +
+        (savedCount > 0 ? '<div class="exp-card-saved">' + savedCount + " in Shortlist</div>" : "") +
         "</div>";
 
       card.addEventListener("click", () => {
@@ -1533,7 +1768,7 @@
       const empty = document.createElement("div");
       empty.className = "empty-state";
       empty.innerHTML =
-        "<h3>Your itinerary is empty</h3>" +
+        "<h3>Your Shortlist is empty</h3>" +
         "<p>Browse by Locations, Experiences, or Map to save spots to your Shortlist or assign them to Day 1–14.</p>" +
         '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">' +
         '<button type="button" class="btn-primary" id="empty-loc-btn">Browse Locations</button>' +
@@ -1694,7 +1929,7 @@
             return;
           }
           assignPlace(place.id, moveSel.value);
-          showToast("Updated plan");
+          showToast("Updated Shortlist");
         });
 
         const controls = document.createElement("div");
@@ -1761,7 +1996,7 @@
     const asgnVal = asgn.type === "day" ? "day:" + asgn.day : asgn.type === "shortlist" ? "shortlist" : "none";
     const selectClass = asgn.type === "day" ? "" : asgn.type === "shortlist" ? " is-shortlist" : " is-unassigned";
 
-    let dayOptions = '<option value="none"' + (asgnVal === "none" ? " selected" : "") + ">" + (asgn.type === "none" ? "+ Add to My Plan" : "Remove from plan") + "</option>";
+    let dayOptions = '<option value="none"' + (asgnVal === "none" ? " selected" : "") + ">" + (asgn.type === "none" ? "+ Add to Shortlist" : "Remove from Shortlist") + "</option>";
     dayOptions += '<option value="shortlist"' + (asgnVal === "shortlist" ? " selected" : "") + ">&#9733; Shortlist</option>";
     for (let d = 1; d <= state.plan.dayCount; d++) {
       const val = "day:" + d;
@@ -2029,7 +2264,7 @@
     planWrap.className = "chip-wrap";
     for (const [val, lbl] of [
       ["all", "All"],
-      ["planned", "In My Plan"],
+      ["planned", "In Shortlist"],
       ["shortlist", "Shortlisted"],
       ["unplanned", "Not yet planned"]
     ]) {
@@ -2198,9 +2433,9 @@
 
   function updatePlanPaneChrome() {
     const itin = showingItineraries();
-    if (el.planPaneTitle) el.planPaneTitle.textContent = itin ? "Itineraries" : "My Plan";
+    if (el.planPaneTitle) el.planPaneTitle.textContent = itin ? "Itineraries" : "Shortlist";
     if (el.planActionsRow) el.planActionsRow.hidden = itin;
-    el.planPane.setAttribute("aria-label", itin ? "Itinerary options" : "My itinerary plan");
+    el.planPane.setAttribute("aria-label", itin ? "Itinerary options" : "Your Shortlist");
   }
 
   function applyLayout() {
@@ -2553,6 +2788,7 @@
     state.dayFocus = null;
     state.kind = "all";
     updateAll();
+    renderMapAreaPills();
     fitMapToPlaces(getFilteredMapPlaces());
     if (wasItin) renderPlan();
   });
@@ -2564,6 +2800,14 @@
     }
     fitMapToPlaces(getFilteredMapPlaces());
   });
+
+  const bloomLegendToggle = document.querySelector("#bloom-legend .bloom-legend-toggle");
+  if (bloomLegendToggle) {
+    bloomLegendToggle.addEventListener("click", () => {
+      bloomLegendCollapsed = !bloomLegendCollapsed;
+      renderBloomLegend();
+    });
+  }
 
   el.fabPlanToggle.addEventListener("click", toggleSelectionsOnMap);
 
@@ -2582,7 +2826,7 @@
   el.planCopyBtn.addEventListener("click", async () => {
     const stats = getPlanStats();
     if (stats.total === 0) {
-      showToast("Add places to your plan first");
+      showToast("Add places to your Shortlist first");
       return;
     }
     try {
@@ -2596,7 +2840,7 @@
   el.planExportBtn.addEventListener("click", () => {
     const stats = getPlanStats();
     if (stats.total === 0) {
-      showToast("Add places to your plan first");
+      showToast("Add places to your Shortlist first");
       return;
     }
     const blob = new Blob([JSON.stringify(state.plan, null, 2)], { type: "application/json" });
@@ -3314,7 +3558,7 @@
 
   function syncPillLabel() {
     if (!sync.enabled) return "Local only · connect Drive sync to share across devices";
-    if (sync.status === "connecting") return "Connecting to shared plan…";
+    if (sync.status === "connecting") return "Connecting to shared Shortlist…";
     if (sync.status === "error") return "Sync issue · showing last saved copy";
     if (sync.inFlight > 0) return "Syncing…";
     return "Synced · Live";
@@ -3382,6 +3626,7 @@
         if (state.itineraryOption >= state.itineraries.length) state.itineraryOption = 0;
         changedItin = true;
         cacheItineraries();
+        renderMapAreaPills();
       }
     }
 
@@ -3649,6 +3894,13 @@
     return null;
   }
 
+  function withRouteDay(p, day) {
+    return Object.assign({}, p, {
+      routeDay: day && day.day !== undefined ? day.day : null,
+      routeDate: day && day.date ? day.date : null
+    });
+  }
+
   function getDayRouteStops(day) {
     const out = [];
     const seen = new Set();
@@ -3658,7 +3910,7 @@
       const key = p.id || (p.lat.toFixed(4) + "," + p.lng.toFixed(4));
       if (seen.has(key)) continue;
       seen.add(key);
-      out.push(p);
+      out.push(withRouteDay(p, day));
     }
     return out;
   }
@@ -3690,6 +3942,7 @@
     }
     if (isItinRouteActive(optionIdx, dayNum)) {
       state.itinMapRoute = null;
+      renderMapAreaPills();
       renderMap();
       fitMapToPlaces(getFilteredMapPlaces());
       renderPlan();
@@ -3705,6 +3958,7 @@
     if (!isDesktop()) {
       setTab("map");
     }
+    renderMapAreaPills();
     renderMap();
     renderPlan();
     setTimeout(() => {
@@ -3883,8 +4137,8 @@
 
     list.forEach((opt, i) => {
       const active = i === state.itineraryOption;
-      const btn = document.createElement("button");
-      btn.type = "button";
+      const btn = document.createElement("div");
+      btn.tabIndex = 0;
       btn.className = "itin-compare-card" + (active ? " is-active" : "");
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -3905,11 +4159,36 @@
         (budget ? '<div class="itin-compare-budget">' + escapeHtml(budget) + "</div>" : "") +
         (highlight ? '<div class="itin-compare-hi">' + escapeHtml(highlight) + "</div>" : "");
 
-      btn.addEventListener("click", () => {
+      const selectThis = () => {
         if (state.itineraryOption === i) return;
         state.itineraryOption = i;
         renderPlan();
+      };
+      btn.addEventListener("click", selectThis);
+      btn.addEventListener("keydown", (e) => {
+        if (e.target !== btn) return;
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectThis(); }
       });
+
+      if (getOptionRouteStops(opt).length) {
+        const onMap = isItinRouteActive(i, null);
+        const mapBtn = document.createElement("button");
+        mapBtn.type = "button";
+        mapBtn.className = "itin-compare-map-btn" + (onMap ? " is-active" : "");
+        mapBtn.dataset.itinCardMap = String(i);
+        mapBtn.setAttribute("aria-pressed", onMap ? "true" : "false");
+        mapBtn.setAttribute("aria-label", (onMap ? "Option " + (i + 1) + " route is on the map. Tap to clear" : "Show Option " + (i + 1) + " route on the map"));
+        mapBtn.title = optionRouteName(opt, i);
+        mapBtn.innerHTML = onMap
+          ? '<span aria-hidden="true">✓</span><span>On Map</span>'
+          : '<span aria-hidden="true">🗺</span><span>Map</span>';
+        mapBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          showOptionRoute(i, true);
+        });
+        btn.appendChild(mapBtn);
+      }
       strip.appendChild(btn);
     });
 
@@ -4113,6 +4392,25 @@
       });
       subtabs.appendChild(b);
     });
+
+    const subRouteStops = getOptionRouteStops(opt);
+    if (subRouteStops.length) {
+      const subActive = isItinRouteActive(idx, null);
+      const subMap = document.createElement("button");
+      subMap.type = "button";
+      subMap.className = "itin-subtab-map-btn" + (subActive ? " is-active" : "");
+      subMap.id = "itin-subtab-map";
+      subMap.setAttribute("aria-pressed", subActive ? "true" : "false");
+      subMap.setAttribute("aria-label", subActive ? "Option " + (idx + 1) + " route is on the map. Tap to clear" : "View Option " + (idx + 1) + " route on the map");
+      subMap.innerHTML = subActive
+        ? '<span aria-hidden="true">✓</span><span>On Map</span>'
+        : '<span aria-hidden="true">🗺</span><span>Map</span>';
+      subMap.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showOptionRoute(idx, true);
+      });
+      subtabs.appendChild(subMap);
+    }
     card.appendChild(subtabs);
 
     // Sub-tab Body
