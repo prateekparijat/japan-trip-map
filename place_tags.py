@@ -187,6 +187,7 @@ TAGS = {
     "kamakura": ("Kamakura", ["Nature", "Culture", "Sights", "Getting around"]),
     "kamakura-streets": ("Kamakura", ["Local life", "Shopping", "Food"]),
     "shirakawa-go": ("Shirakawa-go", ["Culture", "Nature", "Sights"]),
+    "shima-onsen": ("Shima Onsen", ["Stays", "Local life", "Nature", "Culture"]),
     "kumano-kodo": ("Kumano", ["Nature", "Culture"]),
     "koyasan": ("Koyasan", ["Stays", "Culture"]),
     "himeji": ("Himeji", ["Culture", "Sights"]),

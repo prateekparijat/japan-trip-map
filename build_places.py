@@ -985,6 +985,13 @@ add("shirakawa-go","Gifu","Shirakawa-go and Gokayama",36.2576,136.9062,"exact",
 "https://www.instagram.com/reel/DYozlnStOG7/",
 "https://www.instagram.com/reel/DUSDQUaEuvS/",
 "https://www.instagram.com/reel/DTbsf5BEix_/"])
+add("shima-onsen","Gunma","Shima Onsen",36.6864,138.7738,"exact",
+"A retro mountain hot-spring town in Gunma, known for the historic Sekizenkan ryokan and its red bridge.",
+"Overnight is best. From Tokyo, allow about 3 hours each way via Nakanojo Station and a local bus.","Walking the town is free. Sekizenkan day bath (Genroku-no-yu) adult ¥1,500.",
+"The pin is Sekizenkan.",
+[
+"https://www.youtube.com/watch?v=nzhVyFZwVCk",
+"https://www.youtube.com/watch?v=BGJKRYsUIfQ"])
 add("kumano-kodo","Wakayama","Kumano Kodo",33.8404,135.7736,"exact",
 "Pilgrimage trails on the Kii Peninsula. Nakahechi is the usual route, and shorter sections work as a day hike.",
 "Half a day to several days.","The trail is free. Buses and lodgings vary.",
