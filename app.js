@@ -774,7 +774,7 @@
 
     const tags = document.createElement("div");
     tags.className = "card-tags";
-    for (const t of (place.types || []).slice(0, 2)) {
+    for (const t of (place.types || [])) {
       const chip = document.createElement("span");
       chip.className = "tag-chip";
       chip.textContent = t;
@@ -1588,13 +1588,13 @@
         const code = reelCode(url);
         const hasThumb = code && AVAILABLE_THUMBS.has(code);
         return (
-          '<a class="reel-card" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<button type="button" class="reel-card" data-reel-idx="' + idx + '" aria-label="Play Reel ' + (idx + 1) + ' here">' +
           '<div class="reel-thumb">' +
           (hasThumb
             ? '<img src="thumbs/' + code + '.jpg" alt="Instagram Reel ' + (idx + 1) + '" loading="lazy" onerror="this.outerHTML=window.REEL_FALLBACK_HTML||\'\'">'
             : REEL_FALLBACK_HTML) +
           '<span class="reel-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>' +
-          '</div><div class="reel-label">Reel ' + (idx + 1) + "</div></a>"
+          '</div><div class="reel-label">Reel ' + (idx + 1) + "</div></button>"
         );
       }).join("");
       reelsHtml =
@@ -1680,6 +1680,12 @@
       } catch (_) {
         showToast("Link ready in address bar");
       }
+    });
+
+    el.detailScroll.querySelectorAll("[data-reel-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openReelViewer(place, Number(btn.getAttribute("data-reel-idx")), btn);
+      });
     });
 
     el.detailScroll.querySelectorAll("[data-nearby-id]").forEach((btn) => {
@@ -2300,11 +2306,155 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (isReelViewerOpen()) {
+      if (e.key === "Escape") closeReelViewer();
+      else if (e.key === "ArrowLeft") stepReelViewer(-1);
+      else if (e.key === "ArrowRight") stepReelViewer(1);
+      return;
+    }
     if (e.key === "Escape") closeSheets();
   });
 
   window.addEventListener("hashchange", readHash);
   window.addEventListener("resize", applyLayout);
+
+
+  // ==================== IN-PAGE REEL VIEWER ====================
+  // Reels play inside the app through Instagram's official /embed/ page, so
+  // tapping a Reel never opens a new tab or hands off to the Instagram app.
+  const reelViewer = {
+    root: document.getElementById("reel-modal"),
+    stage: document.getElementById("reel-modal-stage"),
+    loading: document.getElementById("reel-modal-loading"),
+    title: document.getElementById("reel-modal-title"),
+    count: document.getElementById("reel-modal-count"),
+    note: document.getElementById("reel-modal-note"),
+    external: document.getElementById("reel-modal-external"),
+    prev: document.getElementById("reel-prev"),
+    next: document.getElementById("reel-next"),
+    close: document.getElementById("reel-modal-close"),
+    backdrop: document.getElementById("reel-modal-backdrop"),
+    place: null,
+    index: 0,
+    frame: null,
+    loadTimer: null,
+    returnFocus: null,
+  };
+
+  function isReelViewerOpen() {
+    return !!reelViewer.root && !reelViewer.root.hidden;
+  }
+
+  function clearReelFrame() {
+    if (reelViewer.loadTimer) {
+      clearTimeout(reelViewer.loadTimer);
+      reelViewer.loadTimer = null;
+    }
+    if (reelViewer.frame) {
+      // Clearing src stops playback and audio immediately.
+      reelViewer.frame.onload = null;
+      reelViewer.frame.src = "about:blank";
+      reelViewer.frame.remove();
+      reelViewer.frame = null;
+    }
+  }
+
+  function renderReelViewer() {
+    const place = reelViewer.place;
+    const reels = (place && place.reels) || [];
+    const url = reels[reelViewer.index];
+    const code = reelCode(url);
+    clearReelFrame();
+    reelViewer.title.textContent = placeTitle(place);
+    reelViewer.count.textContent = "Reel " + (reelViewer.index + 1) + " of " + reels.length;
+    const multi = reels.length > 1;
+    reelViewer.prev.hidden = !multi;
+    reelViewer.next.hidden = !multi;
+    reelViewer.prev.disabled = reelViewer.index <= 0;
+    reelViewer.next.disabled = reelViewer.index >= reels.length - 1;
+    reelViewer.external.href = url || "#";
+    // Reels with no saved cover are the ones whose accounts limit logged-out viewing.
+    reelViewer.note.hidden = !!(code && AVAILABLE_THUMBS.has(code));
+    if (!code) return;
+
+    reelViewer.loading.hidden = false;
+    const frame = document.createElement("iframe");
+    frame.className = "reel-modal-frame";
+    frame.title = "Instagram Reel " + (reelViewer.index + 1) + " for " + placeTitle(place);
+    frame.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share");
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    frame.setAttribute("scrolling", "no");
+    frame.onload = () => {
+      if (reelViewer.frame === frame) reelViewer.loading.hidden = true;
+    };
+    frame.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+    reelViewer.frame = frame;
+    reelViewer.stage.appendChild(frame);
+    // Don't leave the spinner forever if the embed is slow or blocked.
+    reelViewer.loadTimer = setTimeout(() => {
+      reelViewer.loading.hidden = true;
+    }, 12000);
+  }
+
+  function openReelViewer(place, index, trigger) {
+    if (!reelViewer.root || !place || !place.reels || !place.reels.length) return;
+    reelViewer.place = place;
+    reelViewer.index = Math.max(0, Math.min(index || 0, place.reels.length - 1));
+    reelViewer.returnFocus = trigger || document.activeElement;
+    reelViewer.root.hidden = false;
+    document.body.classList.add("reel-modal-open");
+    renderReelViewer();
+    reelViewer.close.focus({ preventScroll: true });
+  }
+
+  function closeReelViewer() {
+    if (!isReelViewerOpen()) return;
+    clearReelFrame();
+    reelViewer.root.hidden = true;
+    reelViewer.place = null;
+    document.body.classList.remove("reel-modal-open");
+    const back = reelViewer.returnFocus;
+    reelViewer.returnFocus = null;
+    if (back && document.contains(back) && typeof back.focus === "function") {
+      back.focus({ preventScroll: true });
+    }
+  }
+
+  function stepReelViewer(delta) {
+    if (!isReelViewerOpen() || !reelViewer.place) return;
+    const n = reelViewer.place.reels.length;
+    const next = reelViewer.index + delta;
+    if (next < 0 || next >= n) return;
+    reelViewer.index = next;
+    renderReelViewer();
+  }
+
+  if (reelViewer.root) {
+    reelViewer.close.addEventListener("click", closeReelViewer);
+    reelViewer.backdrop.addEventListener("click", closeReelViewer);
+    reelViewer.prev.addEventListener("click", () => stepReelViewer(-1));
+    reelViewer.next.addEventListener("click", () => stepReelViewer(1));
+    // Horizontal swipe across the top bar / footer moves between reels.
+    let swipeX = null;
+    let swipeY = null;
+    reelViewer.root.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || e.target.closest(".reel-modal-stage")) {
+        swipeX = null;
+        return;
+      }
+      swipeX = e.touches[0].clientX;
+      swipeY = e.touches[0].clientY;
+    }, { passive: true });
+    reelViewer.root.addEventListener("touchend", (e) => {
+      if (swipeX === null) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - swipeX;
+      const dy = t.clientY - swipeY;
+      swipeX = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) stepReelViewer(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
 
   // ==================== BOOT ====================
   syncMapSearch();
