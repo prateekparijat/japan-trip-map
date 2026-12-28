@@ -905,11 +905,18 @@
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
       "<span>Locations</span>";
     backBtn.addEventListener("click", () => {
+      const cur = navCurrent();
+      if (cur && cur.idx > 0 && cur.locationDrill && !cur.detailId && !cur.reelOpen) {
+        state.locationQuery = "";
+        history.back();
+        return;
+      }
       state.locationDrill = null;
       state.locationKindFilter = "all";
       state.locationQuery = "";
       renderLocations();
       el.locationsContent.scrollTop = 0;
+      navReplace();
     });
 
     const mapBtn = document.createElement("button");
@@ -1069,6 +1076,7 @@
         state.locationKindFilter = "all";
         renderLocations();
         el.locationsContent.scrollTop = 0;
+        navPush();
       });
 
       wrap.appendChild(card);
@@ -1115,11 +1123,18 @@
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>' +
       "<span>Experiences</span>";
     backBtn.addEventListener("click", () => {
+      const cur = navCurrent();
+      if (cur && cur.idx > 0 && cur.experienceDrill && !cur.detailId && !cur.reelOpen) {
+        state.experienceQuery = "";
+        history.back();
+        return;
+      }
       state.experienceDrill = null;
       state.experienceAreaFilter = "all";
       state.experienceQuery = "";
       renderExperiences();
       el.experiencesContent.scrollTop = 0;
+      navReplace();
     });
 
     const mapBtn = document.createElement("button");
@@ -1257,6 +1272,7 @@
         state.experienceAreaFilter = "all";
         renderExperiences();
         el.experiencesContent.scrollTop = 0;
+        navPush();
       });
 
       grid.appendChild(card);
@@ -1565,8 +1581,8 @@
   function openPlaceDetail(id, panMap) {
     const place = placeById.get(id);
     if (!place) return;
+    const wasOpen = el.detailSheet.classList.contains("is-open");
     state.selectedId = id;
-    history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(id));
 
     const thumbUrl = getPrimaryThumb(place);
     const asgn = getPlaceAssignment(place.id);
@@ -1712,6 +1728,11 @@
     el.filterSheet.classList.remove("is-open");
     el.detailSheet.classList.add("is-open");
     el.backdrop.classList.add("is-open");
+    syncOverlayOpenClass();
+    // A newly opened card gets its own history entry so Back closes it.
+    // Switching to a nearby place inside an open card just updates that entry.
+    if (!wasOpen) navPush();
+    else navReplace();
 
     renderMap();
     if (panMap) {
@@ -1738,6 +1759,26 @@
       renderLocations();
       renderExperiences();
     }
+    syncOverlayOpenClass();
+  }
+
+  // UI-driven sheet close (X, backdrop, drag-down, Escape, Apply). When the
+  // current history entry is the one that opened the sheet, unwind it with
+  // history.back() so a later Back press does not replay the closed sheet.
+  function requestCloseSheets() {
+    const detailOpen = el.detailSheet.classList.contains("is-open");
+    const filterOpen = el.filterSheet.classList.contains("is-open");
+    if (!detailOpen && !filterOpen) {
+      closeSheets();
+      return;
+    }
+    const cur = navCurrent();
+    if (cur && cur.idx > 0 && !cur.reelOpen && ((detailOpen && cur.detailId) || (filterOpen && cur.filterOpen))) {
+      history.back();
+      return;
+    }
+    closeSheets();
+    navReplace();
   }
 
   // ==================== FILTER SHEET (MAP) ====================
@@ -1747,6 +1788,8 @@
     el.detailSheet.classList.remove("is-open");
     el.filterSheet.classList.add("is-open");
     el.backdrop.classList.add("is-open");
+    syncOverlayOpenClass();
+    navPush();
   }
 
   function renderFilterSheetBody() {
@@ -1914,11 +1957,13 @@
 
   // ==================== TABS & LAYOUT ====================
   function setTab(nextTab) {
+    const changed = state.tab !== nextTab;
     state.tab = nextTab;
     if (nextTab === "locations" || nextTab === "experiences" || nextTab === "plan") {
       state.desktopTab = nextTab;
     }
     applyLayout();
+    if (changed) navPush();
   }
 
   function applyLayout() {
@@ -1955,7 +2000,7 @@
         hash += "/" + encodeURIComponent(state.town === "__none__" ? "_" : state.town);
       }
     }
-    history.replaceState(null, "", location.pathname + location.search + hash);
+    history.replaceState(history.state, "", location.pathname + location.search + hash);
   }
 
   function readHash() {
@@ -2040,8 +2085,8 @@
   });
 
   el.mapFilterBtn.addEventListener("click", openFilterSheet);
-  el.filterClose.addEventListener("click", closeSheets);
-  el.detailClose.addEventListener("click", closeSheets);
+  el.filterClose.addEventListener("click", requestCloseSheets);
+  el.detailClose.addEventListener("click", requestCloseSheets);
   // ==================== SHEET DRAG TO CLOSE ====================
   // Downward drags on a bottom sheet follow the finger and dismiss past a
   // threshold; otherwise the sheet springs back. Listeners are non-passive so
@@ -2103,7 +2148,7 @@
     if (sheetCloseTimer) clearTimeout(sheetCloseTimer);
     sheetCloseTimer = setTimeout(() => {
       sheetCloseTimer = null;
-      closeSheets();
+      requestCloseSheets();
     }, 200);
   }
 
@@ -2248,10 +2293,10 @@
   }, true);
 
 
-  el.backdrop.addEventListener("click", closeSheets);
+  el.backdrop.addEventListener("click", requestCloseSheets);
   el.filterReset.addEventListener("click", resetMapFilters);
   el.filterApply.addEventListener("click", () => {
-    closeSheets();
+    requestCloseSheets();
     fitMapToPlaces(getFilteredMapPlaces());
   });
 
@@ -2284,8 +2329,10 @@
 
   el.desktopTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
+      const changed = state.desktopTab !== btn.dataset.desktopTab;
       state.desktopTab = btn.dataset.desktopTab;
       applyLayout();
+      if (changed) navPush();
     });
   });
 
@@ -2321,12 +2368,12 @@
 
   document.addEventListener("keydown", (e) => {
     if (isReelViewerOpen()) {
-      if (e.key === "Escape") closeReelViewer();
+      if (e.key === "Escape") requestCloseReelViewer();
       else if (e.key === "ArrowLeft") stepReelViewer(-1);
       else if (e.key === "ArrowRight") stepReelViewer(1);
       return;
     }
-    if (e.key === "Escape") closeSheets();
+    if (e.key === "Escape") requestCloseSheets();
   });
 
   window.addEventListener("hashchange", readHash);
@@ -2365,11 +2412,13 @@
       reelViewer.loadTimer = null;
     }
     if (reelViewer.frame) {
-      // Clearing src stops playback and audio immediately.
-      reelViewer.frame.onload = null;
-      reelViewer.frame.src = "about:blank";
-      reelViewer.frame.remove();
+      // Removing the iframe stops playback and audio immediately. Do not set
+      // its src first: navigating an attached iframe adds a session-history
+      // entry, which would make Back step through old videos.
+      const frame = reelViewer.frame;
       reelViewer.frame = null;
+      frame.onload = null;
+      frame.remove();
     }
   }
 
@@ -2405,12 +2454,13 @@
     frame.onload = () => {
       if (reelViewer.frame === frame) reelViewer.loading.hidden = true;
     };
-    if (yt) {
-      frame.classList.add("reel-modal-frame--youtube");
-      frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(yt) + "?playsinline=1&rel=0";
-    } else {
-      frame.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
-    }
+    // Load the embed in a fresh iframe and give it its URL before it joins the
+    // document, so switching Next/Prev never mutates an attached iframe's src.
+    const embedSrc = yt
+      ? "https://www.youtube.com/embed/" + encodeURIComponent(yt) + "?playsinline=1&rel=0"
+      : "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+    if (yt) frame.classList.add("reel-modal-frame--youtube");
+    frame.src = embedSrc;
     reelViewer.frame = frame;
     reelViewer.stage.appendChild(frame);
     // Don't leave the spinner forever if the embed is slow or blocked.
@@ -2424,9 +2474,12 @@
     reelViewer.place = place;
     reelViewer.index = Math.max(0, Math.min(index || 0, place.reels.length - 1));
     reelViewer.returnFocus = trigger || document.activeElement;
+    const wasOpen = isReelViewerOpen();
     reelViewer.root.hidden = false;
     document.body.classList.add("reel-modal-open");
+    syncOverlayOpenClass();
     renderReelViewer();
+    if (!wasOpen) navPush();
     reelViewer.close.focus({ preventScroll: true });
   }
 
@@ -2436,6 +2489,7 @@
     reelViewer.root.hidden = true;
     reelViewer.place = null;
     document.body.classList.remove("reel-modal-open");
+    syncOverlayOpenClass();
     const back = reelViewer.returnFocus;
     reelViewer.returnFocus = null;
     if (back && document.contains(back) && typeof back.focus === "function") {
@@ -2450,11 +2504,13 @@
     if (next < 0 || next >= n) return;
     reelViewer.index = next;
     renderReelViewer();
+    // Same modal, different video: update the entry instead of adding one.
+    navReplace();
   }
 
   if (reelViewer.root) {
-    reelViewer.close.addEventListener("click", closeReelViewer);
-    reelViewer.backdrop.addEventListener("click", closeReelViewer);
+    reelViewer.close.addEventListener("click", requestCloseReelViewer);
+    reelViewer.backdrop.addEventListener("click", requestCloseReelViewer);
     reelViewer.prev.addEventListener("click", () => stepReelViewer(-1));
     reelViewer.next.addEventListener("click", () => stepReelViewer(1));
     // Horizontal swipe across the top bar / footer moves between reels.
@@ -2478,10 +2534,285 @@
     }, { passive: true });
   }
 
+
+  // ==================== IN-APP BACK NAVIGATION ====================
+  // Every meaningful UI step (tab switch, drill-down, filter sheet, place
+  // card, reel viewer) gets a history entry that stores the full UI state.
+  // Android / browser Back then walks back through those steps via popstate
+  // instead of leaving the page.
+  //
+  // Stack layout once the user has interacted:
+  //   [page before ours?] [sentinel] [guard = home] [step] [step] ...
+  // The sentinel is the entry the page loaded on. Landing back on it re-pushes
+  // the home guard, so Back from the root stays inside the app.
+  const NAV_APP = "japan-trip-map";
+  let isRestoringFromHistory = false;
+  let navReady = false;
+  let navInteracted = false;
+  let navSentinelArmed = false;
+  let navGuardPending = false;
+
+  function isDetailSheetOpen() {
+    return el.detailSheet.classList.contains("is-open");
+  }
+
+  function isFilterSheetOpen() {
+    return el.filterSheet.classList.contains("is-open");
+  }
+
+  function syncOverlayOpenClass() {
+    const open = isDetailSheetOpen() || isFilterSheetOpen() || isReelViewerOpen();
+    document.documentElement.classList.toggle("overlay-open", open);
+    document.body.classList.toggle("overlay-open", open);
+  }
+
+  function navCurrent() {
+    const s = history.state;
+    return s && s.app === NAV_APP ? s : null;
+  }
+
+  function captureNavState() {
+    const detailOpen = isDetailSheetOpen();
+    const reelOpen = isReelViewerOpen();
+    return {
+      app: NAV_APP,
+      idx: 0,
+      sentinel: false,
+      tab: state.tab,
+      desktopTab: state.desktopTab,
+      locationDrill: state.locationDrill || null,
+      locationKindFilter: state.locationKindFilter,
+      experienceDrill: state.experienceDrill || null,
+      experienceAreaFilter: state.experienceAreaFilter,
+      filterOpen: isFilterSheetOpen(),
+      detailId: detailOpen ? state.selectedId : null,
+      reelOpen: reelOpen,
+      reelIndex: reelOpen ? reelViewer.index : 0,
+      reelPlaceId: reelOpen && reelViewer.place ? reelViewer.place.id : null,
+      area: state.area,
+      town: state.town
+    };
+  }
+
+  function navHashFor(snap) {
+    if (snap.detailId) return "#" + encodeURIComponent(snap.detailId);
+    if (snap.area && snap.area !== "all") {
+      let hash = "#area/" + snap.area;
+      if (snap.town && snap.town !== "all") {
+        hash += "/" + encodeURIComponent(snap.town === "__none__" ? "_" : snap.town);
+      }
+      return hash;
+    }
+    return "";
+  }
+
+  function navUrlFor(snap) {
+    return location.pathname + location.search + navHashFor(snap);
+  }
+
+  function navPush() {
+    if (!navReady || isRestoringFromHistory) return;
+    const cur = navCurrent();
+    const snap = captureNavState();
+    snap.idx = ((cur && cur.idx) || 0) + 1;
+    history.pushState(snap, "", navUrlFor(snap));
+  }
+
+  function navReplace() {
+    if (!navReady || isRestoringFromHistory) return;
+    const cur = navCurrent();
+    const snap = captureNavState();
+    if (cur) {
+      snap.idx = cur.idx || 0;
+      snap.sentinel = !!cur.sentinel;
+    }
+    history.replaceState(snap, "", navUrlFor(snap));
+  }
+
+  function requestCloseReelViewer() {
+    if (!isReelViewerOpen()) return;
+    const cur = navCurrent();
+    if (cur && cur.idx > 0 && cur.reelOpen) {
+      history.back();
+      return;
+    }
+    closeReelViewer();
+    navReplace();
+  }
+
+  function applyNavState(snap) {
+    isRestoringFromHistory = true;
+    try {
+      const tabs = ["map", "locations", "experiences", "plan"];
+      state.tab = tabs.includes(snap.tab) ? snap.tab : "map";
+      state.desktopTab = ["locations", "experiences", "plan"].includes(snap.desktopTab) ? snap.desktopTab : "locations";
+
+      const locChanged = (state.locationDrill || null) !== (snap.locationDrill || null);
+      state.locationDrill = snap.locationDrill || null;
+      state.locationKindFilter = snap.locationKindFilter || "all";
+      const expChanged = (state.experienceDrill || null) !== (snap.experienceDrill || null);
+      state.experienceDrill = snap.experienceDrill || null;
+      state.experienceAreaFilter = snap.experienceAreaFilter || "all";
+
+      const area = snap.area || "all";
+      const town = snap.town || "all";
+      const filtersChanged = state.area !== area || state.town !== town;
+      if (filtersChanged) {
+        state.area = area;
+        state.town = town;
+      }
+
+      applyLayout();
+      if (locChanged) {
+        renderLocations();
+        el.locationsContent.scrollTop = 0;
+      }
+      if (expChanged) {
+        renderExperiences();
+        el.experiencesContent.scrollTop = 0;
+      }
+      if (filtersChanged) {
+        syncMapSearch();
+        renderMapAreaPills();
+        updateFilterButton();
+        renderMap();
+      }
+
+      const wantDetail = snap.detailId && placeById.has(snap.detailId) ? snap.detailId : null;
+      const wantFilter = !!snap.filterOpen && !wantDetail;
+      const wantReel = !!snap.reelOpen && !!wantDetail;
+
+      if (isReelViewerOpen() && (!wantReel || (reelViewer.place && reelViewer.place.id !== (snap.reelPlaceId || wantDetail)))) {
+        closeReelViewer();
+      }
+
+      if (wantDetail) {
+        if (!isDetailSheetOpen() || state.selectedId !== wantDetail) openPlaceDetail(wantDetail, false);
+        if (isFilterSheetOpen()) {
+          el.filterSheet.classList.remove("is-open");
+        }
+      } else if (isDetailSheetOpen()) {
+        closeSheets();
+      }
+
+      if (wantFilter) {
+        if (!isFilterSheetOpen()) openFilterSheet();
+      } else if (isFilterSheetOpen()) {
+        closeSheets();
+      }
+      if (!wantDetail && !wantFilter) el.backdrop.classList.remove("is-open");
+
+      if (wantReel) {
+        const place = placeById.get(snap.reelPlaceId || wantDetail);
+        const idx = Math.max(0, Number(snap.reelIndex) || 0);
+        if (place && (!isReelViewerOpen() || reelViewer.place !== place || reelViewer.index !== idx)) {
+          openReelViewer(place, idx, null);
+        }
+      } else if (isReelViewerOpen()) {
+        closeReelViewer();
+      }
+      syncOverlayOpenClass();
+    } finally {
+      isRestoringFromHistory = false;
+    }
+  }
+
+  function navRootSnapshot(from) {
+    const base = Object.assign({}, from, {
+      idx: 0,
+      sentinel: false,
+      filterOpen: false,
+      detailId: null,
+      reelOpen: false,
+      reelIndex: 0,
+      reelPlaceId: null
+    });
+    if (from.detailId) {
+      // A shared place link sits on top of the plain Map view.
+      base.tab = "map";
+      base.area = "all";
+      base.town = "all";
+    }
+    return base;
+  }
+
+  // After the first user interaction, make sure there is a guard entry above
+  // the sentinel so Back from the root lands on the sentinel (and gets
+  // re-pushed) instead of leaving the page.
+  function armNavSentinel() {
+    if (!navReady || !navInteracted || navSentinelArmed) return;
+    const cur = navCurrent();
+    if (!cur) return;
+    if ((cur.idx || 0) > 0) {
+      navSentinelArmed = true;
+      return;
+    }
+    if (cur.sentinel) return;
+    const live = captureNavState();
+    const sentinel = navRootSnapshot(live);
+    sentinel.sentinel = true;
+    history.replaceState(sentinel, "", navUrlFor(sentinel));
+    live.idx = 1;
+    history.pushState(live, "", navUrlFor(live));
+    navSentinelArmed = true;
+  }
+
+  function onNavPopState(e) {
+    const snap = e.state && e.state.app === NAV_APP ? e.state : null;
+    if (!snap) {
+      // Entry without our state (e.g. a plain hash change): fall back to hash routing.
+      readHash();
+      return;
+    }
+    if (snap.sentinel) {
+      const home = navRootSnapshot(snap);
+      if (navInteracted) {
+        home.idx = 1;
+        history.pushState(home, "", navUrlFor(home));
+        navGuardPending = false;
+      } else {
+        // No interaction yet: keep the guard un-pushed until the user acts.
+        navGuardPending = true;
+      }
+      applyNavState(home);
+      return;
+    }
+    navGuardPending = false;
+    applyNavState(snap);
+  }
+
+  function markNavInteraction() {
+    navInteracted = true;
+    if (navGuardPending) {
+      const cur = navCurrent();
+      if (cur && cur.sentinel) {
+        const home = navRootSnapshot(captureNavState());
+        home.idx = 1;
+        history.pushState(home, "", navUrlFor(home));
+      }
+      navGuardPending = false;
+    }
+    armNavSentinel();
+  }
+
+  ["pointerdown", "touchstart", "keydown", "click"].forEach((type) => {
+    window.addEventListener(type, markNavInteraction, { capture: true, passive: true });
+  });
+  window.addEventListener("popstate", onNavPopState);
+
+  function initNavHistory() {
+    const snap = captureNavState();
+    snap.idx = 0;
+    history.replaceState(snap, "", location.pathname + location.search + location.hash);
+    navReady = true;
+    syncOverlayOpenClass();
+  }
+
   // ==================== BOOT ====================
   syncMapSearch();
   updateAll();
   applyLayout();
   fitMapToPlaces(PLACES);
   readHash();
+  initNavHistory();
 })();
