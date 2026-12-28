@@ -4341,5 +4341,85 @@ window.PLACES = [
     "types": [
       "Getting around"
     ]
+  },
+  {
+    "id": "sasayama-castle-town",
+    "zone": "Hyogo",
+    "name": "Sasayama Castle Town (NIPPONIA)",
+    "lat": 35.0731,
+    "lng": 135.2179,
+    "pin": "exact",
+    "brief": "Sleep inside restored 100-to-200-year-old samurai and merchant residences clustered around Sasayama Castle's stone moats and Kawaramachi merchant street. NIPPONIA Sasayama Castle Town Hotel spreads suites across preserved historic townhouses, pairing heritage architecture with multi-course Tamba seasonal kaiseki just an hour from Osaka and Kyoto.",
+    "time": "Overnight is ideal. About 1 hour by JR Fukuchiyama Line from Osaka Station to Sasayamaguchi, followed by a 15-minute local bus or taxi to the castle moat.",
+    "cost": "Walking the castle grounds and Kawaramachi street is free; Oshoin wooden hall entry is ¥400. NIPPONIA Sasayama Castle Town stays run roughly ¥40,000–¥75,000/night for 2 (~₹23,000–₹43,000) depending on room and half-board kaiseki.",
+    "tips": "A realistic, genuinely bookable castle-town heritage stay when full castle-keep buyouts (¥1.3M+) are out of budget. Book 4–6 months ahead for cherry blossom season. Combine with Tamba pottery studios and local black-soybean sweets.",
+    "reels": [
+      "https://www.youtube.com/watch?v=s_xDlX9ffy0",
+      "https://www.youtube.com/watch?v=yRkk5RMwrlM"
+    ],
+    "headline": "Sleep in a restored samurai residence in Sasayama's cherry-lined castle town",
+    "hero": "thumbs/hero-sasayama-castle-town.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "Late March to early April brings roughly 1,000 cherry trees into bloom around Sasayama Castle's stone walls and moat, with far fewer crowds than Kyoto. Evenings in the basin are crisp, so pack a light jacket for night walks along Kawaramachi.",
+    "town": "Tamba-Sasayama",
+    "types": [
+      "Stays",
+      "Culture",
+      "Local life",
+      "Food"
+    ]
+  },
+  {
+    "id": "fukuyama-castle-stay",
+    "zone": "Hiroshima",
+    "name": "Fukuyama Castle & Castle Stay",
+    "lat": 34.4906,
+    "lng": 133.3612,
+    "pin": "exact",
+    "brief": "Step directly off the Sanyo Shinkansen to Fukuyama Castle, famous for its rare black iron-plated north wall, gleaming white keep, and official 'Castle Stay' program where one private group can rent the historic grounds overnight with a traditional Kyo-o Ryori banquet and lord's sauna-style bath (Oyudono).",
+    "time": "Just a 5-minute walk from JR Fukuyama Station North Exit on the Sanyo Shinkansen (about 1h 15m from Kyoto, 25 min from Hiroshima). Works as a 2-hour Shinkansen stop or an unforgettable overnight base for Okunoshima and Takehara.",
+    "cost": "Daytime castle museum admission is ¥500. The official VMG Fukuyama Castle Stay private buyout starts from ¥396,000 per person for 4 guests (~₹9L/group, dinner & breakfast included). Castle-view hotels beside the station run ¥12,000–¥22,000/night (~₹7,000–₹13,000).",
+    "tips": "Even if you skip the ultra-luxury keep buyout, Fukuyama is one of Japan's easiest castles to pair with Okunoshima Rabbit Island and Tomonoura port town on the JR West Kansai-Hiroshima Pass. Reserve the official Castle Stay 6+ months ahead.",
+    "reels": [
+      "https://www.youtube.com/watch?v=SyDOlmlYQCQ",
+      "https://www.youtube.com/watch?v=r62iovqn3Es"
+    ],
+    "headline": "Experience an official Japanese Castle Stay steps from the Sanyo Shinkansen",
+    "hero": "thumbs/hero-fukuyama-castle-stay.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "Fukuyama Castle Park blooms with hundreds of cherry trees in late March and early April, framing the white keep right above the Shinkansen tracks. Mild Seto Inland Sea spring weather makes combining it with Okunoshima and Tomonoura effortless.",
+    "town": "Fukuyama",
+    "types": [
+      "Stays",
+      "Culture",
+      "Sights"
+    ]
+  },
+  {
+    "id": "ozu-castle-stay",
+    "zone": "Ehime",
+    "name": "Ozu Castle Stay & Castle Town (NIPPONIA)",
+    "lat": 33.5097,
+    "lng": 132.5414,
+    "pin": "exact",
+    "brief": "Home to Japan's flagship authentic Castle Stay: spend the night inside Ozu Castle's traditionally reconstructed wooden keep with a 1617 lord's entry reenactment, rifle-squad salute, and Kagura banquet — or stay right beneath the keep in NIPPONIA HOTEL Ozu Castle Town's beautifully restored samurai and merchant residences.",
+    "time": "Overnight is essential. Reachable from Hiroshima via high-speed ferry to Matsuyama (~1h 10m) plus a 35-minute JR limited express train to Iyo-Ozu (or shuttle from Matsuyama).",
+    "cost": "Daytime castle entry is ¥550. Official Ozu Castle Keep overnight buyout is ¥660,000 per person for 2 guests (~₹7.5L for 2; from ¥308,000/person for 6). NIPPONIA HOTEL Ozu Castle Town stays run roughly ¥45,000–¥80,000/night for 2 (~₹26,000–₹46,000).",
+    "tips": "NIPPONIA Ozu Castle Town gives you the full historic samurai-town atmosphere, castle-view dining, and optional private castle experiences at a fraction of the keep-buyout price. Book keep stays 6–9 months in advance; spring dates sell out quickly.",
+    "reels": [
+      "https://www.youtube.com/watch?v=2ldQtkiYBCk",
+      "https://www.youtube.com/watch?v=o-KBVIPg6CU"
+    ],
+    "headline": "Spend the night in Ozu's wooden castle keep or its restored samurai town",
+    "hero": "thumbs/hero-ozu-castle-stay.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "Late March to early April wraps Ozu Castle's wooden keep and the Hiji River embankment in peak cherry blossoms. Mild Shikoku spring days (14–20°C) are ideal for strolling the quiet castle town and Garyu Sanso riverside villa.",
+    "town": "Ozu",
+    "types": [
+      "Stays",
+      "Culture",
+      "Sights",
+      "Local life"
+    ]
   }
 ];
