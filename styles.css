@@ -2433,3 +2433,30 @@ body.reel-modal-open {
     padding-top: 10px;
   }
 }
+
+
+/* YouTube replacement videos play in the same in-page viewer (landscape 16:9). */
+.reel-modal-stage.is-youtube {
+  align-items: center;
+}
+
+.reel-modal-frame--youtube {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  background: #000;
+}
+
+.reel-source {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}

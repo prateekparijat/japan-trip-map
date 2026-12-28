@@ -233,15 +233,27 @@
     return m ? m[1] : "";
   }
 
+  function youtubeId(url) {
+    const m = String(url || "").match(/^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/);
+    return m ? m[1] : "";
+  }
+
+  // Local cover image for a video card: thumbs/<code>.jpg for Instagram,
+  // thumbs/yt-<id>.jpg for a verified YouTube replacement video.
+  function reelThumbPath(url) {
+    const yt = youtubeId(url);
+    if (yt) return "thumbs/yt-" + yt + ".jpg";
+    const code = reelCode(url);
+    return code && AVAILABLE_THUMBS.has(code) ? "thumbs/" + code + ".jpg" : "";
+  }
+
   function getPrimaryThumb(place) {
     // A Wikimedia Commons hero photo fills in for places with no reel thumbnail.
     if (place.hero) return place.hero;
     if (!place.reels || !place.reels.length) return null;
     for (const r of place.reels) {
-      const code = reelCode(r);
-      if (code && AVAILABLE_THUMBS.has(code)) {
-        return "thumbs/" + code + ".jpg";
-      }
+      const t = reelThumbPath(r);
+      if (t) return t;
     }
     return null;
   }
@@ -1585,22 +1597,24 @@
     let reelsHtml = "";
     if (place.reels && place.reels.length) {
       const cards = place.reels.map((url, idx) => {
-        const code = reelCode(url);
-        const hasThumb = code && AVAILABLE_THUMBS.has(code);
+        const thumb = reelThumbPath(url);
+        const isYt = !!youtubeId(url);
+        const kind = isYt ? "Video" : "Reel";
         return (
-          '<button type="button" class="reel-card" data-reel-idx="' + idx + '" aria-label="Play Reel ' + (idx + 1) + ' here">' +
+          '<button type="button" class="reel-card" data-reel-idx="' + idx + '" aria-label="Play ' + kind + ' ' + (idx + 1) + ' here">' +
           '<div class="reel-thumb">' +
-          (hasThumb
-            ? '<img src="thumbs/' + code + '.jpg" alt="Instagram Reel ' + (idx + 1) + '" loading="lazy" onerror="this.outerHTML=window.REEL_FALLBACK_HTML||\'\'">'
+          (thumb
+            ? '<img src="' + thumb + '" alt="' + (isYt ? "YouTube video " : "Instagram Reel ") + (idx + 1) + '" loading="lazy" onerror="this.outerHTML=window.REEL_FALLBACK_HTML||\'\'">'
             : REEL_FALLBACK_HTML) +
           '<span class="reel-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg></span>' +
-          '</div><div class="reel-label">Reel ' + (idx + 1) + "</div></button>"
+          (isYt ? '<span class="reel-source">YouTube</span>' : "") +
+          '</div><div class="reel-label">' + kind + " " + (idx + 1) + "</div></button>"
         );
       }).join("");
       reelsHtml =
-        '<div class="detail-section"><h3>Instagram Reels</h3><div class="reels-strip">' +
+        '<div class="detail-section"><h3>' + (place.reels.some((u) => youtubeId(u)) ? "Reels &amp; Videos" : "Instagram Reels") + '</h3><div class="reels-strip">' +
         cards +
-        '</div><p class="footnote">Reels were matched from public captions; videos were not watched.</p></div>';
+        '</div><p class="footnote">Curated for trip-planning value. Tap to play here.</p></div>';
     }
 
     const nearby = getNearbyPlaces(place, 3);
@@ -2364,23 +2378,26 @@
     const reels = (place && place.reels) || [];
     const url = reels[reelViewer.index];
     const code = reelCode(url);
+    const yt = youtubeId(url);
     clearReelFrame();
     reelViewer.title.textContent = placeTitle(place);
-    reelViewer.count.textContent = "Reel " + (reelViewer.index + 1) + " of " + reels.length;
+    reelViewer.count.textContent = (yt ? "Video " : "Reel ") + (reelViewer.index + 1) + " of " + reels.length;
     const multi = reels.length > 1;
     reelViewer.prev.hidden = !multi;
     reelViewer.next.hidden = !multi;
     reelViewer.prev.disabled = reelViewer.index <= 0;
     reelViewer.next.disabled = reelViewer.index >= reels.length - 1;
     reelViewer.external.href = url || "#";
+    reelViewer.external.textContent = yt ? "Open on YouTube ↗" : "Open on Instagram ↗";
+    reelViewer.stage.classList.toggle("is-youtube", !!yt);
     // Reels with no saved cover are the ones whose accounts limit logged-out viewing.
-    reelViewer.note.hidden = !!(code && AVAILABLE_THUMBS.has(code));
-    if (!code) return;
+    reelViewer.note.hidden = !!yt || !!(code && AVAILABLE_THUMBS.has(code));
+    if (!code && !yt) return;
 
     reelViewer.loading.hidden = false;
     const frame = document.createElement("iframe");
     frame.className = "reel-modal-frame";
-    frame.title = "Instagram Reel " + (reelViewer.index + 1) + " for " + placeTitle(place);
+    frame.title = (yt ? "YouTube video " : "Instagram Reel ") + (reelViewer.index + 1) + " for " + placeTitle(place);
     frame.setAttribute("allow", "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share");
     frame.setAttribute("allowfullscreen", "");
     frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
@@ -2388,7 +2405,12 @@
     frame.onload = () => {
       if (reelViewer.frame === frame) reelViewer.loading.hidden = true;
     };
-    frame.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+    if (yt) {
+      frame.classList.add("reel-modal-frame--youtube");
+      frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(yt) + "?playsinline=1&rel=0";
+    } else {
+      frame.src = "https://www.instagram.com/reel/" + encodeURIComponent(code) + "/embed/";
+    }
     reelViewer.frame = frame;
     reelViewer.stage.appendChild(frame);
     // Don't leave the spinner forever if the embed is slow or blocked.

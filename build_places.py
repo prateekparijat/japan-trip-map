@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write places.js for the trip map. Run from this directory."""
 import json
+import re
 from pathlib import Path
 
 from place_tags import KINDS, TAGS
@@ -1113,10 +1114,16 @@ if missing or extra:
     raise SystemExit(f"tag mismatch missing={missing} extra={extra}")
 # Planner-depth enrichments. Text fields (headline, brief, time, cost, tips) can
 # be overridden, and a hero photo or a reel removal can be set. Coordinates,
-# pins, towns, and types always come from above, and reels can only be removed,
-# never added, so no reel is ever invented here.
+# pins, towns, and types always come from above.
+# "reels" sets the final ordered list for a place (strict quality pass):
+#   - an Instagram reel must already belong to that place in the source list,
+#   - a YouTube video must be a verified replacement with a saved thumbnail
+#     thumbs/yt-<id>.jpg.
+# So reels can be removed or reordered, and only verified YouTube replacements added.
 ENRICH_FIELDS = ("headline", "brief", "time", "cost", "tips", "spring_note", "spring_tag")
-ENRICH_KEYS = ENRICH_FIELDS + ("hero", "reels_remove")
+ENRICH_KEYS = ENRICH_FIELDS + ("hero", "reels_remove", "reels")
+IG_REEL = re.compile(r"^https://www\.instagram\.com/reel/([A-Za-z0-9_-]+)/$")
+YT_VIDEO = re.compile(r"^https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})$")
 # Late March – early April status pills. Keep this a small, fixed set.
 SPRING_TAGS = {
     "Peak Sakura Window",
@@ -1135,6 +1142,22 @@ for item in P:
     for field, value in ENRICHMENTS.get(item["id"], {}).items():
         if field not in ENRICH_KEYS:
             raise SystemExit(f"bad enrichment for {item['id']}: {field}")
+        if field == "reels":
+            if not isinstance(value, list) or len(set(value)) != len(value):
+                raise SystemExit(f"bad reels list for {item['id']}")
+            for url in value:
+                ig = IG_REEL.match(url) if isinstance(url, str) else None
+                yt = YT_VIDEO.match(url) if isinstance(url, str) else None
+                if ig:
+                    if url not in item["reels"]:
+                        raise SystemExit(f"reel not on {item['id']} originally: {url}")
+                elif yt:
+                    if not (Path(__file__).parent / "thumbs" / f"yt-{yt.group(1)}.jpg").exists():
+                        raise SystemExit(f"YouTube thumbnail missing for {item['id']}: {url}")
+                else:
+                    raise SystemExit(f"bad reel url for {item['id']}: {url}")
+            item["reels"] = list(value)
+            continue
         if field == "reels_remove":
             missing_reels = [u for u in value if u not in item["reels"]]
             if missing_reels:
