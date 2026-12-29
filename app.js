@@ -298,6 +298,7 @@
     if (raw.includes("ozu")) return "thumbs/hero-ozu-castle-stay.jpg";
     if (raw.includes("shima")) return "thumbs/hero-shima-onsen.jpg";
     if (raw.includes("hakone")) return "thumbs/hero-hakone-ryokan.jpg";
+    if (raw.includes("nagano") || raw.includes("yudanaka")) return "thumbs/hero-yudanaka.jpg";
     if (raw.includes("matsumoto")) return "thumbs/hero-matsumoto-castle.jpg";
     if (raw.includes("nakasendo") || raw.includes("kiso") || raw.includes("magome") || raw.includes("tsumago")) return "thumbs/hero-nakasendo.jpg";
     if (raw.includes("kyoto")) return "thumbs/hero-gion.jpg";
@@ -3694,13 +3695,56 @@
       const sig = JSON.stringify([remote.itineraries, remote.itineraryRequest || null, remote.itinerariesUpdatedAt || null]);
       const cur = JSON.stringify([state.itineraries, state.itineraryRequest || null, state.itinerariesUpdatedAt || null]);
       if (sig !== cur) {
+        const previous = Array.isArray(state.itineraries) ? state.itineraries : [];
+        const selected = previous[state.itineraryOption];
+        const activeRoute = state.itinMapRoute;
+        const routeOption = activeRoute ? previous[activeRoute.optionIdx] : null;
         state.itineraries = remote.itineraries;
         state.itineraryRequest = remote.itineraryRequest || null;
         state.itinerariesUpdatedAt = remote.itinerariesUpdatedAt || null;
+
+        // Keep the same itinerary selected when the shared list changes or shrinks.
+        if (selected && selected.id) {
+          const nextIndex = state.itineraries.findIndex(o => o && o.id === selected.id);
+          state.itineraryOption = nextIndex >= 0 ? nextIndex : 0;
+        }
         if (state.itineraryOption >= state.itineraries.length) state.itineraryOption = 0;
+
+        let changedRoute = false;
+        if (activeRoute) {
+          changedRoute = true;
+          const nextIndex = routeOption && routeOption.id
+            ? state.itineraries.findIndex(o => o && o.id === routeOption.id) : -1;
+          const nextOption = nextIndex >= 0 ? state.itineraries[nextIndex] : null;
+          let stops = [];
+          if (nextOption) {
+            if (activeRoute.dayNum === null || activeRoute.dayNum === undefined) {
+              stops = getOptionRouteStops(nextOption);
+            } else {
+              const day = (nextOption.days || []).find((d, i) => (d.day || i + 1) === activeRoute.dayNum);
+              if (day) stops = getDayRouteStops(day);
+            }
+          }
+          if (nextOption && stops.length) {
+            state.itinMapRoute = Object.assign({}, activeRoute, {
+              optionIdx: nextIndex,
+              label: "Option " + (nextIndex + 1) + (activeRoute.dayNum === null || activeRoute.dayNum === undefined
+                ? " · Full Route" : " · Day " + activeRoute.dayNum),
+              stops: stops
+            });
+          } else {
+            state.itinMapRoute = null;
+          }
+          itinUi.expandedDays = {};
+        }
         changedItin = true;
         cacheItineraries();
         renderMapAreaPills();
+        if (changedRoute) {
+          renderMap();
+          if (state.itinMapRoute) fitMapToPlaces(state.itinMapRoute.stops);
+          else fitMapToPlaces(getFilteredMapPlaces());
+        }
       }
     }
 
