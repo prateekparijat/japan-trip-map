@@ -80,3 +80,13 @@ These 21 headline photos were added for places that lost all of their reel thumb
 | Place | File | Author | License |
 | --- | --- | --- | --- |
 | shima-onsen | [積善館本館 中之条 2013 (9994399714).jpg](https://commons.wikimedia.org/wiki/File:%E7%A9%8D%E5%96%84%E9%A4%A8%E6%9C%AC%E9%A4%A8_%E4%B8%AD%E4%B9%8B%E6%9D%A1_2013_(9994399714).jpg) | Kentaro Ohno | CC BY 2.0 |
+
+## Added with the 30 Dec 2026 bloom options
+
+| Place | File | Author | License |
+| --- | --- | --- | --- |
+| kawagoe | [Street, Kawagoe, Saitama.jpg](https://commons.wikimedia.org/wiki/File:Street,_Kawagoe,_Saitama.jpg) | Sakura Mutsuki | CC BY 2.0 |
+| chidorigafuchi | [Cherry blossoms in Chidorigafuchi.jpg](https://commons.wikimedia.org/wiki/File:Cherry_blossoms_in_Chidorigafuchi.jpg) | Kirin7739 | CC BY 4.0 |
+| meguro-river | [Meguro River Spring 2014(2).jpg](https://commons.wikimedia.org/wiki/File:Meguro_River_Spring_2014(2).jpg) | Aw1805 | CC BY-SA 3.0 |
+
+YouTube thumbnails for these places (Kawagoe, Chidorigafuchi, Meguro River, Ueno Park) are stored locally as thumbs/yt-<id>.jpg.
