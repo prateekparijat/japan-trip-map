@@ -4699,3 +4699,12 @@ body.reel-modal-open {
     flex: 0 0 210px;
   }
 }
+
+/* Forecast full bloom and offset for each itinerary day */
+.itin-day-bloom {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #9f1239;
+  font-weight: 600;
+}

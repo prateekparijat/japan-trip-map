@@ -176,7 +176,7 @@ window.PLACES = [
     "brief": "Stroll a large park with lawns, a Japanese garden, and formal plantings. Strong for a slow walk, and for cherry blossom in spring.",
     "time": "1–2 hours. A few minutes from Shinjuku-Gyoenmae.",
     "cost": "¥500 adult entry. Book ahead on peak sakura days.",
-    "tips": "Weekday mornings are quieter. Peak sakura weekends may use timed entry. A 2027 forecast puts Tokyo full bloom around 28 March.",
+    "tips": "Weekday mornings are quieter. Peak sakura weekends may use timed entry. A 2027 forecast puts Tokyo full bloom on 27 March.",
     "reels": [
       "https://www.instagram.com/reel/DWdkFKzD24F/",
       "https://www.instagram.com/reel/DWTG239ksVN/",
@@ -2263,7 +2263,7 @@ window.PLACES = [
     ],
     "headline": "See the floating torii and climb Mount Misen",
     "spring_tag": "Peak Sakura Window",
-    "spring_note": "Miyajima has cherry trees around the shrine and park, and a December 2026 forecast puts Hiroshima full bloom around 1 April, though dates can shift. Expect large crowds on blossom weekends and holidays, and busy ferries. Spring days are mild, but the island and Mount Misen can be cooler.",
+    "spring_note": "Miyajima has cherry trees around the shrine and park, and a December 2026 forecast puts Hiroshima full bloom on 31 March, though dates can shift. Expect large crowds on blossom weekends and holidays, and busy ferries. Spring days are mild, but the island and Mount Misen can be cooler.",
     "town": "Miyajima",
     "types": [
       "Culture",
@@ -2286,7 +2286,7 @@ window.PLACES = [
     "reels": [],
     "headline": "Visit a quiet temple beside three waterfalls",
     "spring_tag": "Great Spring Pick",
-    "spring_note": "Mitaki-dera is a quieter temple with some cherry trees, and late March to early April can bring blossom around Hiroshima's forecast full bloom near 1 April. It is usually calmer than Miyajima, even in spring. The hillside paths can be cool and damp.",
+    "spring_note": "Mitaki-dera is a quieter temple with some cherry trees, and late March to early April can bring blossom around Hiroshima's forecast full bloom on 31 March. It is usually calmer than Miyajima, even in spring. The hillside paths can be cool and damp.",
     "hero": "thumbs/hero-mitaki.jpg",
     "town": "Hiroshima",
     "types": [
@@ -2452,7 +2452,7 @@ window.PLACES = [
     ],
     "headline": "Stay overnight on Miyajima after day-trippers leave",
     "spring_tag": "High Spring Crowds",
-    "spring_note": "Miyajima ryokan and onsen stays fill up on spring weekends and around cherry blossom, so book early. A December 2026 forecast puts Hiroshima full bloom around 1 April, though dates can shift. Staying overnight lets you see the island after day-trippers leave.",
+    "spring_note": "Miyajima ryokan and onsen stays fill up on spring weekends and around cherry blossom, so book early. A December 2026 forecast puts Hiroshima full bloom on 31 March, though dates can shift. Staying overnight lets you see the island after day-trippers leave.",
     "town": "Miyajima",
     "types": [
       "Stays"
@@ -2476,7 +2476,7 @@ window.PLACES = [
     ],
     "headline": "Reflect at Hiroshima's Peace Memorial Park",
     "spring_tag": "Peak Sakura Window",
-    "spring_note": "Peace Memorial Park has many cherry trees along the river, and a December 2026 forecast puts Hiroshima full bloom around 1 April, though dates can shift. Expect hanami crowds on blossom weekends. The museum can be busy, so book or go early if timed entry applies.",
+    "spring_note": "Peace Memorial Park has many cherry trees along the river, and a December 2026 forecast puts Hiroshima full bloom on 31 March, though dates can shift. Expect hanami crowds on blossom weekends. The museum can be busy, so book or go early if timed entry applies.",
     "town": "Hiroshima",
     "types": [
       "Culture",
@@ -2786,7 +2786,7 @@ window.PLACES = [
     ],
     "headline": "Taste chestnut sweets in a Hokusai town",
     "spring_tag": "Cool / Lingering Snow",
-    "spring_note": "Obuse is chilly in late March and early April, and a December 2026 forecast puts Nagano full bloom around 9 April, so blossoms may just be starting late in the window. Chestnut sweets are available year-round. Mornings and evenings are cold, so bring warm layers.",
+    "spring_note": "Obuse is chilly in late March and early April, and a December 2026 forecast puts Nagano full bloom on 8 April, so blossoms may just be starting late in the window. Chestnut sweets are available year-round. Mornings and evenings are cold, so bring warm layers.",
     "town": "Obuse",
     "types": [
       "Culture",
@@ -2810,7 +2810,7 @@ window.PLACES = [
     ],
     "headline": "Stroll the shop-lined approach to Zenko-ji",
     "spring_tag": "Cool / Lingering Snow",
-    "spring_note": "Zenko-ji's approach is chilly in late March and early April, with cold mornings and evenings. A December 2026 forecast puts Nagano full bloom around 9 April, so cherry blossom may appear late in the window. Spring weekends bring more visitors.",
+    "spring_note": "Zenko-ji's approach is chilly in late March and early April, with cold mornings and evenings. A December 2026 forecast puts Nagano full bloom on 8 April, so cherry blossom may appear late in the window. Spring weekends bring more visitors.",
     "town": "Nagano",
     "types": [
       "Culture",
@@ -2859,7 +2859,7 @@ window.PLACES = [
     ],
     "headline": "Sleep in a temple and join morning prayers",
     "spring_tag": "Cool / Lingering Snow",
-    "spring_note": "Zenko-ji temple lodgings operate through late March and early April, and mornings are cold, so dress warmly for early prayers. Spring weekends can be busier, so book ahead. A December 2026 forecast puts Nagano full bloom around 9 April.",
+    "spring_note": "Zenko-ji temple lodgings operate through late March and early April, and mornings are cold, so dress warmly for early prayers. Spring weekends can be busier, so book ahead. A December 2026 forecast puts Nagano full bloom on 8 April.",
     "town": "Nagano",
     "types": [
       "Stays",
@@ -2928,7 +2928,7 @@ window.PLACES = [
     ],
     "headline": "Climb inside an original black samurai castle",
     "spring_tag": "Cool / Lingering Snow",
-    "spring_note": "Matsumoto Castle is chilly in late March and early April, and a December 2026 forecast puts Nagano full bloom around 9 April, so cherry blossom around the moat may start late in the window. The steep wooden stairs inside can be cold. Spring weekends are busier.",
+    "spring_note": "Matsumoto Castle is chilly in late March and early April, and a December 2026 forecast puts Nagano full bloom on 8 April, so cherry blossom around the moat may start late in the window. The steep wooden stairs inside can be cold. Spring weekends are busier.",
     "hero": "thumbs/hero-matsumoto-castle.jpg",
     "town": "Matsumoto",
     "types": [
@@ -2975,7 +2975,7 @@ window.PLACES = [
     ],
     "headline": "Stroll a mountain resort town and pond",
     "spring_tag": "Cool / Lingering Snow",
-    "spring_note": "Late March is still cold in Karuizawa, and the spring season starts later here, with many seasonal shops opening later in spring. A December 2026 forecast puts Nagano full bloom around 9 April, so blossoms are unlikely before early April. Bring warm layers.",
+    "spring_note": "Late March is still cold in Karuizawa, and the spring season starts later here, with many seasonal shops opening later in spring. A December 2026 forecast puts Nagano full bloom on 8 April, so blossoms are unlikely before early April. Bring warm layers.",
     "town": "Karuizawa",
     "types": [
       "Nature",
@@ -4467,6 +4467,107 @@ window.PLACES = [
       "Local life",
       "Food",
       "Culture",
+      "Walks"
+    ]
+  },
+  {
+    "id": "kawagoe",
+    "zone": "Tokyo",
+    "name": "Kawagoe old town (Kurazukuri Street)",
+    "lat": 35.9225,
+    "lng": 139.4828,
+    "pin": "exact",
+    "brief": "Walk Kurazukuri Street, lined with clay-walled merchant warehouses from the Edo period, then the Toki no Kane bell tower and Kashiya Yokocho candy alley. Kawagoe is nicknamed Little Edo.",
+    "time": "Half day. About 30 minutes from Ikebukuro on the Tobu Tojo Line, or about 55–60 minutes from Shinjuku on the JR Saikyo Line.",
+    "cost": "Free to walk. Tobu fare from Ikebukuro about ¥490 one way.",
+    "tips": "Go on a weekday morning if you can; the warehouse street gets busy on weekends. Shops mostly open around 10:00.",
+    "reels": [
+      "https://www.youtube.com/watch?v=EY-wYOIpU9E"
+    ],
+    "headline": "Walk Kawagoe's Edo warehouse street, Little Edo",
+    "hero": "thumbs/itin-kawagoe.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "Kawagoe follows Tokyo's blossom timing. The 17 Dec 2026 forecast puts Tokyo full bloom on 27 March, though dates can shift. Late March is mild, with cool mornings.",
+    "town": "Kawagoe",
+    "types": [
+      "Culture",
+      "Local life",
+      "Shopping",
+      "Food"
+    ]
+  },
+  {
+    "id": "chidorigafuchi",
+    "zone": "Tokyo",
+    "name": "Chidorigafuchi",
+    "lat": 35.6906,
+    "lng": 139.7454,
+    "pin": "exact",
+    "brief": "Walk the path along the old Edo Castle moat under rows of cherry trees, or rent a rowing boat to see the blossoms from the water.",
+    "time": "45–90 minutes. About 5 minutes from Kudanshita or Hanzomon stations.",
+    "cost": "Free to walk. Boats are charged separately and queues can be long at peak bloom.",
+    "tips": "Busy at peak bloom, especially on weekends. The path is narrow, so go early in the morning.",
+    "reels": [
+      "https://www.youtube.com/watch?v=BM52MX-AtC8"
+    ],
+    "headline": "Walk or row under Chidorigafuchi's cherry-lined moat",
+    "hero": "thumbs/itin-chidorigafuchi.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "One of Tokyo's best-known cherry blossom spots. The 17 Dec 2026 forecast puts Tokyo full bloom on 27 March, though dates can shift.",
+    "town": "Tokyo",
+    "types": [
+      "Nature",
+      "Sights",
+      "Walks"
+    ]
+  },
+  {
+    "id": "meguro-river",
+    "zone": "Tokyo",
+    "name": "Meguro River cherry blossoms",
+    "lat": 35.6467,
+    "lng": 139.6993,
+    "pin": "exact",
+    "brief": "Stroll the Meguro River between Nakameguro and Ikejiri-Ohashi, where cherry trees line both banks above cafés and small shops.",
+    "time": "1–1.5 hours. Nakameguro Station is on the Tokyu Toyoko Line and Tokyo Metro Hibiya Line.",
+    "cost": "Free to walk. Café stops extra.",
+    "tips": "Crowded at peak bloom and in the evening when the trees are lit up. Weekday mornings are calmer.",
+    "reels": [
+      "https://www.youtube.com/watch?v=hWejC6yr_Bc"
+    ],
+    "headline": "Stroll the cherry-lined Meguro River in Nakameguro",
+    "hero": "thumbs/itin-meguro-river.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "The 17 Dec 2026 forecast puts Tokyo full bloom on 27 March, though dates can shift.",
+    "town": "Tokyo",
+    "types": [
+      "Nature",
+      "Walks",
+      "Local life"
+    ]
+  },
+  {
+    "id": "ueno-park",
+    "zone": "Tokyo",
+    "name": "Ueno Park",
+    "lat": 35.7148,
+    "lng": 139.7732,
+    "pin": "exact",
+    "brief": "Walk the wide central path lined with cherry trees, with museums, Shinobazu Pond and Ueno Zoo around it. Next to Yanaka and Ameyoko market.",
+    "time": "1–2 hours. JR Ueno Station is beside the park.",
+    "cost": "Free to walk. Museums extra.",
+    "tips": "Very busy at peak bloom, with hanami picnics on weekends.",
+    "reels": [
+      "https://www.youtube.com/watch?v=z5DTYopkYiQ"
+    ],
+    "headline": "Walk Ueno Park's cherry tree avenue",
+    "hero": "thumbs/hero-ueno-zoo.jpg",
+    "spring_tag": "Peak Sakura Window",
+    "spring_note": "Ueno Park is one of Tokyo's most famous cherry blossom spots. The 17 Dec 2026 forecast puts Tokyo full bloom on 27 March, though dates can shift.",
+    "town": "Tokyo",
+    "types": [
+      "Nature",
+      "Sights",
       "Walks"
     ]
   }

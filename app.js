@@ -747,22 +747,50 @@
   }
 
   // Expected status on the visit date (falls back to late March when no date).
+  // Forecast full-bloom dates, 2027 (month, day). JMC 17 Dec 2026 unless noted.
+  function forecastFullBloom(place) {
+    if (!place) return null;
+    const id = String(place.id || "");
+    const town = String(place.town || "");
+    const zone = String(place.zone || "");
+    const text = (id + " " + String(place.name || "") + " " + town).toLowerCase();
+    if (/shirakawa|gokayama/.test(text)) return { m: 4, d: 14, label: "Shirakawa-go", src: "Tabidachi" };
+    if (/takayama/.test(text)) return { m: 4, d: 14, label: "Takayama", src: "Tabidachi" };
+    if (/nakasendo|tsumago|magome|kiso/.test(text)) return null;
+    if (/kawaguchi|fuji/.test(text) || town === "Kawaguchiko") return { m: 4, d: 12, label: "Lake Kawaguchi", src: "Tabidachi" };
+    if (town === "Hakone" || zone === "Fuji") return { m: 4, d: 12, label: "Lake Kawaguchi (near Hakone)", src: "Tabidachi" };
+    if (/matsumoto|nakamachi/.test(text)) return { m: 4, d: 8, label: "Matsumoto", src: "Tabidachi" };
+    if (/kanazawa/.test(text)) return { m: 4, d: 2, label: "Kanazawa", src: "JMC" };
+    if (zone === "Nara" || /nara/.test(text)) return { m: 4, d: 3, label: "Nara", src: "Tabidachi" };
+    if (zone === "Kyoto" || /kyoto/.test(text)) return { m: 4, d: 1, label: "Kyoto", src: "JMC" };
+    if (zone === "Osaka" || /osaka/.test(text)) return { m: 3, d: 31, label: "Osaka", src: "JMC" };
+    if (/sasayama/.test(text)) return { m: 4, d: 1, label: "Kyoto (nearest forecast for Sasayama)", src: "JMC" };
+    if (/himeji/.test(text)) return { m: 4, d: 1, label: "Kyoto (nearest forecast for Himeji)", src: "JMC" };
+    if (zone === "Hiroshima" || zone === "Ehime" || /hiroshima|fukuyama|onomichi|takehara|okunoshima|miyajima/.test(text)) return { m: 3, d: 31, label: "Hiroshima", src: "JMC" };
+    if (zone === "Nagano" || zone === "Gunma" || /nagano|obuse|jigokudani|yudanaka|shima/.test(text)) return { m: 4, d: 8, label: "Nagano", src: "JMC" };
+    if (zone === "Tokyo" || /tokyo|kawagoe|kamakura/.test(text)) return { m: 3, d: 27, label: "Tokyo", src: "JMC" };
+    return { m: 3, d: 30, label: "Nagoya", src: "JMC" };
+  }
+
+  function dayOfYear2027(m, d) {
+    const mdays = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let n = d;
+    for (let i = 1; i < m; i++) n += mdays[i];
+    return n;
+  }
+
+  // Forecast full bloom and days relative to it, or pre-bloom for mountain stops.
   function bloomStatusText(place, dateRaw) {
-    const stage = bloomStageOf(place);
-    const d = parseTripDate(dateRaw) || { day: 28, month: 3 };
-    const md = d.month * 100 + d.day;
-    if (stage === "peak") {
-      if (md <= 328) return "🌸 Opening → Peak Bloom";
-      if (md <= 406) return "🌸 Peak Bloom";
-      return "🌸 Peak → Late Bloom";
-    }
-    if (stage === "opening") {
-      if (md <= 331) return "🌷 Buds Opening → Early Bloom";
-      return "🌷 Opening / Early Bloom";
-    }
-    const tail = bloomIsAlps(place) ? "Crisp Alps" : "Spring Snow";
-    if (md >= 410) return "🏔 Early Bloom / " + tail;
-    return "🏔 Pre-Bloom / " + tail;
+    const d = parseTripDate(dateRaw);
+    const f = forecastFullBloom(place);
+    if (!f) return "🏔 Pre-bloom · Kiso Valley blossoms later in April";
+    const fb = (f.m === 3 ? "Mar " : "Apr ") + f.d;
+    if (!d) return "🌸 Full bloom " + fb;
+    const diff = dayOfYear2027(d.month, d.day) - dayOfYear2027(f.m, f.d);
+    if (bloomStageOf(place) === "pre" && diff <= -5) return "🏔 Pre-bloom · full bloom " + fb;
+    if (diff === 0) return "🌸 Full bloom " + fb + " · full-bloom day";
+    const n = Math.abs(diff);
+    return "🌸 Full bloom " + fb + " · " + n + (n === 1 ? " day " : " days ") + (diff < 0 ? "before" : "after");
   }
 
   function bloomActive() {
@@ -4841,7 +4869,8 @@
           (d.date ? '<span class="itin-day-date">' + escapeHtml(shortDateLabel(d.date)) + "</span>" : "") +
           (transit ? '<span class="itin-day-transit">' + escapeHtml(typeof transit === 'string' ? transit : [transit.icon, transit.label].filter(Boolean).join(' ')) + "</span>" : "") +
         "</div>" +
-        '<div class="itin-day-title">' + escapeHtml(textOf(d.title) || "Day " + num) + "</div>";
+        '<div class="itin-day-title">' + escapeHtml(textOf(d.title) || "Day " + num) + "</div>" +
+        (d.bloom ? '<div class="itin-day-bloom">🌸 ' + escapeHtml(textOf(d.bloom)) + "</div>" : "");
 
       const right = document.createElement("div");
       right.className = "itin-day-head-right";
